@@ -17,14 +17,34 @@ dialog{width:min(90%,411px);border:1px solid #d9bb86;padding:26px 22px;border-ra
 #nextNote{display:block;margin:18px auto 0;color:var(--gold)}
 .film{display:flex;gap:3px;margin:10px auto 20px;transform:rotate(-3deg);border:5px solid ivory;background:ivory}
 .film button{flex:1;min-width:0}.film img{height:105px}
-</style></head><body>
+nav{padding-inline:3px}nav button{font-size:clamp(12px,3.35vw,14px);white-space:nowrap}
+#season{text-align:center;background:linear-gradient(160deg,var(--petal),#12152d 75%);padding:13px 6% 110px;min-height:96svh}
+#season h2{font-size:27px;letter-spacing:5px;margin:4px 0 15px;font-weight:400}
+#season small,#wall p{font-size:12px;opacity:.85}
+#month{font:12px Georgia;letter-spacing:2px}#tune{border:1px solid #ffe3b66b;border-radius:30px;padding:0 13px;min-height:35px}
+#oracle{height:clamp(245px,39svh,395px);overflow:hidden;position:relative;border:1px solid var(--gold);border-radius:95px 95px 8px 8px;background:linear-gradient(#10132e33,#100e21cd),var(--view) center 34% /cover}
+#oracle button,#look img{width:100%;height:100%}#reveal{background:#090d2144;color:#fff0c9;text-shadow:0 2px 6px #17172b}
+#reveal svg{font-size:82px}#oracle b{display:block;font-size:22px;font-weight:400;letter-spacing:4px;margin:8px auto}
+#look span{position:absolute;bottom:0;left:0;width:100%;font-size:12px;padding:52px 0 12px;background:linear-gradient(transparent,#0e0c1bef);text-shadow:0 1px 4px black}
+#look b{line-height:1.2;margin:4px!important}#lucky{background:#151126a8;padding:4px 12px;border-radius:15px}
+#verse{padding:15px 5px;line-height:1.8}#verse p{margin-top:6px}#trio{display:flex;border-block:1px solid #fce6c43b;margin-bottom:10px}
+#trio button{flex:1;font-size:23px;padding:9px 0;color:var(--gold)}#trio span{display:block;font-size:13px;color:white}
+#festival{margin:0 auto 12px;background:#ffe3c3;color:#5c2840;padding:8px 18px;border-radius:30px}
+#wall,#full{padding:9px;width:min(96%,490px)}#tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px auto}#tiles img{aspect-ratio:.68;border-radius:7px}
+#full img{max-height:76svh;object-fit:contain}#full a{color:var(--gold)}
+#jar textarea,#birth select{font:16px inherit;font-size:16px;border:1px solid #efcf99;background:#fff6e6;color:#23192c;border-radius:9px;padding:10px;margin-top:12px}#jar textarea{width:100%;height:105px}
+#written article{text-align:left;padding:13px 0;border-bottom:1px solid #ffe5ca4a;overflow-wrap:anywhere}#written button{float:right;color:var(--gold)}#written p{font-size:15px;white-space:pre-wrap}
+#book header{background:linear-gradient(100deg,var(--petal,#10142b),#10142b)}
+#musicKey{position:absolute;right:14px;top:16px;z-index:4;border-radius:50%;width:35px;height:35px;border:1px solid #f2dfad91;background:#14193480;color:#fff4d3}
+#musicKey[aria-pressed=true]{background:#ffe0ab;color:#3c2344}
+@media(max-width:350px){.edition{letter-spacing:1px}#musicKey{right:5px;top:8px}#season{padding-inline:4%}}</style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="compass" viewBox="-50 -50 100 100"><g stroke="currentColor" fill="none" stroke-width="1"><circle r="31"/><circle r="34" stroke-dasharray="1 3"/><path d="M-35 -35L0 -14L35 -35L14 0L35 35L0 14L-35 35L-14 0Z"/><path d="M0 -48L9 -9L48 0L9 9L0 48L-9 9L-48 0L-9 -9Z"/><path fill="currentColor" d="M0 -48L9 -9L0 0L48 0L9 9L0 0V48L-9 9L0 0H-48L-9 -9L0 0Z"/><circle r="6" fill="currentColor"/></g></symbol>
 <symbol id="love" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.55" d="M12 21C9 18 2 14 2 8A5.3 5.3 0 0 1 12 6A5.3 5.3 0 0 1 22 8Q22 13 12 21Z"/></symbol></defs></svg>
 <main id="wrap">
 <section id="invite">
 <img class="cover" src="folio/p4.webp" fetchpriority="high" alt="蓝色花冠下的暖暖">
-<div class="shade"></div><div id="stars"></div><div class="rim"></div>
+<div class="shade"></div><button id="musicKey" aria-label="播放音乐" aria-pressed="false">♫</button><div id="stars"></div><div class="rim"></div>
 <div class="edition">✧　INFINITY NIKKI　✧<br><span>奇迹大陆　／　私人珍藏版</span></div>
 <div class="invitecopy"><div class="rule">A LETTER FOR YOU</div>
 <h1>予你，奇迹大陆</h1><div class="script">Miraland, For You</div>
@@ -45,10 +65,22 @@ dialog{width:min(90%,411px);border:1px solid #d9bb86;padding:26px 22px;border-ra
 <div class="row"><span id="miles"></span><span id="found"></span></div><div id="routes"></div><p id="hint"></p><button class="gold" id="six" hidden>拆开第六封信</button>
 </section>
 <section id="vault" hidden><div class="rule">THE KEEPSAKE</div><h2>我的珍藏</h2><p id="progress"></p><button class="gold" id="reward">领取限定纪念卡</button><div><button class="plain" id="nextNote"></button><button id="surprise" class="gold" hidden>✦　信封底下的合照</button></div><div id="treasure"></div><button id="collect" class="plain">去挑选写真　›</button></section>
-<nav><button data-page="fashion">✦　绮梦衣橱</button><button data-page="world">⌖　旅行手账</button><button data-page="vault">♡　珍藏</button></nav></section>
+<section id="season" hidden>
+<div class="row"><span id="month"></span><button id="tune">♫　听一听</button></div>
+<h2 id="seasonName"></h2>
+<button id="festival" hidden></button>
+<div id="oracle"><button id="reveal"><svg><use href="#compass"/></svg><b>抽取今日穿搭</b><small>一日一签　·　轻触翻开</small></button>
+<button hidden id="look"><img id="lookPic" alt="今日搭配"><span><small id="lucky"></small><b id="lookName"></b>去衣橱看这套　›</span></button></div>
+<div id="verse"><small>✦　今 日 来 信　✦</small><p id="messageToday"></p></div>
+<div id="trio"><button id="bottle">♧<span>许愿瓶</span></button><button id="papers">▧<span>壁纸馆</span></button><button id="birthday">✧<span>纪念日</span></button></div>
+<small>愿望和生日仅保存在此浏览器，不会上传</small>
+</section><audio id="sound" loop preload="none" src="letter.mp3"></audio><nav><button data-page="fashion">✦　绮梦衣橱</button><button data-page="season">✧ 四季</button><button data-page="world">⌖　旅行手账</button><button data-page="vault">♡　珍藏</button></nav></section>
 <div id="warn" role="status"></div>
 </main>
-<dialog id="modal"><div id="msg"></div><button class="gold" id="close">收好</button></dialog>
+<dialog id="jar"><h2>星光许愿瓶</h2><p>给未来的自己留一句话。</p><textarea id="wishText" maxlength="180" placeholder="希望下次打开这封信时……"></textarea><button class="gold" id="cork">封存愿望</button><div id="written"></div><button class="plain" data-dismiss>收起</button></dialog>
+<dialog id="birth"><h2>你的纪念日</h2><p>只填生日的月和日。当天，大喵会送来一封信。</p><select aria-label="月" id="bm"></select> 月　<select aria-label="日" id="bd"></select> 日<br><button class="gold" id="keepDate">记住这一天</button><p id="dateResult"></p><button class="plain" id="forget">移除日期</button>　<button data-dismiss class="plain">返回</button></dialog>
+<dialog id="wall"><div class="row"><b>无字壁纸　/　20</b><button data-dismiss>关闭　×</button></div><p>轻触看大图，长按图片保存或点下载</p><div id="tiles"></div></dialog>
+<dialog id="full"><img id="large" alt="无字写真"><div class="row"><a id="download">下载图片 ↓</a><button data-dismiss>返回　×</button></div></dialog><dialog id="modal"><div id="msg"></div><button class="gold" id="close">收好</button></dialog>
 <dialog id="viewer"><div id="zoomed"></div><div class="row"><a id="source" rel="noopener noreferrer" target="_blank">查看官网原作 ↗</a><button id="back">返回　×</button></div></dialog>
 <dialog id="gallery"><div class="row"><b>全部写真　/　20</b><button id="done">关闭　×</button></div><div id="grid"></div></dialog>
 <dialog id="keepsake"><div id="print"><img id="memory" alt="珍藏写真"><div class="grad"></div><div class="rim"></div><div class="label">MIRALAND　·　PRIVATE EDITION</div><div class="words"><svg><use href="#compass"/></svg><h2>予你，奇迹大陆</h2><p>愿你穿过万千风景，<br>依然喜欢镜子里的自己。</p><div id="stamp"></div></div></div><div class="row"><button id="switch">换一张写真</button><button id="exit">收起　×</button></div><p>截屏留存　·　只属于这本画册的纪念编号</p></dialog>
@@ -182,7 +214,7 @@ const points=[[69,42],[29,57],[44,53],[62,30],[34,34]];
 function town(i){
  where=i;const t=themes[i],n=state.ids.length;
  $('place').src=src(15+i);$('place').alt=t[0]+' · 旅途配图';$('town').textContent=t[0];$('date').textContent=new Date(day*86400000).toISOString().slice(5,10).replace('-',' / ');
- $('bless').textContent=wishes[i][day%4];$('read').textContent='✉　大喵来信 · '+t[6];
+ $('bless').textContent=i===state.today?verse(day):wishes[i][day%4];$('read').textContent='✉　大喵来信 · '+t[6];
  $('read').onclick=()=>popup(t[6],t[5]+'\n\n—— 大喵',badge(i,'mail'));
  $('star').style.left=points[i][0]+'%';$('star').style.top=points[i][1]+'%';$('star').className=found.includes(i)?'found':'';
  $('star').setAttribute('aria-label',found.includes(i)?'查看留影灵感':'收集奇想星');
@@ -195,13 +227,61 @@ $('star').onclick=()=>{
  if(!found.includes(where)){found.push(where);put(key+'.whim',found);town(where)}
  popup(found.length===5?'星光满册':'找到奇想星啦',['让倒影里的花愿镇也住进照片。','等风把裙摆吹起，从花丛里仰拍暖暖。','挑一件紫色单品，藏进紫穗草花田里。','拉远镜头，拍下暖暖滑翔过石树的瞬间。','变小以后，让叶子变成大喵头顶的一把伞。'][where]+(found.length===5?'\n\n✦ 隐藏称号：大喵的首席摄影搭档':''),badge(where,'starart'))};
 $('six').onclick=()=>popup('相册的最后一张','搭配师，你发现了吗？这一路，暖暖在照片里，花愿镇在照片里，连我的尾巴都在。只有按快门的你，一次也没出现。\n\n所以这回换我来。暖暖已经在湖边等你啦，今天穿你最喜欢的那一套就好。\n\n三、二、一——烤肉！\n\n大喵和暖暖',badge(5,'post'));
+const daysKey=key+'.four', shades=['玫瑰粉','铃兰白','莲花紫','夜幕金','湖水蓝','青柠绿','缎带粉','琥珀金','松柏绿','红茶棕','海沫蓝','蜜糖橙','银杏黄','星辰紫','月光银','石榴红','霜雪白','桃花粉','樱桃红','嫩芽绿'];
+const opening='花愿镇的钟敲了三下。|大喵把最后一块饼干留给了你。|一朵云在屋顶打了个盹。|许愿树下，多了一张小纸条。|风把紫穗草吹成一片海。|暖暖的帽檐落了一只蝴蝶。|小路拐弯处，有一整片野花。|一颗奇想星躲进了你的口袋。|大喵的相机里多了一张笑脸。|飞鸟在湖面画了一道弧线。|缎带系成了刚刚好的蝴蝶结。|一片花瓣夹进了旅行手账。|暖暖挑好了出门的裙子。|有只小猫在台阶上等太阳。|湖水把天空又画了一遍。|围巾上还留着晒过的暖意。|大喵在地图上画了一颗心。|石树之间飘过一盏小灯。|路边的长椅空出了一个位置。|枝头的露珠亮得像一颗钻石。|花愿镇寄来一张没有邮戳的明信片。|一枚纽扣在阳光里闪闪发亮。|暖暖在镜头前转了个圈。'.split('|');
+const closing='愿今天也有人记得你的小喜好。|去走一条平时不走的小路吧。|愿你有一段不赶时间的午后。|今天，就从一件喜欢的小事开始。|愿你拍下的风景里，也有自己的笑脸。|把今天最开心的一秒留给自己吧。|愿你想念的远方，离你近一点。|偶尔走慢一点，也会遇到好风景。|愿你穿自己喜欢的颜色，不必等到特别的日子。|给自己留一点发呆的空白吧。|愿今天有一份刚刚好的惊喜。|想做的事，先试一小步就好。|愿你在熟悉的地方也能遇到新鲜事。|累了就歇一歇，冒险可以明天继续。|愿你遇见一个值得反复回想的瞬间。|记得夸夸认真生活的自己。|愿今天的烦恼比一片羽毛还轻。'.split('|');
+function verse(d){return opening[d%23]+'\n'+closing[(d*7)%17]}
+let lucky=0;
+function annual(){
+ const now=new Date(day*86400000),m=now.getUTCMonth()+1,dd=now.getUTCDate(),md=m+'-'+dd;
+ const [title,en,ink,scene]=[['冬日星邮','WINTER','#343e71',19],['春风花信','SPRING','#79405e',15],['盛夏浮光','SUMMER','#205365',16],['秋日金笺','AUTUMN','#784433',18]][Math.floor(m%12/3)];
+ $('wrap').style.setProperty('--petal',ink);$('oracle').style.setProperty('--view','url('+src(scene)+')');
+ $('month').textContent=en+'　/　'+num(m)+'.'+num(dd);$('seasonName').textContent=title;
+ $('messageToday').innerText=verse(day);
+ let seed=parseInt(code,16),r=Math.floor(day/20);
+ lucky=(day*7+seed+r*2)%20;
+ $('lookPic').style.objectPosition=pos(lucky)+'% 28%';
+ $('lucky').textContent='今日幸运色　·　'+shades[lucky];$('lookName').textContent=styles[lucky][0];
+ $('look').hidden=get(daysKey+'.draw',0)!==day;$('reveal').hidden=!$('look').hidden;
+ if(!$('look').hidden)$('lookPic').src=frame(lucky);
+ const dates={'1-1':['新年的第一束光','今年的第一张照片，给刚刚出发的你。祝你新年快乐！'],'12-6':['暖暖的生日派对','大喵准备了两把小勺子。今天是暖暖的生日，来分一块草莓蛋糕吧！'],'12-24':['平安夜','今晚的窗台留了一盏灯。愿你回家的路上，有星光也有暖意。'],'12-25':['圣诞礼物','大喵把雪花系上蝴蝶结，装进了你的口袋。圣诞快乐！'],'12-31':['跨年倒数','把这一年最喜欢的回忆缝在衣角，带到明年去。三、二、一！']};
+ let specials=dates[md]?[dates[md]]:[];
+ if(get(daysKey+'.birth','')===md)specials.unshift(['生日快乐','今天的主角是你！大喵偷偷留了蛋糕上最大的一颗草莓。愿新的一岁，有人陪你看风景，也有勇气独自出发。']);
+ $('festival').hidden=!specials.length;$('festival').textContent='✧　'+specials.map(x=>x[0]).join(' · ')+'　›';
+ $('festival').onclick=()=>popup(specials[0][0],specials.map(x=>x[1]).join('\n\n')+'\n\n—— 暖暖与大喵',badge(5,'fest'));
+ document.querySelector('[data-page=season]').textContent=specials.length?'✉ 四季':'✧ 四季';
+}
+$('reveal').onclick=()=>{put(daysKey+'.draw',day);$('lookPic').src=frame(lucky);$('look').hidden=false;$('reveal').hidden=true};
+$('look').onclick=()=>{page('fashion');change(lucky)};
+document.querySelectorAll('[data-dismiss]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('papers').onclick=()=>{$('tiles').innerHTML=repeat(20,i=>thumb((i+15)%20,false));$('wall').showModal()};
+$('tiles').onclick=e=>{let b=e.target.closest('[data-id]');if(!b)return;let i=+b.dataset.id;$('large').src=$('download').href=frame(i);$('download').download=styles[i][0]+'.webp';$('full').showModal()};
+const sound=$('sound');sound.volume=.35;
+function audioLabel(){$('tune').textContent=sound.paused?'♫　听一听':'Ⅱ　暂停';$('musicKey').setAttribute('aria-pressed',!sound.paused);$('musicKey').setAttribute('aria-label',sound.paused?'播放音乐':'暂停音乐')}
+sound.onplay=sound.onpause=audioLabel;
+$('musicKey').onclick=$('tune').onclick=()=>{if(sound.paused)sound.play().catch(()=>popup('音乐暂时没有响起','请检查网络后再试一次。'));else sound.pause()};
+function remember(k,v){put(daysKey+k,v);if(JSON.stringify(get(daysKey+k,null))!==JSON.stringify(v)){alert('浏览器不允许本地保存，内容尚未存入。');return false}return true}
+function jar(){
+ let list=get(daysKey+'.wishes',[]);$('written').replaceChildren();
+ list.forEach((item,i)=>{let a=document.createElement('article'),p=document.createElement('p'),b=document.createElement('button');p.textContent=item.text;b.textContent='取出';b.onclick=()=>{if(confirm('从这台设备移除这条愿望？')&&remember('.wishes',list.filter((_,j)=>j!==i)))jar()};a.append(b,document.createTextNode(item.date),p);$('written').append(a)})
+}
+$('bottle').onclick=()=>{jar();$('jar').showModal()};
+$('cork').onclick=()=>{let t=$('wishText').value.trim();if(t&&remember('.wishes',[{text:t,date:new Date().toLocaleDateString()},...get(daysKey+'.wishes',[])])){$('wishText').value='';jar()}};
+$('bm').innerHTML=repeat(12,i=>'<option>'+(i+1)+'</option>');
+function dateList(d){$('bd').innerHTML=repeat(new Date(2024,+$('bm').value,0).getDate(),i=>'<option>'+(i+1)+'</option>');$('bd').value=Math.min(d,$('bd').length)}
+$('bm').onchange=()=>dateList(+$('bd').value);
+$('birthday').onclick=()=>{let v=get(daysKey+'.birth','');let [m,d]=(v||'1-1').split('-');$('bm').value=m;dateList(+d);$('dateResult').textContent=v?'已记住 '+m+' 月 '+d+' 日':'';$('forget').hidden=!v;$('birth').showModal()};
+function saveDate(s){if(remember('.birth',s)){$('birth').close();annual();if(s&&!$('festival').hidden&&s===((new Date(day*86400000).getUTCMonth()+1)+'-'+new Date(day*86400000).getUTCDate()))$('festival').click();else popup(s?'生日已记下':'日期已移除',s?'在 '+$('bm').value+' 月 '+$('bd').value+' 日打开「四季」，就能读到生日信。':'本浏览器不再记录生日。')}}
+$('keepDate').onclick=()=>saveDate($('bm').value+'-'+$('bd').value);
+$('forget').onclick=()=>saveDate('');
+
 function daily(){
  const now=new Date(),d=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000;
  if(day===d)return;day=d;state=get(key,{})||{};state.ids=clean(state.ids,5);
  if(state.day!==day||!state.ids.includes(state.today)){
  let pool=[0,1,2,3,4].filter(k=>state.ids.length<5?!state.ids.includes(k):k!==state.today);
  state.today=pool[Math.floor(Math.random()*pool.length)];state.day=d;if(state.ids.length<5)state.ids.push(state.today);put(key,state)}
- town(state.today)
+ town(state.today);annual()
 }
 function page(id){
  $('invite').hidden=true;$('book').hidden=false;
@@ -210,7 +290,7 @@ function page(id){
 }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>page(b.dataset.page));
 $('letter').onclick=()=>{$('book').hidden=true;$('invite').hidden=false;scrollTo(0,0)};
-$('guide').onclick=()=>popup('予你，奇迹大陆','给喜欢换装，也喜欢出发的你。\n\n衣橱里有 20 张写真。读完「五帧来信」的五封短信，在珍藏里打开隐藏合照。收藏任意 5 张，在「珍藏」打开带编号的纪念卡；旅行手账每天寄来一枚新邮戳，集齐五站还有一封信。\n\n收藏和编号只存在当前浏览器。清除网站数据会重置进度。\n\n非官方同人礼物，非游戏奖励。写真版权归《无限暖暖》原权利方。标题、风格标签和信件为同人创作，旅途配图为主题示意。五帧来信采用游戏内实拍，另外 15 张可查看官网出处。\n\n<a href="?legacy=1#sky">重访旧星图</a>');
+$('guide').onclick=()=>popup('予你，奇迹大陆','给喜欢换装，也喜欢出发的你。点「四季」抽今日穿搭、听音乐、保存壁纸或留一个愿望。每年生日和节日记得回来拆信。\n\n衣橱里有 20 张写真。读完「五帧来信」的五封短信，在珍藏里打开隐藏合照。收藏任意 5 张，在「珍藏」打开带编号的纪念卡；旅行手账每天寄来一枚新邮戳，集齐五站还有一封信。\n\n收藏和编号只存在当前浏览器。清除网站数据会重置进度。\n\n非官方同人礼物，非游戏奖励。写真版权归《无限暖暖》原权利方。标题、风格标签和信件为同人创作，旅途配图为主题示意。五帧来信采用游戏内实拍，另外 15 张可查看官网出处。\n\n<a href="?legacy=1#sky">重访旧星图</a>');
 $('seal').onclick=$('unseal').onclick=()=>page('fashion');
 daily();setInterval(daily,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)daily()});
 document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||$('book').hidden||$('fashion').hidden)return;if(e.key==='ArrowRight')change(current+1);if(e.key==='ArrowLeft')change(current-1)});
