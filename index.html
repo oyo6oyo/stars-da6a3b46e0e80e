@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#121831"><title>奇迹收藏册 · 来自奇迹大陆的礼物</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#121831"><title>无限暖暖 · 奇迹收藏册</title>
 <script>
 // 更换实体卡的目的地：只改下一行的引号内容，填完整 HTTPS 网址；留空显示收藏册。
 const CARD_TARGET = "";
@@ -17,25 +17,58 @@ h2{font-size:23px;letter-spacing:4px;margin:4px auto 12px}.letter{margin:15px 0 
 .slots{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:11px 0 16px}.slots button{padding:0;color:#dfd7ef;font-size:12px;display:grid;justify-items:center;gap:4px}.slots svg{width:100%;max-width:59px}.slots button[aria-pressed=true]{color:#ffdb8a}.slots button[aria-pressed=true] svg{filter:drop-shadow(0 0 5px #ffcc6170)}.slots .locked{color:#b8b5d5}.cta{width:100%;padding:12px 4px;border-radius:24px;background:linear-gradient(100deg,#edc48c,#fff0cb,#f2cb90);color:#392344;font-size:16px;letter-spacing:2px;box-shadow:inset 0 0 0 3px #fffbeb7a,0 6px 20px #0003}.note{color:#c8c2df;font-size:12px;letter-spacing:1px;margin-top:10px}.alt{margin-top:12px;text-decoration:underline;text-underline-offset:5px}.secret{color:#f9d599;display:block;margin:16px auto 0;padding:8px 18px;border:1px solid #ecd19777;border-radius:20px}.burst{position:fixed;left:50%;top:35%;pointer-events:none;animation:scatter 1.8s ease-out forwards;z-index:3}@keyframes scatter{to{transform:translate(var(--x),var(--y)) rotate(220deg);opacity:0}}
 dialog{width:min(88vw,384px);border:1px solid #cdb17b;border-radius:18px;background:linear-gradient(140deg,#31345b,#181b38);color:#fff3d8;padding:25px;text-align:center}dialog::backdrop{background:#04081dcc}dialog p{white-space:pre-line;text-align:left;margin-bottom:22px;line-height:1.9}dialog a{color:#ffe2ab}dialog svg{width:110px}#warn{color:#ffd1ba;font-size:13px}a{color:inherit}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.burst{display:none}}
+main{padding:12px 18px 24px}h1{margin-top:0;font-size:27px;letter-spacing:5px}header{font-size:11px}article{margin:14px 0 0;padding:7px;background:#fff1d8;border:1px solid #ffe1ae;box-shadow:0 12px 32px #08092169;border-radius:21px 5px;overflow:hidden}.land{position:relative}.land>svg{display:block;width:100%;border-radius:15px 3px 0 0}.stamp{position:absolute;z-index:2;pointer-events:none;width:20%;bottom:-12%;right:2%;transform:rotate(12deg);filter:drop-shadow(1px 3px 2px #341b4480)}.stamp svg{display:block}.letter{margin:0;padding:14px 13px 11px;box-shadow:none;border:none;outline:none;text-align:left;border-radius:0 0 16px 0}.letter .row{padding-right:25%;font-size:11px;letter-spacing:1px}.letter h2{margin:4px 0 -3px;font-size:23px;color:#292850}.letter small{color:#986346;font-size:10px}.letter p{border-top:1px dashed #a7744755;padding-top:9px;line-height:1.66;font-size:15px}.collection{padding-top:10px;margin-top:14px}#trail{font-size:13px;letter-spacing:1px;color:#ffdfa7;margin:9px 0 12px}.slots{margin:7px 0}.slots svg{max-width:51px}.cta{padding:11px 0;font-size:15px;letter-spacing:1px}#find{position:absolute;transform:translate(-50%,-50%) rotate(13deg);width:44px;height:44px;font:24px Georgia;color:#ffe870;text-shadow:0 0 8px white,0 1px 2px #6d3e18;-webkit-text-stroke:1px #fff9d0}#find.found{color:#fff8f0;font-size:16px}dialog{max-height:90svh;overflow:auto}dialog p{margin-bottom:12px}dialog svg{width:84px}dialog h2{font-size:21px}footer{font-size:11px;color:#a9a5c5;margin-top:15px} @media(max-width:355px){.slots button{font-size:11px}main{padding:10px 13px}.letter p{font-size:14px}}
 </style>
 <body><div id="skyfield" aria-hidden="true"></div><main>
-<header><span>✦　MIRALAND</span><button id="info" aria-label="收藏说明">i</button></header>
-<h1>奇迹收藏册</h1><small>WISHES IN BLOOM</small>
+<header><span>✦　无限暖暖</span><button id="info" aria-label="收藏说明">i</button></header>
+<h1>奇迹收藏册</h1><small>INFINITY NIKKI　/　旅行手账</small>
 <div id="stage" aria-live="polite"></div>
-<section class="collection"><div class="row"><b>我的徽章</b><em id="count"></em></div><div id="slots" class="slots"></div>
-<button class="cta" id="draw">开启今日奇遇</button><div class="note" id="hint"></div><p id="warn"></p><div id="extra"></div></section>
-<noscript>请用开启 JavaScript 的浏览器打开收藏册。</noscript></main>
+<div id="trail"></div><button class="cta" id="draw"></button><section class="collection"><div class="row"><b>旅行邮戳</b><em id="count"></em></div><div id="slots" class="slots"></div>
+<div class="note" id="hint"></div><p id="warn"></p><div id="extra"></div></section>
+<noscript>请用开启 JavaScript 的浏览器打开收藏册。</noscript><footer>《无限暖暖》同人手账 · 非官方作品</footer></main>
 <dialog id="modal"><div id="message"></div><button class="cta" id="close">收好这封信</button></dialog>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
 const themes=[
-['花愿镇的花','花愿镇','FLORAWISH','#e376a7','#ffb3d3','镇口的花车刚刚经过。大喵替你接住了一片花瓣，说它最适合别在你喜欢的那件外套上。'],
-['星夜的约定','星夜','STARRY NIGHT','#536fe1','#96e1ff','今晚的星星给你留了一个空位。把还没想好怎么说的愿望，先寄存在那里吧。'],
-['蝶翼的奇迹','蝶翼','BUTTERFLY','#8e69ce','#e3b4ff','试衣镜边停了一只小蝴蝶。你每换一套衣服，它就换一对翅膀，像是在陪你玩。'],
-['大喵的陪伴','大喵','MOMO','#d27b38','#ffda70','大喵在野餐篮里偷偷放了两份烤肉。它说，留一份给你这件事，可比忍住不吃难多了。'],
-['初雪的礼物','初雪','FIRST SNOW','#369ac3','#adefff','初雪落在奇迹大陆的屋顶上。沿着窗边的小爪印找过去，有一杯为你留着的热可可。']];
-const wishes=['愿你今天穿上那件一直舍不得穿的衣服，哪怕只是去楼下买杯喝的。','希望今天有一阵刚刚好的风，吹散你肩头的小烦恼。','愿下一次十连，刚好遇见你惦记了很久的那件。','赶路累了，就在这里存个档吧。明天醒来，故事还在。','祝你遇到一朵好看的云，也刚好有时间停下来看它。','愿你能把今天的一件小事，笑着讲给喜欢的朋友听。','希望今天的最后一口甜点，也像第一口那样让你开心。','愿你走过熟悉的小路时，发现一处以前没留意过的漂亮角落。','今天不必赶在谁的前面。按自己的步子走，也会抵达。','想换个风格就试试吧。搭配师的衣橱里，永远可以多一种可能。','愿你今晚盖好被子，把没做完的事留给明天。','愿你的耳机里恰好响起一首想听的歌，路口也恰好是绿灯。','今天给自己挑一束花吧。一枝也算。','希望你想说的那句谢谢，今天刚好有机会说出口。'];
+['花愿镇','花愿','FLORAWISH','#c36599','#ffb3d3','暖暖说，想在花愿镇拍一张愿望瓶的照片。我举着相机等呀等，湖面突然亮了一下。\n\n洗出来才发现，瓶子里装进了整座倒过来的小镇。你要是也去湖边，记得低头看一眼。','湖畔的倒影'],
+['微风绿野','绿野','BREEZY MEADOW','#248e90','#96e1ff','今天的拍照任务是拍风。暖暖试了三条裙子，我换了五个角度，还是没拍到。\n\n后来她跑过草坡，帽带飘起来，身后的花一齐倒向左边。就是这张！我把它夹进手账了。','风的照片'],
+['小石树田村','石树田','STONEVILLE','#9463b2','#e3b4ff','染织工坊晾出一排新布。暖暖在紫穗草旁边站了很久，想给这片紫色起个名字。\n\n我提议叫「再待五分钟」。因为从刚才到现在，她已经对我说了四遍啦。','再待五分钟'],
+['石树田无人区','无人区','ABANDONED DISTRICT','#ba653d','#ffda70','我们滑翔到另一棵石树上，一位单品灵问，天上的云摸起来像什么。\n\n暖暖说像轻纱。我说像烤肉冒出来的热气。它琢磨了一会儿，说下次想和我们一起去野餐。','云的手感'],
+['祈愿树林','祈愿','WISHING WOODS','#3870ac','#adefff','暖暖变小以后，坐在我背上指路。她说向左，我说左边只有一片叶子。\n\n「大喵，再低一点！」原来叶子下面，藏着一条我们从没走过的小路。今天的探险队长是我哦。','叶片下的小路']];
+const wishes=[
+['愿你在花愿镇举起相机时，愿望瓶和晚霞刚好落进同一格。','愿你的愿望像花愿镇的瓶子一样，有一个被好好安放的地方。','今天让暖暖穿最喜欢的那套去湖边吧。愿路过的风也懂这身搭配。','愿大喵按下快门的那一刻，花愿镇正好亮起第一盏灯。'],
+['愿微风绿野的风托住裙摆，也把你送到想去的那片花丛。','今天给暖暖的搭配留一点绿色吧，就像微风绿野雨后的草尖。','愿你带着捕虫网出门时，第一只蝴蝶就停在伸手可及的地方。','愿你在微风绿野钓到想要的鱼，也留点时间陪大喵看云。'],
+['愿你在小石树田村挑到的第一匹布，刚好配得上收藏已久的设计图。','愿紫穗草花田的颜色，今天也悄悄跑进你的衣橱。','火冠节的火光亮起来时，愿你也有亲手实现愿望的勇气。','愿你和暖暖一起，把染织工坊窗边的晚霞做成一条裙子。'],
+['愿你从石树上起跳时，刚好有一阵上升的气流等着你。','愿你滑翔的终点，有一位想和你聊聊天的单品灵。','今天绕远一点吧。愿你在无人区的下一座石树上遇到奇想星。','愿大喵的镜头装得下整片云海，也装得下你落地时的笑。'],
+['愿你像变小的暖暖一样，在一片叶子下面发现另一片天空。','愿你今天也有大喵这样可靠的搭档，陪你穿过祈愿树林。','愿心愿精灵替你收好那个还没来得及说出口的小愿望。','愿祈愿树林的光为你照亮小路，哪怕今天只想往前走一步。']];
+const colors=[
+['#637bc8','#ffc8b7','#8179b6','#534b8e','#303269','#ffa4c1'],
+['#3196bc','#fff1bf','#76b9a4','#438f83','#196173','#ffe586'],
+['#9074c9','#ffc7a9','#996cb3','#615497','#363365','#e6acff'],
+['#bf6488','#ffdc98','#c47b72','#88476a','#482c55','#ffc363'],
+['#182f66','#77d8d0','#41889d','#20567c','#1b2356','#a0ffe0']];
+const spots=[[24,41],[71,26],[47,33],[68,56],[39,46]];
+function vista(i){
+const [sky,dawn,mist,hill,ink,petal]=colors[i];
+let seed=36+i;function r(){seed=(seed*16807)%2147483647;return seed/2147483647}
+const xy=(x,y,a,k=1)=>'<g transform="translate('+x+' '+y+') scale('+k+')">'+a+'</g>';
+const path=(d,f)=>'<path d="'+d+'" fill="'+f+'"/>';
+const dot=(x,y,s,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+s+'" fill="'+c+'"/>';
+const roof=(x,y,s)=>xy(x,y,'<path d="M-19 0H19V65H-19Z" fill="#ffe4c3"/><path d="M0 0H19V65H0Z" fill="#b58099"/><path d="M-26 1Q-9 -19 0 -58Q10 -19 26 1Z" fill="'+ink+'"/><path d="M-26 1Q-9 -19 0 -58L-5 1Z" fill="'+hill+'"/><path d="M0 -55v-20l21 7L1 -63" fill="#ffe2a5" stroke="#ffe2a5"/>'+repeat(3,j=>xy(j*11-13,12,'<rect width="6" height="13" rx="3" fill="'+ink+'"/>'+dot(3,5,2,'#ffedab'))),s);
+const cloud=()=>xy(r()*700,r()*140+25,'<path fill="#fff8e6" opacity=".27" d="M-120 0Q-92 -12 -61 -9Q-44 -30 -23 -22Q1 -67 35 -28Q64 -32 76 -10L130 0Z"/>',.3+r()*.68);
+const tree=(x,y,s,c)=>xy(x,y,'<path d="M-3 0L0 -100L4 0" fill="'+ink+'"/>'+repeat(25,j=>dot(r()*50-25,-40-r()*69,6+r()*13,c)),s);
+const stone=(x,y,s)=>xy(x,y,path('M-74 0L-60 34L-30 58L-17 174H24L36 55L63 40L74 0',hill)+path('M-70 0L-43 35L-14 44L-8 164H2L-2 31L37 16L68 0',mist)+path('M-81 -5L-52 -13L43 -15L78 -6L71 4L-72 8Z',ink)+repeat(7,j=>tree(r()*118-60,-6,.16+r()*.29,ink)),s);
+let art='<svg viewBox="0 0 720 420" aria-hidden="true"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="'+sky+'"/><stop offset=".55" stop-color="'+dawn+'"/><stop offset="1" stop-color="'+hill+'"/></linearGradient><radialGradient id="sun"><stop stop-color="#fffbe0"/><stop offset="1" stop-color="#fff3bc" stop-opacity="0"/></radialGradient></defs><rect width="720" height="420" fill="url(#sky)"/>'+dot(360,152,165,'url(#sun)')+dot(360,150,45,'#fff5d0')+repeat(13,cloud)+repeat(45,j=>dot(r()*720,r()*145,r()*2,'#fffae3'));
+art+=repeat(2,j=>path('M0 350V'+(171+42*j)+repeat(14,k=>'l52 '+Math.round((r()-.5)*64))+'V380Z',j?hill:mist));
+if(i===0)art+=repeat(15,j=>roof(388+j*24,225-r()*33,.56+r()*.48))+roof(520,132,1.18)+roof(466,178,.91)+roof(576,168,.89)+repeat(11,j=>tree(r()*185,274,.75+r()*.7,ink))+'<rect y="254" width="720" height="150" fill="url(#sky)"/>'+repeat(80,j=>path('M'+(r()*690)+' '+(258+r()*98)+'h'+(r()*75)+'l-14 2Z',j%3?'#fff0d378':'#51487a80'))+xy(310,281,path('M0 0L24 -45V0Z M28 0V-31L45 0Z M-7 4H52L43 12H0Z','#fff0cd'));
+if(i===1)art+=path('M0 219Q164 139 397 252T720 195V370H0Z','#add181')+path('M0 275Q460 290 720 180V420H0Z','#73ad76')+path('M355 420Q210 330 472 267Q559 249 464 239Q622 248 490 279Q270 339 505 420Z','#ffe1a8')+xy(193,150,'<path fill="#fff1ce" d="M-18 0L-35 110H35L18 0Z"/><path fill="'+ink+'" d="M-32 0L0 -44L32 0ZM-8 25V42H8V25Z"/>'+repeat(4,j=>'<g transform="rotate('+(j*90+24)+')"><path d="M0 0V-92H18V-34H3V0" fill="#fff8e1" stroke="#845a65" stroke-width="2"/></g>')+dot(0,0,8,ink));
+if(i===2)art+=stone(102,168,.9)+stone(618,157,1.1)+repeat(7,j=>roof(190+j*59,232-r()*24,.85))+path('M0 242Q350 342 720 239V420H0Z',hill)+repeat(140,j=>xy(r()*720,305+r()*115,'<path stroke="#b4c98e" stroke-width="2" d="M0 0l8 -32"/><ellipse cx="9" cy="-36" rx="4" ry="13" fill="'+(j%3?petal:'#bd82d8')+'"/>',r()+.25))+'<path d="M0 45Q125 136 274 18" stroke="'+ink+'" fill="none"/>'+repeat(8,j=>xy(18+31*j,56+j*15-j*j*2.88,path('M0 0L18 0L31 53L19 47L14 56Z',['#fcd095','#fff6d6','#fd9c8a'][j%3])));
+if(i===3)art+=stone(354,210,.54)+stone(112,143,1.72)+stone(575,108,1.06)+stone(693,234,1.4)+repeat(15,j=>xy(0,180,cloud()))+xy(319,143,path('M-59 3Q-15 -40 60 -13L0 17Z',ink)+path('M-59 3L-3 -7L0 17Z','#ffddad')+path('M-3 -7L60 -13L0 17Z','#ff997a'));
+if(i===4)art+=repeat(28,j=>tree(r()*720,337,r()+.55,hill))+repeat(2,j=>xy(j*720,0,'<g transform="scale('+(j?-1:1)+' 1)">'+path('M0 0H240Q15 165 210 365H0Z',ink)+path('M95 160Q145 53 387 18L393 0H100Z',ink)+repeat(34,k=>dot(r()*372,r()*47,16+r()*28,ink))+repeat(9,k=>{let x=r()*275+95,y=60+r()*130;return '<path d="M'+x+' 0V'+y+'" stroke="#fff3b587"/>'+dot(x,y,23,'url(#sun)')+dot(x,y,6,'#fff5a6')})+'</g>'))+repeat(60,j=>dot(r()*720,r()*320,2*r()+1,'#fff6b9'));
+art+=path('M0 275Q72 316 182 348Q352 394 520 341T720 272V420H0Z',ink)+repeat(155,j=>{let x=r()*720,y=383+r()*51-83*Math.pow((x-360)/360,2);return xy(x,y,repeat(5,k=>'<ellipse cy="-7" rx="4.8" ry="8" transform="rotate('+k*72+')" fill="'+(j%3?petal:'#fff3d6')+'"/>')+dot(0,0,3,'#ffc361'),.21+r()*.75)})+repeat(14,k=>xy(r()*720,r()*290,star,.19+r()*.36));
+return art+'</svg>'}
+
 const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
 const star='<path d="M0 -19Q3 -3 15 0Q3 3 0 19Q-3 3 -15 0Q-3 -3 0 -19" fill="#fff6c3"/>';
 
@@ -57,19 +90,31 @@ let state={ids:[]},day,selected;
 function popup(title,text,i){
 $('message').innerHTML=(i==null?'':badge(i,'mail'))+'<h2>'+title+'</h2><p>'+text+'</p>';
 $('modal').showModal()}
+const stampKey=key+'.whim';let finds=[];
+try{finds=JSON.parse(localStorage.getItem(stampKey))?.filter(x=>[0,1,2,3,4].includes(x))||[]}catch{}
 function show(i){
 selected=i;const t=themes[i],date=new Date(day*86400000).toISOString().slice(5,10).replace('-',' / ');
 document.body.style.setProperty('--glow',t[3]);
-$('stage').innerHTML='<div class="enter"><div class="hero"><div class="halo"></div>'+badge(i,'hero',true)+'</div><small>NO. 0'+(i+1)+'　·　'+t[2]+'</small><h2>'+t[0]+'</h2></div><div class="letter"><div class="row"><span>✧　今日祝福</span><span>'+date+'</span></div><p>'+wishes[day%wishes.length]+'</p></div>';
+$('stage').innerHTML='<article><div class="land">'+vista(i)+'<button id="find" style="left:'+spots[i][0]+'%;top:'+spots[i][1]+'%" aria-label="收集奇想星">★</button><div class="stamp">'+badge(i,'hero')+'</div></div><div class="letter"><div class="row"><span>花愿镇邮局　/　0'+(i+1)+'</span><span>'+date+'</span></div><h2>'+t[0]+'</h2><small>'+t[2]+'</small><p>'+wishes[i][day%4]+'</p></div></article>';
+function flag(){
+$('find').className=finds.includes(i)?'found':'';
+$('find').setAttribute('aria-label',finds.includes(i)?'已收集奇想星，查看留影提示':'收集奇想星');
+$('trail').textContent='✦ 奇想星 '+finds.length+'/5　·　'+(finds.includes(i)?'点星星重看留影灵感':'找找画里的星星')}
+flag();
+$('find').onclick=()=>{
+if(!finds.includes(i)){finds.push(i);try{localStorage.setItem(stampKey,JSON.stringify(finds))}catch{$('warn').textContent='本次奇想星无法保存。'}flag()}
+popup(finds.length===5?'奇想星满册':'找到奇想星啦','大喵的留影灵感  /  '+t[0]+'\n\n'+['试着把镜头贴近湖面，让倒影里的花愿镇也住进照片。','让暖暖站在草坡上，等裙摆被吹起来时，从花丛里仰拍。','挑一件紫色单品，藏进紫穗草花田，看看大喵能不能找到你。','把镜头拉远一点，让滑翔中的暖暖和远处的石树一起入镜。','变小之后试试低机位，让叶片变成大喵头顶的一把小伞。'][i]+(finds.length===5?'\n\n✦ 隐藏称号：大喵的首席摄影搭档':''),i)};
 const n=state.ids.length;
 $('count').textContent=n+' / 5';
-$('slots').innerHTML=repeat(5,k=>state.ids.includes(k)?'<button aria-pressed="'+(i===k)+'">'+badge(k,'mini'+k)+themes[k][1]+'</button>':'<button class="locked" aria-label="第'+(k+1)+'枚，尚未点亮"><svg viewBox="-80 -80 160 160"><circle r="67" fill="#15173966" stroke="#d8c0ee88" stroke-width="2" stroke-dasharray="4 7"/><g opacity=".5">'+star+'</g></svg>未点亮</button>');
-Array.from($('slots').children).forEach((b,k)=>b.onclick=()=>state.ids.includes(k)?show(k):popup('星光还在路上','每天第一次来访时，会随机点亮一枚新徽章。今天的这一枚已经收好了。'));
-$('draw').textContent='拆开「'+t[1]+'」的来信';
-$('draw').onclick=()=>popup(t[0],t[5],i);
-$('hint').textContent=n===5?'五枚徽章已集齐 · 每天仍有新的祝福':'每天点亮一枚，集齐五枚还有一封信';
+$('slots').innerHTML=repeat(5,k=>state.ids.includes(k)?'<button aria-pressed="'+(i===k)+'">'+badge(k,'mini'+k)+themes[k][1]+'</button>':'<button class="locked" aria-label="第'+(k+1)+'站，尚未点亮"><svg viewBox="-80 -80 160 160"><circle r="64" fill="#15173966" stroke="#d8c0ee88" stroke-width="2" stroke-dasharray="4 7"/><g opacity=".65">'+star+'</g></svg>未到访</button>');
+Array.from($('slots').children).forEach((b,k)=>b.onclick=()=>state.ids.includes(k)?show(k):popup('下一站的邮戳','大喵把路线藏起来了。明天打开手账，就能随机抵达一处没去过的地方。'));
+$('draw').textContent='✉　大喵来信 · '+t[6];
+$('draw').onclick=()=>popup(t[6],t[5]+'\n\n                                  —— 大喵',i);
+$('hint').textContent=n===5?'五站已集齐 · 每天回来读一句祝福':'每天随机抵达一站，集齐五枚邮戳还有一封信';
 $('extra').innerHTML=n===5?'<button class="secret">✦　第六封信　✦</button>':'';
-if(n===5)$('extra').firstChild.onclick=()=>popup('给收下这张卡的你','谢谢你，特意回来了五次。\n\n这本收藏册的最后一页，想留给你自己。今天有什么小事，值得你为自己颁一枚徽章呢？\n\n如果想把卡送给朋友，也请放心。你的星光会留在这里，朋友会在自己的手机上开启一段新旅程。',5)}
+if(n===5)$('extra').firstChild.onclick=()=>popup('相册的最后一张','搭配师，你发现了吗？这一路，暖暖在照片里，花愿镇在照片里，连我的尾巴都在。只有按快门的你，一次也没出现。\\n\\n所以这回换我来。暖暖已经在湖边等你啦，今天穿你最喜欢的那一套就好。\\n\\n三、二、一——烤肉！\\n\\n                    大喵和暖暖'.replaceAll('\\n','\n'),5)}
+
+
 function refresh(force=false){
 const d=new Date(),today=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;
 if(!force&&today===day)return;
@@ -84,7 +129,7 @@ try{localStorage.setItem(key,JSON.stringify(state))}catch{$('warn').textContent=
 show(state.today)}
 function start(){
 $('skyfield').innerHTML=repeat(85,()=>{let a=Math.random()*2+.6;return '<i style="left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;width:'+a+'px;height:'+a+'px;animation-delay:-'+Math.random()*7+'s"></i>'});
-$('info').onclick=()=>popup('收藏说明','每天第一次打开，随机点亮一枚还没有的徽章。点亮后可随时重读来信，不必连续打卡。\n\n进度只保存在当前浏览器里。换手机、换浏览器或清除网站数据，都会看到新的收藏册。五张卡共用入口，不区分实体卡。\n\n<a href="?legacy=1#sky">重访旧星图</a>　·　<a href="?legacy=1#rose">玫瑰徽章</a>');
+$('info').onclick=()=>popup('搭配师旅行指南','每天首次打开会随机盖一枚新邮戳，不必连续打卡。点邮戳重访，点画里的金色星星收下大喵的留影灵感。\n\n五站集齐后，记得拆开第六封信。找齐五颗奇想星还有一个隐藏称号。\n\n进度保存在当前浏览器。换设备或清除网站数据后不会同步。插画与信件均为同人创作，不是游戏内奖励。\n\n<a href="?legacy=1#sky">重访旧星图</a>');
 $('close').onclick=()=>$('modal').close();
 refresh();setInterval(()=>refresh(),30000);document.addEventListener('visibilitychange',()=>refresh());window.addEventListener('storage',e=>{if(e.key===key)refresh(true)})}
 if(location.hash==='#rose'||new URLSearchParams(location.search).has('legacy')){
