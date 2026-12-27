@@ -60,12 +60,105 @@ nav{padding-inline:3px}nav button{font-size:clamp(12px,3.35vw,14px);white-space:
 #gTracks small{color:#ffd497}#gTracks{margin:5px auto 13px}#onlyLikes{border-radius:25px;padding:0 14px;background:#ffffff12}
 #radioMini{margin:12px auto 0;display:flex;align-items:center;justify-content:center;gap:16px;background:#100e204d;border:1px solid #f5d9ac42;border-radius:26px;font-size:13px;width:88%;min-height:43px;color:#ffedcb}
 #radioMini:before{content:"♫";font-size:19px;color:#ffdfa8}#radioMini:after{content:"›"}
-@media(max-height:660px){#turntable{width:148px}#gram{padding-block:8px}#foil{font-size:36px}}#ostLinks{font-size:13px;color:var(--gold);margin:15px 0}#ostLinks summary{cursor:pointer;padding:9px}#ostLinks a{display:block;color:#fff1d5;padding:6px}#radioMini{width:97%;gap:9px}#gTitle h2{font-size:clamp(15px,4.9vw,21px);letter-spacing:1px}#open14,#albumSwap,#forget14{color:#ffdb9d;font-size:13px;min-height:40px;padding:0 9px}#localPanel p{font-size:14px;line-height:1.8}#localPanel small{font:12px Georgia;letter-spacing:2px;color:var(--gold)}#localPanel .plain{display:block;margin:auto}#gTracks small{white-space:nowrap}#gTracks button{font-size:13px}</style></head><body>
+@media(max-height:660px){#turntable{width:148px}#gram{padding-block:8px}#foil{font-size:36px}}#ostLinks{font-size:13px;color:var(--gold);margin:15px 0}#ostLinks summary{cursor:pointer;padding:9px}#ostLinks a{display:block;color:#fff1d5;padding:6px}#radioMini{width:97%;gap:9px}#gTitle h2{font-size:clamp(15px,4.9vw,21px);letter-spacing:1px}#open14,#albumSwap,#forget14{color:#ffdb9d;font-size:13px;min-height:40px;padding:0 9px}#localPanel p{font-size:14px;line-height:1.8}#localPanel small{font:12px Georgia;letter-spacing:2px;color:var(--gold)}#localPanel .plain{display:block;margin:auto}#gTracks small{white-space:nowrap}#gTracks button{font-size:13px}#parcel{height:100vh;height:100svh;min-height:520px;max-height:1100px;overflow:hidden;isolation:isolate;position:relative;text-align:center;background:radial-gradient(ellipse at 55% 92%,#8f597240,transparent 44%),radial-gradient(ellipse at 50% 42%,#544263 0%,#29284e 36%,#121834 67%,#080e24 100%);color:#ffe3b4}
+#parcel button{touch-action:manipulation}
+.skyDust,.gilt{position:absolute;inset:0;pointer-events:none}
+.skyDust i{position:absolute;border-radius:50%;box-shadow:0 0 6px 1px #ffe7b579;background:#fff1c9;animation:glint 4s ease-in-out infinite alternate}
+@keyframes glint{from{opacity:.22}to{opacity:.95}}
+.gilt{inset:13px;border:1px solid #eac590a8;outline:1px solid #f3d89a35;outline-offset:4px;border-radius:44px 5px;z-index:2}
+.gilt:before,.gilt:after{content:'✧';position:absolute;color:#ffda95;font-size:25px;line-height:1;background:#141631;top:0;left:19px;transform:translate(-50%,-14%)}
+.gilt:after{left:auto;top:auto;bottom:0;right:19px;transform:translate(50%,14%)}
+#skipBox{position:absolute;right:20px;top:max(15px,env(safe-area-inset-top));font:13px/44px serif;color:#ffebce;min-width:56px;z-index:3}
+.dedicate{position:absolute;left:0;right:0;top:17.5%;transform:translateY(-50%);text-shadow:0 2px 22px #f7d48f52}
+.dedicate .rule{letter-spacing:5px;font-size:11px}
+.dedicate h2{font:normal clamp(28px,8.3vw,42px)/1.5 'Songti SC','STSong',SimSun,serif;color:#ffe8c1;letter-spacing:3px;margin:6px 0}
+.dedicate i{font:italic 15px Georgia;color:#edc99f;letter-spacing:.7px}
+#unwrap{position:absolute;top:50%;left:50%;width:94%;width:min(98%,53svh);min-width:260px;aspect-ratio:400/380;transform:translate(-50%,-50%);overflow:visible}
+#unwrap svg{display:block;width:100%;height:100%;overflow:visible}
+#caseBase{filter:drop-shadow(0 12px 12px #050923ae)}
+#caseLid{filter:drop-shadow(0 5px 4px #05051690)}
+#leftTie,#rightTie,#knot,#caseLid,#caseBase,#lightPool{transform-box:fill-box;transform-origin:center}
+#lightPool{opacity:0;pointer-events:none}
+#giftFoot{position:absolute;left:0;right:0;top:84%;transform:translateY(-50%)}
+#giftFoot p{font-size:clamp(12px,3.5vw,16px);letter-spacing:2px;color:#f4e1d4}
+#bowBtn{background:linear-gradient(115deg,#bc8054,#ffe2a7 25%,#fff0cb 52%,#d8a571);color:#4c2624;border-radius:27px;box-shadow:0 4px 24px #b57b553b,inset 0 0 0 3px #ffedb8,inset 0 0 0 4px #ad7449;font-size:16px;letter-spacing:3px;width:205px;height:49px;margin:clamp(10px,2.3svh,24px) auto;display:block}
+#giftNo{font:10px Georgia;letter-spacing:3px;color:#e6c69a}
+#repack{position:absolute;left:19px;top:max(15px,env(safe-area-inset-top));color:#ffedbd;font-size:12px;z-index:4;height:44px;min-width:48px}
+#parcel.opening{pointer-events:none;animation:unveil .36s .84s ease-in both}
+.opening #leftTie{animation:loosen .56s ease-in forwards;--way:-190px;--turn:-21deg}
+.opening #rightTie{animation:loosen .56s ease-in forwards;--way:190px;--turn:21deg}
+.opening #knot{animation:unveil .25s ease-out forwards}
+.opening #caseLid{animation:liftLid .72s .26s cubic-bezier(.6,0,.38,1) forwards}
+.opening #caseBase{animation:dropCase .61s .46s ease-in forwards}
+.opening #lightPool{animation:glowBox .76s .27s ease-out forwards}
+.opening #giftFoot,.opening .dedicate{animation:unveil .36s ease-out forwards}
+@keyframes loosen{to{opacity:0;transform:translate(var(--way),35px) rotate(var(--turn)) scaleY(.38)}}
+@keyframes liftLid{to{opacity:0;transform:translateY(-175px) rotate(-10deg)}}
+@keyframes dropCase{to{opacity:0;transform:translateY(115px) scale(.95)}}
+@keyframes glowBox{0%{opacity:0;transform:scale(.5)}65%{opacity:1}100%{transform:scale(2.6);opacity:.08}}
+@keyframes unveil{to{opacity:0}}
+#book header{border-bottom:1px solid #e7c98b63;background:linear-gradient(115deg,#0c1026,var(--petal,#292847) 135%)}#book header strong{color:#ffe6b3;letter-spacing:3px;text-shadow:0 0 16px #fff2af5e}
+#book nav{border-top:1px solid #efca934a;background:linear-gradient(#181b37,#0c1026)}
+#book nav button[aria-current=true]{border-bottom:1px solid #efcd90;background:radial-gradient(ellipse at bottom,#be926131,transparent 72%);color:#ffe6b8}
+#book .picture:before{content:'';position:absolute;inset:9px 10px 1px;z-index:1;border:1px solid #ffdfab5e;border-bottom:none;border-radius:24px 4px 0 0;mask-image:linear-gradient(black,transparent 90%);pointer-events:none}
+#strip button[aria-pressed=true] img{box-shadow:0 0 12px #ffdc9d6b}
+#book #en{color:#ffe4b5}#vault .rule,#world .rule{letter-spacing:2px}
+@media(max-height:680px){.dedicate{top:18.7%}.dedicate h2{font-size:27px;margin:2px}.dedicate i{font-size:12px}#giftFoot{top:83%}#bowBtn{height:43px;margin:9px auto}#unwrap{width:min(87%,48svh);min-width:220px}#giftNo{font-size:9px}#skipBox{top:10px}}
+@media(max-width:365px){#invite .edition{letter-spacing:1px;font-size:10px}#invite .edition span{letter-spacing:1px}#repack{left:12px}}
+@media(prefers-reduced-motion:reduce){#parcel *,#parcel.opening{animation:none!important}}</style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="compass" viewBox="-50 -50 100 100"><g stroke="currentColor" fill="none" stroke-width="1"><circle r="31"/><circle r="34" stroke-dasharray="1 3"/><path d="M-35 -35L0 -14L35 -35L14 0L35 35L0 14L-35 35L-14 0Z"/><path d="M0 -48L9 -9L48 0L9 9L0 48L-9 9L-48 0L-9 -9Z"/><path fill="currentColor" d="M0 -48L9 -9L0 0L48 0L9 9L0 0V48L-9 9L0 0H-48L-9 -9L0 0Z"/><circle r="6" fill="currentColor"/></g></symbol>
 <symbol id="love" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.55" d="M12 21C9 18 2 14 2 8A5.3 5.3 0 0 1 12 6A5.3 5.3 0 0 1 22 8Q22 13 12 21Z"/></symbol></defs></svg>
-<main id="wrap">
-<section id="invite">
+<main id="wrap"><section hidden id="parcel" aria-label="限定礼盒">
+<div class="skyDust" aria-hidden="true"></div><div class="gilt"></div>
+<button id="skipBox">跳过 ›</button>
+<div class="dedicate"><div class="rule">MIRALAND</div><h2>予你，奇迹大陆</h2><i>For the one who found this star</i></div>
+<button id="unwrap" aria-label="解开丝带，查看邀请函">
+<svg viewBox="0 0 400 380" aria-hidden="true">
+<defs>
+<linearGradient id="foilBox" x2="0.7" y2="1"><stop stop-color="#fff2ba"/><stop offset=".33" stop-color="#d09553"/><stop offset=".58" stop-color="#ffefc2"/><stop offset="1" stop-color="#b6743c"/></linearGradient>
+<linearGradient id="boxBody" x2=".38" y2="1"><stop stop-color="#121022"/><stop offset=".35" stop-color="#39395d"/><stop offset=".65" stop-color="#262746"/><stop offset="1" stop-color="#10142e"/></linearGradient>
+<linearGradient id="boxCap" x2="1" y2=".08"><stop stop-color="#222243"/><stop offset=".25" stop-color="#565076"/><stop offset=".6" stop-color="#333253"/><stop offset="1" stop-color="#171a38"/></linearGradient>
+<linearGradient id="silk" x1="0" y1="0" x2=".9" y2=".6"><stop stop-color="#8b482d"/><stop offset=".18" stop-color="#e29e68"/><stop offset=".35" stop-color="#fff1c5"/><stop offset=".52" stop-color="#e8a571"/><stop offset=".73" stop-color="#a35835"/><stop offset=".9" stop-color="#ffdfa8"/><stop offset="1" stop-color="#c67c48"/></linearGradient>
+<linearGradient id="underSilk" x2="0" y2="1"><stop stop-color="#4c1d21"/><stop offset=".62" stop-color="#ba6540"/><stop offset="1" stop-color="#f6bf86"/></linearGradient>
+<radialGradient id="gleam"><stop stop-color="#fffadc"/><stop offset=".22" stop-color="#ffce8c" stop-opacity=".86"/><stop offset="1" stop-color="#fedcba" stop-opacity="0"/></radialGradient>
+<path id="orn" d="M98 203Q96 275 180 296M98 211Q81 242 117 260Q150 277 153 248Q153 232 134 237Q120 244 134 251M97 242Q129 228 115 212Q99 198 107 225M117 260Q114 282 94 278Q126 267 132 288Q141 305 158 296M115 267Q97 257 91 265M130 277Q148 268 155 279Q149 281 141 278"/>
+<g id="ribbonSide" stroke-linejoin="round">
+<path fill="url(#silk)" stroke="#ffe6b1" stroke-width=".75" d="M201 101C128 96 127 158 66 170Q48 175 27 173L46 188L33 214C113 211 114 131 199 119Z"/>
+<path d="M42 204C104 197 121 128 182 119Q136 126 107 174Q77 209 42 204" fill="#fce2ac" opacity=".6"/>
+<path d="M201 105C161 43 96 23 85 52C70 100 128 126 201 109Z" fill="url(#silk)" stroke="#ffe4b4"/>
+<path d="M198 107C154 76 89 44 89 73C89 92 139 121 198 107Z" fill="url(#underSilk)"/>
+<path d="M199 107C149 100 129 84 102 78Q134 82 171 92L197 103" fill="#743521"/>
+<path d="M86 60C107 15 166 74 195 101Q120 50 86 60" fill="#ffdfac" opacity=".42"/>
+<path d="M89 74C86 37 165 89 186 99" fill="none" stroke="#ffebc3" stroke-width="1.4"/>
+</g>
+</defs>
+<g fill="none" stroke="url(#foilBox)" opacity=".63"><circle cx="200" cy="188" r="165" stroke-width=".65" stroke-dasharray="1 4"/><path d="M31 179A169 169 0 0 1 369 179M49 265Q200 462 351 265" stroke-width=".7"/></g>
+<g id="caseBase">
+<rect x="72" y="131" width="256" height="186" rx="5" fill="url(#boxBody)" stroke="url(#foilBox)" stroke-width="2"/>
+<rect x="80" y="151" width="240" height="158" fill="none" stroke="#edc88a" stroke-width=".8"/>
+<rect x="84" y="155" width="232" height="150" fill="none" stroke="#bc895b" stroke-width=".6"/>
+<g fill="none" stroke="#ffd999" stroke-width=".95"><use href="#orn"/><use href="#orn" transform="translate(400 0) scale(-1 1)"/></g>
+<path fill="url(#silk)" d="M185 139H215V316H185Z"/><path d="M188 152V315M212 152V315" stroke="#ffe2a0" stroke-width="1"/>
+<path d="M73 163H327V179L73 196Z" fill="#07061a" opacity=".34"/>
+<g transform="translate(200 230)" stroke="url(#foilBox)"><circle r="42" fill="#1c1c38" stroke-width="2.5"/><circle fill="none" r="37" stroke-dasharray="1 2"/><path d="M0 -33L7 -10L21 -17L11 -3L32 0L10 5L20 18L6 11L0 34L-6 11L-20 18L-10 5L-32 0L-11 -3L-21 -17L-7 -10Z" fill="url(#foilBox)"/><path d="M0 -20L5 0L0 20L-5 0Z" fill="#fff9de"/></g>
+</g>
+<g id="caseLid">
+<path d="M59 118L92 96H308L341 118Z" fill="url(#boxCap)" stroke="#eec283"/>
+<rect x="59" y="118" width="282" height="48" rx="3" fill="url(#boxCap)" stroke="url(#foilBox)" stroke-width="2"/>
+<path d="M60 124H340M60 160H340" stroke="#e4bd8a" stroke-width=".7"/>
+<path fill="url(#silk)" d="M181 111H219V166H181Z"/>
+<g fill="#ffdfa0" font-size="12" text-anchor="middle"><text x="135" y="146">✧　✦　✧</text><text x="265" y="146">✧　✦　✧</text></g>
+<g id="leftTie"><use href="#ribbonSide"/></g><g id="rightTie"><use href="#ribbonSide" transform="translate(400 1) scale(-1 1)"/></g>
+<path id="knot" d="M180 94Q199 84 218 94Q226 108 217 121Q198 128 181 120Q174 106 180 94" fill="url(#silk)" stroke="#ffdfa1"/>
+</g>
+<g id="lightPool"><ellipse cx="200" cy="162" rx="194" ry="143" fill="url(#gleam)"/></g>
+<g fill="#ffe3ae" font-size="22"><text x="41" y="102">✧</text><text x="344" y="245">✦</text><text x="188" y="26">✧</text><text x="27" y="276">✦</text></g>
+</svg>
+</button>
+<div id="giftFoot"><p>从奇迹大陆寄来，等你亲手拆开。</p><button id="bowBtn">✧　解开丝带　✧</button><small id="giftNo"></small></div>
+</section>
+<section id="invite"><button id="repack" aria-label="重看礼盒">‹ 礼盒</button>
 <img class="cover" src="folio/p4.webp" fetchpriority="high" alt="蓝色花冠下的暖暖">
 <div class="shade"></div><button id="musicKey" aria-label="打开奇迹留声机" aria-pressed="false">♫</button><div id="stars"></div><div class="rim"></div>
 <div class="edition">✧　INFINITY NIKKI　✧<br><span>奇迹大陆　／　私人珍藏版</span></div>
@@ -460,6 +553,24 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>page(b.dataset.
 $('letter').onclick=()=>{$('book').hidden=true;$('invite').hidden=false;scrollTo(0,0)};
 $('guide').onclick=()=>popup('予你，奇迹大陆','给喜欢换装，也喜欢出发的你。点「四季」抽今日穿搭、打开奇迹留声机听每日原创曲目、保存壁纸或留一个愿望。每年生日和节日记得回来拆信。\n\n衣橱里有 20 张写真。读完「五帧来信」的五封短信，在珍藏里打开隐藏合照。收藏任意 5 张，在「珍藏」打开带编号的纪念卡；旅行手账每天寄来一枚新邮戳，集齐五站还有一封信。\n\n收藏和编号只存在当前浏览器。清除网站数据会重置进度。\n\n非官方同人礼物，非游戏奖励。写真版权归《无限暖暖》原权利方。标题、风格标签和信件为同人创作，旅途配图为主题示意。五帧来信采用游戏内实拍，另外 15 张可查看官网出处。\n\n<a href="?legacy=1#sky">重访旧星图</a>');
 $('seal').onclick=$('unseal').onclick=openBook;
+const parcel=$('parcel'),firstGift=key+'.unwrapped.v1';
+$('giftNo').textContent='PRIVATE EDITION　·　N° '+code;
+let speck=1958;function dustRand(){speck=speck*16807%2147483647;return speck/2147483647}
+parcel.querySelector('.skyDust').innerHTML=repeat(110,()=>{const size=dustRand()*1.8+.6;return '<i style="width:'+size+'px;height:'+size+'px;left:'+dustRand()*100+'%;top:'+dustRand()*100+'%;animation-delay:-'+dustRand()*6+'s"></i>'});
+let untieTimer;
+function showBox(){
+ clearTimeout(untieTimer);$('invite').hidden=true;parcel.hidden=false;parcel.classList.remove('opening');scrollTo(0,0)
+}
+function presentLetter(){
+ clearTimeout(untieTimer);parcel.hidden=true;parcel.classList.remove('opening');$('invite').hidden=false;put(firstGift,true);scrollTo(0,0)
+}
+function untie(){
+ if(parcel.hidden||parcel.classList.contains('opening'))return;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){presentLetter();return}
+ parcel.classList.add('opening');untieTimer=setTimeout(presentLetter,1200)
+}
+$('bowBtn').onclick=$('unwrap').onclick=untie;$('skipBox').onclick=presentLetter;$('repack').onclick=showBox;
+if(!get(firstGift,false))showBox();
 daily();setInterval(daily,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)daily()});
 document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||$('book').hidden||$('fashion').hidden)return;if(e.key==='ArrowRight')change(current+1);if(e.key==='ArrowLeft')change(current-1)});
 
