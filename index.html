@@ -60,7 +60,7 @@ nav{padding-inline:3px}nav button{font-size:clamp(12px,3.35vw,14px);white-space:
 #gTracks small{color:#ffd497}#gTracks{margin:5px auto 13px}#onlyLikes{border-radius:25px;padding:0 14px;background:#ffffff12}
 #radioMini{margin:12px auto 0;display:flex;align-items:center;justify-content:center;gap:16px;background:#100e204d;border:1px solid #f5d9ac42;border-radius:26px;font-size:13px;width:88%;min-height:43px;color:#ffedcb}
 #radioMini:before{content:"♫";font-size:19px;color:#ffdfa8}#radioMini:after{content:"›"}
-@media(max-height:660px){#turntable{width:148px}#gram{padding-block:8px}#foil{font-size:36px}}#ostLinks{font-size:13px;color:var(--gold);margin:15px 0}#ostLinks summary{cursor:pointer;padding:9px}#ostLinks a{display:block;color:#fff1d5;padding:6px}#radioMini{width:97%;gap:9px}</style></head><body>
+@media(max-height:660px){#turntable{width:148px}#gram{padding-block:8px}#foil{font-size:36px}}#ostLinks{font-size:13px;color:var(--gold);margin:15px 0}#ostLinks summary{cursor:pointer;padding:9px}#ostLinks a{display:block;color:#fff1d5;padding:6px}#radioMini{width:97%;gap:9px}#gTitle h2{font-size:clamp(15px,4.9vw,21px);letter-spacing:1px}#open14,#albumSwap,#forget14{color:#ffdb9d;font-size:13px;min-height:40px;padding:0 9px}#localPanel p{font-size:14px;line-height:1.8}#localPanel small{font:12px Georgia;letter-spacing:2px;color:var(--gold)}#localPanel .plain{display:block;margin:auto}#gTracks small{white-space:nowrap}#gTracks button{font-size:13px}</style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="compass" viewBox="-50 -50 100 100"><g stroke="currentColor" fill="none" stroke-width="1"><circle r="31"/><circle r="34" stroke-dasharray="1 3"/><path d="M-35 -35L0 -14L35 -35L14 0L35 35L0 14L-35 35L-14 0Z"/><path d="M0 -48L9 -9L48 0L9 9L0 48L-9 9L-48 0L-9 -9Z"/><path fill="currentColor" d="M0 -48L9 -9L0 0L48 0L9 9L0 0V48L-9 9L0 0H-48L-9 -9L0 0Z"/><circle r="6" fill="currentColor"/></g></symbol>
 <symbol id="love" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.55" d="M12 21C9 18 2 14 2 8A5.3 5.3 0 0 1 12 6A5.3 5.3 0 0 1 22 8Q22 13 12 21Z"/></symbol></defs></svg>
@@ -103,7 +103,7 @@ nav{padding-inline:3px}nav button{font-size:clamp(12px,3.35vw,14px);white-space:
 <dialog id="jar"><h2>星光许愿瓶</h2><p>给未来的自己留一句话。</p><textarea id="wishText" maxlength="180" placeholder="希望下次打开这封信时……"></textarea><button class="gold" id="cork">封存愿望</button><div id="written"></div><button class="plain" data-dismiss>收起</button></dialog>
 <dialog id="birth"><h2>你的纪念日</h2><p>只填生日的月和日。当天，大喵会送来一封信。</p><select aria-label="月" id="bm"></select> 月　<select aria-label="日" id="bd"></select> 日<br><button class="gold" id="keepDate">记住这一天</button><p id="dateResult"></p><button class="plain" id="forget">移除日期</button>　<button data-dismiss class="plain">返回</button></dialog>
 <dialog id="wall"><div class="row"><b>壁纸馆　/　20</b><button data-dismiss>关闭　×</button></div><p>轻触看大图，长按图片保存或点下载</p><div id="tiles"></div></dialog>
-<dialog id="full"><img id="large" alt="壁纸大图"><div class="row"><a id="download">下载图片 ↓</a><button data-dismiss>返回　×</button></div></dialog><dialog id="gram" aria-label="奇迹留声机">
+<dialog id="full"><img id="large" alt="壁纸大图"><div class="row"><a id="download">下载图片 ↓</a><button data-dismiss>返回　×</button></div></dialog><dialog id="localPanel"><small>LOCAL COLLECTION　/　14</small><h2>花与愿之歌</h2><p>一次选中 14 首 MP3，按歌名自动排序，每天一首。音频只存在当前浏览器，不上传，也不会同步到别人的手机。</p><input id="file14" type="file" accept="audio/mpeg,.mp3" multiple hidden><button id="pick14" class="gold" disabled>导入 14 首</button><p id="localInfo" role="status"></p><button id="albumSwap" hidden></button><button id="forget14" hidden>移除本机副本</button><button class="plain" data-dismiss>返回</button></dialog><dialog id="gram"  aria-label="奇迹留声机">
 <div class="gTop"><button id="gList" aria-label="打开音乐图鉴">☷ 图鉴</button><b>奇迹留声机</b><button data-dismiss>收起 ×</button></div>
 <div id="gDeck">
 <div id="gWhen"></div>
@@ -115,7 +115,7 @@ nav{padding-inline:3px}nav button{font-size:clamp(12px,3.35vw,14px);white-space:
 <div class="gControls"><button id="prevTrack" aria-label="上一首">Ⅰ◀</button><button id="gPlay" aria-label="播放">▶</button><button id="nextTrack" aria-label="下一首">▶Ⅰ</button></div>
 <div class="scrub"><label for="gVol">音量</label><input type="range" id="gVol" min="0" max="100"><span id="volNum"></span></div>
 <label class="memo"><input type="checkbox" id="onSeal"> 下次拆信时播放今天的曲子</label>
-<div id="gStatus" role="status"></div>
+<div id="gStatus" role="status"></div><button id="open14"><span id="albumLabel">画册原创 · 本机可导入原声</span>　›</button>
 </div>
 <div id="gShelf" hidden><div id="gCount"></div><button id="onlyLikes">只看收藏</button><div id="gTracks"></div><details id="ostLinks"><summary>《无限暖暖》游戏原声 · 外部试听</summary><small>前往 Apple Music，试听视所在地区而定</small><a href="https://music.apple.com/us/song/1792175608" target="_blank" rel="noopener noreferrer">Good Night, My Wish　↗</a><a href="https://music.apple.com/us/song/1792175607" target="_blank" rel="noopener noreferrer">Flight of the Paper Crane　↗</a><a href="https://music.apple.com/us/song/1792175604" target="_blank" rel="noopener noreferrer">Heartstring of a Flower　↗</a><a href="https://music.apple.com/us/song/1792176686" target="_blank" rel="noopener noreferrer">Hidden Wishes　↗</a></details><button id="gReturn" class="plain">返回唱片</button></div>
 </dialog><dialog id="modal"><div id="msg"></div><button class="gold" id="close">收好</button></dialog>
@@ -294,7 +294,7 @@ $('look').onclick=()=>{page('fashion');change(lucky)};
 document.querySelectorAll('[data-dismiss]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 $('papers').onclick=()=>{$('tiles').innerHTML='<b>游戏实拍 · 05</b>'+repeat(5,i=>thumb(i+15,false))+'<b>官方海报 · 15</b>'+repeat(15,i=>thumb(i,false));$('wall').showModal()};
 $('tiles').onclick=e=>{let b=e.target.closest('[data-id]');if(!b)return;let i=+b.dataset.id;$('large').src=$('download').href=frame(i);$('download').download=styles[i][0]+'.webp';$('full').showModal()};
-const sound=$('sound'), mk=daysKey+'.gram.', records=[
+const sound=$('sound');let mk=daysKey+'.gram.', records=[
 ['晨光小街','花愿镇的第一扇窗，刚刚推开。','#79464d'],
 ['花瓣落水时','湖面收下一朵花，还给天空一圈涟漪。','#663850'],
 ['写给风的信','飞过那片屋顶，替我向远方问声好。','#3c4b78'],
@@ -308,7 +308,7 @@ let songIndex=-1,todaySong=-1,manualDay=false,played=clean(get(mk+'played',[]),9
 const stampTime=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 function drawProgress(){
  const t=sound.currentTime||0,len=sound.duration||0;
- $('elapsed').textContent=stampTime(t);$('total').textContent=stampTime(len||(songIndex===8?30:42));$('seekTime').value=len?t*1000/len:0
+ $('elapsed').textContent=stampTime(t);$('total').textContent=stampTime(len||(useLocal?records[songIndex][3]:songIndex===8?30:42));$('seekTime').value=len?t*1000/len:0
 }
 function labelTrack(){
  const on=!sound.paused;
@@ -321,14 +321,14 @@ function labelTrack(){
 }
 let favoritesOnly=false;
 function recordList(){
- $('gCount').textContent='音乐图鉴　·　'+played.filter(i=>i<8).length+' / 8';
+ $('gCount').textContent='音乐图鉴　·　'+played.filter(i=>i<(useLocal?14:8)).length+(useLocal?' / 14':' / 8');
  $('onlyLikes').textContent=favoritesOnly?'显示全部':'只看收藏　'+favs.length;
- $('gTracks').innerHTML=records.map(([title],i)=>favoritesOnly&&!favs.includes(i)?'':'<button data-song="'+i+'"><span>'+(played.includes(i)?'✦':'✧')+'　'+title+(favs.includes(i)?'　♥':'')+'</span><small>'+(i===todaySong?'今日 · ':'')+(['周一','周二','周三','周四','周五','周六','周日','节日','环境音'][i])+'</small></button>').join('')||'点亮唱片旁的爱心，就能把它留在这里。'
+ $('gTracks').innerHTML=records.map(([title],i)=>favoritesOnly&&!favs.includes(i)?'':'<button data-song="'+i+'"><span>'+(played.includes(i)?'✦':'✧')+'　'+title+(favs.includes(i)?'　♥':'')+'</span><small>'+(i===todaySong?'今日 · ':'')+(useLocal?'No. '+num(i+1):['周一','周二','周三','周四','周五','周六','周日','节日','环境音'][i])+'</small></button>').join('')||'点亮唱片旁的爱心，就能把它留在这里。'
 }
 function recordPage(list){
  $('gShelf').hidden=!list;$('gDeck').hidden=list;$('gList').textContent=list?'‹ 唱片':'☷ 图鉴';if(list)recordList();$('gram').scrollTop=0
 }
-function announce(){ $('gStatus').textContent=songIndex===8?'自然环境声　·　单曲循环':'画册原创纯音乐　·　非游戏原声　·　单曲循环' }
+function announce(){ $('gStatus').textContent=useLocal?'花与愿之歌　·　单曲循环':songIndex===8?'自然环境声　·　单曲循环':'画册原创纯音乐　·　非游戏原声　·　单曲循环' }
 async function listen(){
  const ticket=++playRequest;
  announce();
@@ -337,14 +337,14 @@ async function listen(){
 function changeTrack(i,play){
  ++playRequest;sound.pause();songIndex=(i+records.length)%records.length;
  const [title,text,ink]=records[songIndex];
- sound.src=songIndex===8?'letter.mp3?v=stream2':'records/side'+songIndex+'.mp3';
+ if(activeURL){URL.revokeObjectURL(activeURL);activeURL=''}sound.src=useLocal?(activeURL=URL.createObjectURL(localTracks[songIndex])):songIndex===8?'letter.mp3?v=stream2':'records/side'+songIndex+'.mp3';
  $('gName').textContent=title;$('gLine').textContent=text;$('gram').style.setProperty('--c',ink);
- $('gWhen').textContent=(songIndex===8?'AMBIENT':songIndex===7?'SPECIAL EDITION':'SIDE 0'+(songIndex+1))+'　·　'+(songIndex===todaySong?'今日旋律':'自选曲目');
+ $('gWhen').textContent=(useLocal?'OST '+num(songIndex+1)+' / 14':songIndex===8?'AMBIENT':songIndex===7?'SPECIAL EDITION':'SIDE 0'+(songIndex+1))+'　·　'+(songIndex===todaySong?'今日旋律':'自选曲目');
  labelTrack();drawProgress();announce();if(play)listen()
 }
 function tuneDay(){
  const date=new Date(day*86400000),md=(date.getUTCMonth()+1)+'-'+date.getUTCDate();
- const n=(['1-1','12-6','12-24','12-25','12-31'].includes(md)||get(daysKey+'.birth','')===md)?7:(date.getUTCDay()+6)%7;
+ const n=useLocal?((day-4)%14+14)%14:(['1-1','12-6','12-24','12-25','12-31'].includes(md)||get(daysKey+'.birth','')===md)?7:(date.getUTCDay()+6)%7;
  if(n!==todaySong||manualDay!==day){manualDay=day;todaySong=n;changeTrack(n,!sound.paused);if(!$('gShelf').hidden)recordList()}
 }
 sound.onplay=sound.onpause=labelTrack;
@@ -359,10 +359,10 @@ $('prevTrack').onclick=()=>changeTrack(songIndex-1,true);$('nextTrack').onclick=
 $('gDay').onclick=()=>changeTrack(todaySong,true);
 $('seekTime').oninput=e=>{if(sound.duration)sound.currentTime=sound.duration*e.target.value/1000};
 $('gPlay').onclick=$('turntable').onclick=()=>{if(sound.paused)listen();else{++playRequest;sound.pause();labelTrack()}};
-$('gVol').value=get(mk+'volume',35);
+$('gVol').value=get(daysKey+'.gram.volume',35);
 function volume(){let v=Number($('gVol').value);sound.volume=v/100;sound.muted=v===0;$('volNum').textContent=v+'%'}
-volume();$('gVol').oninput=()=>{volume();put(mk+'volume',Number($('gVol').value))};
-$('onSeal').checked=get(mk+'seal',false)===true;$('onSeal').onchange=()=>put(mk+'seal',$('onSeal').checked);
+volume();$('gVol').oninput=()=>{volume();put(daysKey+'.gram.volume',Number($('gVol').value))};
+$('onSeal').checked=get(daysKey+'.gram.seal',false)===true;$('onSeal').onchange=()=>put(daysKey+'.gram.seal',$('onSeal').checked);
 $('onlyLikes').onclick=()=>{favoritesOnly=!favoritesOnly;recordList()};
 $('gList').onclick=()=>recordPage($('gShelf').hidden);$('gReturn').onclick=()=>recordPage(false);
 $('gTracks').onclick=e=>{const el=e.target.closest('[data-song]');if(!el)return;recordPage(false);changeTrack(Number(el.dataset.song),true)};
@@ -370,6 +370,63 @@ $('tune').onclick=$('gPlay').onclick;
 $('musicKey').onclick=$('radioMini').onclick=()=>{recordPage(false);$('gram').showModal()};
 let firstSeal=true;
 function openBook(){page('fashion');if(firstSeal&&$('onSeal').checked&&sound.paused)listen();firstSeal=false}
+
+const builtIn=records, baseKey=mk;let localTracks=[],useLocal=false,activeURL='',db=null;
+const localMeta=[["今日的心愿", "愿你的今天，从一个小小的愿望开始。", "#79464d", 118], ["花的心弦", "花瓣落在琴弦上，风替它奏了第一声。", "#663850", 146], ["飞吧，纸鹤", "这封信不用邮票，折成纸鹤就好。", "#3c4b78", 182], ["郊野的行歌", "沿着草尖的方向，走到风停下的地方。", "#255651", 249], ["愿望摇曳的街角", "转过街角，看看是谁在等你。", "#593869", 125], ["心愿的摇篮", "给还没实现的愿望，盖一条云朵被子。", "#81472d", 144], ["晚安，心愿", "晚安。今天走过的路，明天会开花。", "#314478", 188], ["愿望安睡于屋檐", "屋檐下藏着一颗睡着的星星。", "#814926", 143], ["许愿树下", "有一句悄悄话，只有树叶听到了。", "#79464d", 69], ["通向愿望深处", "跟着微光，再往前走一步。", "#663850", 128], ["隐秘的愿望", "有些心愿，只说给自己听就好。", "#3c4b78", 60], ["愿望沉眠之地", "在梦里休息一下，明天再出发。", "#255651", 70], ["乘一只纸鹤", "把今天的好心情，借给纸鹤做翅膀。", "#593869", 52], ["金色愿望，银色迷梦", "愿醒来时，指尖还留着一小片星光。", "#81472d", 169]];
+function useAlbum(flag){
+ useLocal=flag&&localTracks.length===14;
+ records=useLocal?localMeta:builtIn;
+ mk=useLocal?daysKey+'.ost14.':baseKey;
+ played=clean(get(mk+'played',[]),records.length);
+ favs=clean(get(mk+'likes',[]),records.length);
+ favoritesOnly=false;$('albumSwap').hidden=!localTracks.length;
+ $('albumSwap').textContent=useLocal?'切回原创曲目':'切到本机原声';
+ $('albumLabel').textContent=useLocal?'花与愿之歌 · 本机原声':'画册原创 · 本机可导入原声';
+ $('pick14').textContent=localTracks.length?'重新选择':'导入 14 首';
+ $('forget14').hidden=!localTracks.length;
+ put(baseKey+'useLocal',useLocal);sound.pause();manualDay=false;tuneDay();recordPage(false)
+}
+function fileDB(){
+ return new Promise((ok,bad)=>{
+ const req=indexedDB.open('MiralandLocalRecords',1);
+ req.onupgradeneeded=()=>req.result.createObjectStore('audio');
+ req.onerror=()=>bad(req.error);req.onsuccess=()=>ok(req.result)
+ })
+}
+function disk(op,items){
+ return new Promise((ok,bad)=>{
+ const tx=db.transaction('audio',op==='get'?'readonly':'readwrite'),s=tx.objectStore('audio');
+ const r=op==='get'?s.get('album'):op==='del'?s.delete('album'):s.put(items,'album');
+ tx.oncomplete=()=>ok(r.result);tx.onabort=()=>bad(tx.error)
+ })
+}
+$('open14').onclick=()=>$('localPanel').showModal();
+$('pick14').onclick=()=>$('file14').click();
+$('albumSwap').onclick=()=>{useAlbum(!useLocal);$('localPanel').close()};
+$('forget14').onclick=async()=>{
+ if(!confirm('仅移除本浏览器中的原声副本？不会删除电脑上的文件。'))return;
+ try{if(db)await disk('del');localTracks=[];useAlbum(false);$('localInfo').textContent='已移除浏览器副本。'}catch{$('localInfo').textContent='移除未成功，请检查浏览器存储设置。'}
+};
+$('file14').onchange=async e=>{
+ const files=[...e.target.files];e.target.value='';if(!files.length)return;
+ const norm=s=>s.replace(/[\s，,·_-]/g,'');
+ const sorted=localMeta.map(([title],i)=>files.find(f=>/\.mp3$/i.test(f.name)&&f.size>0&&f.size<30000000&&(norm(f.name.slice(0,-4)).endsWith(norm(title))||f.name===num(i+1)+'.mp3')));
+ if(sorted.includes(undefined)||new Set(sorted).size!==14){$('localInfo').textContent='请一次选齐 14 首，缺少：'+localMeta.filter((_,i)=>!sorted[i]).map(t=>t[0]).join('、');return}
+ $('localInfo').textContent='正在整理本机曲目…';$('pick14').disabled=true;
+ try{
+ const clips=await Promise.all(sorted.map(async f=>new Blob([await f.arrayBuffer()],{type:'audio/mpeg'})));
+ let saved=false;try{if(db){await disk('put',clips);saved=true}}catch{}
+ localTracks=clips;useAlbum(true);
+ $('localInfo').textContent=saved?'本机已保存 14 首。':'仅本次可用，浏览器未保存。';
+ $('localPanel').close();$('gStatus').textContent=$('localInfo').textContent+' 点 ▶ 试听。'
+ }catch{$('localInfo').textContent='读取失败，请重新选择本地 MP3。'}finally{$('pick14').disabled=false}
+};
+(async()=>{
+ try{db=await fileDB();const tracks=await disk('get');
+ if(tracks?.length===14){localTracks=tracks;useAlbum(get(baseKey+'useLocal',true));$('localInfo').textContent='已在此浏览器保存 14 首。'}
+ }catch{$('localInfo').textContent='此浏览器只支持本次试听。'}
+ finally{$('pick14').disabled=false}
+})();
 
 function remember(k,v){put(daysKey+k,v);if(JSON.stringify(get(daysKey+k,null))!==JSON.stringify(v)){alert('浏览器不允许本地保存，内容尚未存入。');return false}return true}
 function jar(){
