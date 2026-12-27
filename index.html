@@ -11,6 +11,12 @@ if(location.hash==='#sky' && CARD_TARGET){try{let t=new URL(CARD_TARGET);if(t.pr
 #world,#vault{padding:24px 6%;text-align:center}#world h2,#vault h2{margin:8px auto 20px}article{border-radius:18px 4px;overflow:hidden;background:#fff2dc;padding:7px;color:#382642;margin-bottom:21px}#scene{position:relative}#place{border-radius:13px 2px 0 0;aspect-ratio:1.73}#star{position:absolute;width:44px;height:44px;transform:translate(-50%,-50%);font-size:24px;color:#ffe27a;text-shadow:0 0 7px #ffecbb,0 2px 2px #6c3006;-webkit-text-stroke:1px #fffcde}#star.found{color:white;font-size:16px}.paper{padding:12px 13px}.paper strong{font-weight:400;letter-spacing:2px;font-size:20px}#date{font:italic 14px Georgia}#bless{text-align:left;padding:9px 0 14px;margin-top:6px;border-top:1px dashed #ac87687a}#read{font-size:14px;color:#80542b;border:1px solid #c4a370;border-radius:22px;padding:9px 22px}#routes{display:flex;margin:10px 0 15px;gap:6px}#routes button{flex:1;font-size:12px;min-width:0;color:#b8bfd7}#routes svg{display:block;width:100%;height:auto;max-width:60px;margin:auto}#routes button[aria-pressed=true]{color:#ffe497}#routes .empty{display:block;border:1px dashed #e5d5b58a;border-radius:50%;aspect-ratio:1;line-height:44px;width:45px;margin:6px auto;font-size:20px}.gold{border-radius:34px;background:linear-gradient(110deg,#ebbd84,#fff0ca,#ecc491);color:#412737;font-size:15px;letter-spacing:2px;padding:12px 22px;box-shadow:inset 0 0 0 3px #fffbe757;margin-top:12px}button:disabled{opacity:.65}.plain{margin:20px 0;padding:8px 18px;border-bottom:1px solid var(--gold)}
 dialog{width:min(90%,411px);border:1px solid #d9bb86;padding:26px 22px;border-radius:25px 5px;background:linear-gradient(155deg,#363855,#15162f);color:#fff1d5;text-align:center;max-height:91svh}dialog::backdrop{background:#07081ee8}dialog p{white-space:pre-line}#msg svg{width:86px;height:86px}#msg p{text-align:left;line-height:1.9;font-size:15px;margin:12px auto}#msg h2{font-size:22px}#viewer,#keepsake{max-height:99svh;padding:0;border:0;border-radius:0;background:#080b20;width:min(100%,540px)}#viewer img{height:calc(98svh - 58px);object-fit:contain}dialog .row{padding:4px 18px;font-size:14px}#gallery{width:min(94%,520px);padding:6px 11px 17px}#grid,#treasure{display:grid;grid-template-columns:repeat(3,1fr);gap:15px 9px;margin-top:14px}#grid button,#treasure button{font-size:12px;letter-spacing:1px}#grid img,#treasure img{aspect-ratio:.7;object-position:50% 30%;border-radius:9px 3px;margin-bottom:5px}#print{position:relative;aspect-ratio:.62;max-height:calc(97svh - 86px);margin:auto;isolation:isolate}#memory,.grad{position:absolute;inset:0;height:100%}.grad{background:linear-gradient(#090e3280,transparent 20%,transparent 40%,#0e1331 91%)}.words,.label{position:absolute;width:100%;left:0}.label{top:6%;font-size:9px;letter-spacing:2px;color:white}.words{bottom:6%}.words h2{font-size:clamp(20px,6vw,31px)}.words svg{width:38px;height:38px}.words #stamp{margin-top:13px;font-size:10px}#warn:not(:empty){position:fixed;top:0;background:#702735;color:white;z-index:8}#keepsake p{font-size:13px;margin:5px auto}
 @media(max-height:690px){.invitecopy p{font-size:13px;margin-top:9px}.invitecopy{bottom:calc(var(--fold) + 7%)}#unseal{bottom:4%}.edition{top:23px}#lookbook h2{font-size:25px}#strip button{width:44px}.words svg{display:none}.picture{min-height:333px}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+#grid b{grid-column:1/-1;color:var(--gold);font-size:13px;letter-spacing:2px}
+#note{pointer-events:auto;border:1px solid #ffdfb68a;border-radius:20px;color:#fff3d9;background:#17132485;padding:8px 14px;margin-bottom:9px;font-size:13px}
+.special #attr{max-width:82%;letter-spacing:.4px;font-size:13px;line-height:1.6}
+#nextNote{display:block;margin:18px auto 0;color:var(--gold)}
+.film{display:flex;gap:3px;margin:10px auto 20px;transform:rotate(-3deg);border:5px solid ivory;background:ivory}
+.film button{flex:1;min-width:0}.film img{height:105px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="compass" viewBox="-50 -50 100 100"><g stroke="currentColor" fill="none" stroke-width="1"><circle r="31"/><circle r="34" stroke-dasharray="1 3"/><path d="M-35 -35L0 -14L35 -35L14 0L35 35L0 14L-35 35L-14 0Z"/><path d="M0 -48L9 -9L48 0L9 9L0 48L-9 9L-48 0L-9 -9Z"/><path fill="currentColor" d="M0 -48L9 -9L0 0L48 0L9 9L0 0V48L-9 9L0 0H-48L-9 -9L0 0Z"/><circle r="6" fill="currentColor"/></g></symbol>
@@ -29,8 +35,8 @@ dialog{width:min(90%,411px);border:1px solid #d9bb86;padding:26px 22px;border-ra
 <section hidden id="book">
 <header><button id="letter" aria-label="重看邀请函">‹　邀函</button><strong>予你，奇迹大陆</strong><button id="guide" aria-label="收藏与来源说明">说明</button></header>
 <section id="fashion">
-<div class="picture"><button id="zoom" aria-label="查看完整写真"><img id="portrait" alt="暖暖写真"></button><div class="tag" id="serial"></div><button id="all" aria-label="浏览全部写真">⠿　图集</button>
-<div class="story"><div id="en"></div><h2 id="name"></h2><div id="attr"></div><button id="heart" aria-label="珍藏这张写真"><svg><use href="#love"/></svg></button></div></div>
+<div class="picture" id="pictureBox"><button id="zoom" aria-label="查看完整写真"><img id="portrait" alt="暖暖写真"></button><div class="tag" id="serial"></div><button id="all" aria-label="浏览全部写真">⠿　图集</button>
+<div class="story"><button id="note" hidden>✉　拆开这封信</button><div id="en"></div><h2 id="name"></h2><div id="attr"></div><button id="heart" aria-label="珍藏这张写真"><svg><use href="#love"/></svg></button></div></div>
 <div id="strip"></div><p id="hey" aria-live="polite">左右轻扫换装　·　点写真看全图</p>
 </section>
 <section id="world" hidden>
@@ -38,13 +44,13 @@ dialog{width:min(90%,411px);border:1px solid #d9bb86;padding:26px 22px;border-ra
 <article><div id="scene"><img id="place" alt=""><button id="star" aria-label="收集奇想星">★</button></div><div class="paper"><div class="row"><strong id="town"></strong><span id="date"></span></div><p id="bless"></p><button id="read"></button></div></article>
 <div class="row"><span id="miles"></span><span id="found"></span></div><div id="routes"></div><p id="hint"></p><button class="gold" id="six" hidden>拆开第六封信</button>
 </section>
-<section id="vault" hidden><div class="rule">THE KEEPSAKE</div><h2>我的珍藏</h2><p id="progress"></p><button class="gold" id="reward">领取限定纪念卡</button><div id="treasure"></div><button id="collect" class="plain">去挑选写真　›</button></section>
+<section id="vault" hidden><div class="rule">THE KEEPSAKE</div><h2>我的珍藏</h2><p id="progress"></p><button class="gold" id="reward">领取限定纪念卡</button><div><button class="plain" id="nextNote"></button><button id="surprise" class="gold" hidden>✦　信封底下的合照</button></div><div id="treasure"></div><button id="collect" class="plain">去挑选写真　›</button></section>
 <nav><button data-page="fashion">✦　绮梦衣橱</button><button data-page="world">⌖　旅行手账</button><button data-page="vault">♡　珍藏</button></nav></section>
 <div id="warn" role="status"></div>
 </main>
 <dialog id="modal"><div id="msg"></div><button class="gold" id="close">收好</button></dialog>
 <dialog id="viewer"><div id="zoomed"></div><div class="row"><a id="source" rel="noopener noreferrer" target="_blank">查看官网原作 ↗</a><button id="back">返回　×</button></div></dialog>
-<dialog id="gallery"><div class="row"><b>绮梦衣橱　/　15</b><button id="done">关闭　×</button></div><div id="grid"></div></dialog>
+<dialog id="gallery"><div class="row"><b>全部写真　/　20</b><button id="done">关闭　×</button></div><div id="grid"></div></dialog>
 <dialog id="keepsake"><div id="print"><img id="memory" alt="珍藏写真"><div class="grad"></div><div class="rim"></div><div class="label">MIRALAND　·　PRIVATE EDITION</div><div class="words"><svg><use href="#compass"/></svg><h2>予你，奇迹大陆</h2><p>愿你穿过万千风景，<br>依然喜欢镜子里的自己。</p><div id="stamp"></div></div></div><div class="row"><button id="switch">换一张写真</button><button id="exit">收起　×</button></div><p>截屏留存　·　只属于这本画册的纪念编号</p></dialog>
 <script>/*DATA*/
 if(location.hash==='#rose'||new URLSearchParams(location.search).has('legacy')){
@@ -94,34 +100,59 @@ const styles=[
 ['金叶之夏','SUNLIT LEAVES','清新 · 蝶翼与嫩芽',880,'#344120'],
 ['星辰侧影','MOONLIT MUSE','华丽 · 金蝶与星砂',519,'#261c34'],
 ['月下奇遇','A LITTLE WISH','梦幻 · 大喵与星芒',57,'#192047']];
+styles.push(
+['绯色夜宴','I   /   VELVET NIGHT','今晚的星光，恰好落在你的发梢。',0,'#391a29'],
+['霜花初醒','II   /   FROST BLOOM','在花瓣上醒来的露珠，装得下整座森林。',0,'#203743'],
+['晴空来信','III   /   SUNLIT LETTER','穿上喜欢的裙子，去赴一场晴天的约。',0,'#493044'],
+['小城午后','IV   /   A SLOW AFTERNOON','今天没有任务。去街角等一只路过的小猫吧。',0,'#472426'],
+['风捎来的花','V   /   WILDFLOWER','风从奇迹大陆来，捎给你一朵还没取名的花。',0,'#29392d']);
+const pos=k=>[44,49,51,47,39][k-15]??50;
+const frame=k=>src(k>=15?k+5:k);
+const letters=[
+'出门前，大喵问我，今晚的舞会有多隆重？我说，不知道呀，只是今天特别想穿这条裙子。\n\n愿你也常有这样不需要理由的好心情。',
+'我低头看花的时候，帽檐碰落了一颗露珠。大喵坚持说，那是一颗还没睡醒的奇想星。\n\n下次遇到这样的小事，记得讲给喜欢听故事的人。',
+'说好去追云，结果半路停下来挑了好久的缎带。等我们出发时，云早就飘远了。\n\n不过，今天的蝴蝶结打得特别漂亮。',
+'街角的猫没有来。倒是大喵，提着一袋刚出炉的面包，坐在我旁边陪我等了好久。\n\n原来这就是今天的奇遇。',
+'我把那朵没名字的花夹在了这一页。等你再翻开的时候，它也许已经有了名字。\n\n叫它「出发」怎么样？'];
 const key='stars-da6a3b46e0e80e.album.v1',likes='stars-da6a3b46e0e80e.styles.v1';
 function get(k,def){try{return JSON.parse(localStorage.getItem(k))??def}catch{return def}}
 function put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{$('warn').textContent='浏览器未允许保存，进度仅在本次打开时有效。'}}
 const clean=(arr,n)=>[...new Set(Array.isArray(arr)?arr.filter(x=>Number.isInteger(x)&&x>=0&&x<n):[])];
-let hearts=clean(get(likes,[]),15),found=clean(get(key+'.whim',[]),5),state=get(key,{}),current=0,where=0,day,card=0;
+let hearts=clean(get(likes,[]),20),found=clean(get(key+'.whim',[]),5),state=get(key,{}),current=15,where=0,day,card=0;
 let code=get(key+'.edition','');if(!/^[A-F0-9]{6}$/.test(code)){code=Array.from(crypto.getRandomValues(new Uint8Array(3)),x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();put(key+'.edition',code)}
 const num=n=>String(n).padStart(2,'0'),src=n=>'folio/p'+n+'.webp';
-const photo=k=>'<img src="'+src(k)+'" alt="暖暖 · '+styles[k][0]+'">';
-const thumb=(k,kind)=>'<button aria-label="查看'+styles[k][0]+'" data-id="'+k+'"><img loading="lazy" src="folio/t'+k+'.webp" alt="">'+(kind?styles[k][0]:'')+'</button>';
+const photo=k=>'<img src="'+frame(k)+'" alt="暖暖 · '+styles[k][0]+'">';
+const thumb=(k,kind)=>'<button aria-label="查看'+styles[k][0]+'" data-id="'+k+'"><img style="object-position:'+pos(k)+'% 30%" loading="lazy"  src="folio/t'+k+'.webp" alt="">'+(kind?styles[k][0]:'')+'</button>';
 function popup(title,txt,icon=''){ $('msg').innerHTML=icon+'<h2>'+title+'</h2><p>'+txt+'</p>';$('modal').showModal() }
 $('close').onclick=()=>$('modal').close();
 $('stars').innerHTML=repeat(49,k=>'<i style="left:'+(k%2?Math.random()*18:82+Math.random()*17)+'%;top:'+Math.random()*90+'%;font-size:'+(4+Math.random()*11)+'px;animation-delay:-'+Math.random()*5+'s">✦</i>');
 function change(k){
  current=(k+styles.length)%styles.length;
  const [name,en,attr,page,bg]=styles[current];
- $('portrait').src=src(current);$('portrait').alt='暖暖 · '+name;
+ $('portrait').style.objectPosition=pos(current)+'% 26%';$('portrait').src=frame(current);
+ $('note').hidden=current<15;$('pictureBox').classList.toggle('special',current>=15);$('portrait').alt='暖暖 · '+name;
  $('name').textContent=name;$('en').textContent=en;$('attr').textContent=attr;
- $('serial').textContent='N° '+num(current+1)+'　/　15';
+ $('serial').textContent=current>=15?'五帧来信 · '+num(current-14):'N° '+num(current+1)+'　/　15';
  $('book').style.setProperty('--base',bg);$('book').style.setProperty('--fog',bg+'ac');
  $('heart').setAttribute('aria-pressed',hearts.includes(current));
- [...$('strip').children].forEach((el,i)=>el.setAttribute('aria-pressed',i===current));
- const e=$('strip').children[current];$('strip').scrollLeft=e.offsetLeft-$('strip').offsetLeft+$('strip').clientWidth*-.5+e.clientWidth/2;
+ [...$('strip').children].forEach((el,i)=>el.setAttribute('aria-pressed',Number(el.dataset.id)===current));
+ const e=$('strip').querySelector('[data-id="'+current+'"]');$('strip').scrollLeft=e.offsetLeft-$('strip').offsetLeft+$('strip').clientWidth*-.5+e.clientWidth/2;
  $('hey').textContent='左右轻扫换装　·　轻触写真看全图';
 }
-function openPhoto(k){$('zoomed').innerHTML=photo(k);$('source').href='https://infinitynikki.nuanpaper.com/news/'+styles[k][3];$('viewer').showModal()}
+let opened=clean(get(key+'.post',[]),5);
+function showNote(){
+ let i=current-15;if(i<0)return;
+ if(!opened.includes(i)){opened.push(i);put(key+'.post',opened)}
+ popup(styles[current][0],letters[i]+'\n\n—— 暖暖　·　'+opened.length+' / 5'+(opened.length===5?'\n「珍藏」里有张藏在信封底下的合照。':''))
+}
+$('note').onclick=showNote;
+$('surprise').onclick=()=>popup('快门响起之前','大喵说，拍合照要把最喜欢的事物都放进去。于是有了花、裙子、阳光，还有一小块留给你的天空。\n\n愿你每次出发，都有喜欢的衣服可穿，有想去的地方可选。','<div class="film">'+repeat(5,i=>thumb(15+i,false))+'</div>');
+$('msg').onclick=e=>{let b=e.target.closest('[data-id]');if(b){$('modal').close();page('fashion');change(+b.dataset.id)}};
+$('nextNote').onclick=()=>{page('fashion');change(15+([0,1,2,3,4].find(i=>!opened.includes(i))??0))};
+function openPhoto(k){$('source').textContent=k>=15?'打开横版大图 ↗':'查看官网原作 ↗';$('zoomed').innerHTML=photo(k);$('source').href=k>=15?frame(k):'https://infinitynikki.nuanpaper.com/news/'+styles[k][3];$('viewer').showModal()}
 $('zoom').onclick=()=>{if(Date.now()-swiped>380)openPhoto(current)};
 $('back').onclick=()=>$('viewer').close();
-$('strip').innerHTML=repeat(15,k=>thumb(k,false));$('grid').innerHTML=repeat(15,k=>thumb(k,true));
+$('strip').innerHTML=repeat(20,k=>thumb((15+k)%20,false));$('grid').innerHTML='<b>五帧来信　·　05</b>'+repeat(5,k=>thumb(15+k,true))+'<b>绮梦衣橱　·　15</b>'+repeat(15,k=>thumb(k,true));
 $('all').onclick=()=>$('gallery').showModal();$('done').onclick=()=>$('gallery').close();
 for(let id of ['strip','grid','treasure'])$(id).onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;
  if($('gallery').open)$('gallery').close();page('fashion');change(+b.dataset.id)};
@@ -129,20 +160,22 @@ let swiped=0,touch;
 $('zoom').addEventListener('touchstart',e=>touch=e.touches[0],{passive:true});
 $('zoom').addEventListener('touchend',e=>{if(!touch)return;let t=e.changedTouches[0],dx=t.clientX-touch.clientX;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(t.clientY-touch.clientY)*1.4){swiped=Date.now();change(current+(dx<0?1:-1))}touch=null},{passive:true});
 $('heart').onclick=()=>{
- hearts=clean(get(likes,hearts),15);const n=hearts.length;
+ hearts=clean(get(likes,hearts),20);const n=hearts.length;
  hearts=hearts.includes(current)?hearts.filter(k=>k!==current):[...hearts,current];put(likes,hearts);
  $('heart').setAttribute('aria-pressed',hearts.includes(current));
- $('hey').textContent=(hearts.length>n?'已珍藏':'已移出')+'　·　'+hearts.length+' / 15　·　'+(hearts.length<5?'再选 '+(5-hearts.length)+' 张解锁纪念卡':'在「珍藏」查看纪念卡');
+ $('hey').textContent=(hearts.length>n?'已珍藏':'已移出')+'　·　'+hearts.length+' / 20　·　'+(hearts.length<5?'再选 '+(5-hearts.length)+' 张解锁纪念卡':'在「珍藏」查看纪念卡');
  if(n===4&&hearts.length===5&&!get(key+'.gift',false)){
  put(key+'.gift',true);popup('你的纪念卡到了','大喵从相册里挑了又挑，最后还是把决定权交给了你。\\n\\n去「珍藏」选一张最喜欢的暖暖写真，做成只属于你的纪念卡吧。'.replaceAll('\\n','\n'),badge(5,'gift'))}
 };
 function vault(){
- const n=hearts.length;$('progress').textContent='已珍藏 '+n+' / 15　·　'+(n<5?'再选 '+(5-n)+' 张解锁纪念卡':'纪念卡已解锁');
+ $('nextNote').textContent='✉　五帧来信　'+opened.length+' / 5　·　'+(opened.length===5?'重读':'继续拆信');
+ $('surprise').hidden=opened.length<5;
+ const n=hearts.length;$('progress').textContent='已珍藏 '+n+' / 20　·　'+(n<5?'再选 '+(5-n)+' 张解锁纪念卡':'纪念卡已解锁');
  $('reward').disabled=n<5;$('reward').textContent=n<5?'✧　等待第五颗心':'✦　打开我的纪念卡';
  $('treasure').innerHTML=hearts.map(k=>thumb(k,true)).join('');
  $('collect').textContent=n?'继续挑选写真　›':'去衣橱点亮爱心　›';
 }
-function drawCard(){const k=hearts[card%hearts.length];$('memory').src=src(k);$('stamp').textContent='N° '+code+'　/　'+styles[k][0]}
+function drawCard(){const k=hearts[card%hearts.length];$('memory').style.objectPosition=pos(k)+'% center';$('memory').src=frame(k);$('stamp').textContent='N° '+code+'　/　'+styles[k][0]}
 $('reward').onclick=()=>{if(hearts.length<5)return;card=0;drawCard();$('keepsake').showModal()};
 $('switch').onclick=()=>{card++;drawCard()};$('exit').onclick=()=>$('keepsake').close();$('collect').onclick=()=>page('fashion');
 const points=[[69,42],[29,57],[44,53],[62,30],[34,34]];
@@ -177,7 +210,7 @@ function page(id){
 }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>page(b.dataset.page));
 $('letter').onclick=()=>{$('book').hidden=true;$('invite').hidden=false;scrollTo(0,0)};
-$('guide').onclick=()=>popup('予你，奇迹大陆','给喜欢换装，也喜欢出发的你。\n\n衣橱里有 15 张写真。收藏任意 5 张，在「珍藏」打开带编号的纪念卡；旅行手账每天寄来一枚新邮戳，集齐五站还有一封信。\n\n收藏和编号只存在当前浏览器。清除网站数据会重置进度。\n\n非官方同人礼物，非游戏奖励。写真版权归《无限暖暖》原权利方。标题、风格标签和信件为同人创作，旅途配图为主题示意。点开写真可查看官网出处。\n\n<a href="?legacy=1#sky">重访旧星图</a>');
+$('guide').onclick=()=>popup('予你，奇迹大陆','给喜欢换装，也喜欢出发的你。\n\n衣橱里有 20 张写真。读完「五帧来信」的五封短信，在珍藏里打开隐藏合照。收藏任意 5 张，在「珍藏」打开带编号的纪念卡；旅行手账每天寄来一枚新邮戳，集齐五站还有一封信。\n\n收藏和编号只存在当前浏览器。清除网站数据会重置进度。\n\n非官方同人礼物，非游戏奖励。写真版权归《无限暖暖》原权利方。标题、风格标签和信件为同人创作，旅途配图为主题示意。五帧来信采用游戏内实拍，另外 15 张可查看官网出处。\n\n<a href="?legacy=1#sky">重访旧星图</a>');
 $('seal').onclick=$('unseal').onclick=()=>page('fashion');
 daily();setInterval(daily,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)daily()});
 document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||$('book').hidden||$('fashion').hidden)return;if(e.key==='ArrowRight')change(current+1);if(e.key==='ArrowLeft')change(current-1)});
