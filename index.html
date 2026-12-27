@@ -37,14 +37,37 @@ nav{padding-inline:3px}nav button{font-size:clamp(12px,3.35vw,14px);white-space:
 #book header{background:linear-gradient(100deg,var(--petal,#10142b),#10142b)}
 #musicKey{position:absolute;right:14px;top:16px;z-index:4;border-radius:50%;width:35px;height:35px;border:1px solid #f2dfad91;background:#14193480;color:#fff4d3}
 #musicKey[aria-pressed=true]{background:#ffe0ab;color:#3c2344}
-@media(max-width:350px){.edition{letter-spacing:1px}#musicKey{right:5px;top:8px}#season{padding-inline:4%}}</style></head><body>
+@media(max-width:350px){.edition{letter-spacing:1px}#musicKey{right:5px;top:8px}#season{padding-inline:4%}}#gram{--c:#965278;max-height:94svh;width:min(94%,420px);padding:15px 20px 20px;border-radius:26px 6px;background:radial-gradient(ellipse at 50% 26%,var(--c),transparent 58%),linear-gradient(#181632,#100f20);scrollbar-width:thin}
+.gTop,#gTitle,.scrub,.gControls{display:flex;align-items:center;justify-content:space-between}
+.gTop b{font-size:17px;letter-spacing:3px;font-weight:400}.gTop button,#gDay,#onlyLikes{font-size:13px;min-height:38px;color:var(--gold)}
+#gWhen,#gCount{font:12px Georgia;letter-spacing:2px;color:#ffe3ba;margin:11px auto 14px}
+#turntable{display:block;margin:0 auto 14px;width:min(62vw,31svh,244px);aspect-ratio:1;position:relative;border-radius:50%}
+#vinyl,#foil,#arm,#arm:before,#arm:after{position:absolute;display:grid;place-items:center}
+#vinyl{inset:0;border:1px solid #f3d19c99;border-radius:50%;box-shadow:0 8px 20px #0d091c98,inset 0 0 0 5px #12101e;background:repeating-radial-gradient(transparent 0px 2px,#06041580 2px 3px),conic-gradient(#100d18,#766c76 13%,#1e1529 26%,#080812 47%,#6f6274 63%,#191524 74%,#100d18);animation:spinDisc 16s linear infinite paused}
+#foil{inset:27%;border-radius:50%;font:54px Georgia;color:#fff0bf;border:1px solid #f9da94;box-shadow:0 0 0 4px #140f20,0 0 0 5px #f3cc8c88,inset 0 0 0 5px #341d3066;background:radial-gradient(circle,#0d0d20 4%,#ffde98 5%,var(--c) 9%,#1a1c35 95%)}
+#arm{top:4%;right:-4%;height:47%;width:6px;border-radius:4px;background:linear-gradient(90deg,#c48447,#feebbe,#a26130);transform-origin:center 0;transform:rotate(-4deg);transition:transform .4s}
+#arm:before,#arm:after{content:"";background:linear-gradient(120deg,#ae6333,#fff2be,#b27847);box-shadow:0 3px 6px #130c23a6}
+#arm:before{width:25px;height:25px;border-radius:50%;top:-9px}#arm:after{width:13px;height:23px;bottom:-12px;border-radius:4px}
+#gram.playing #arm{transform:rotate(24deg)}#gram.playing #vinyl{animation-play-state:running}
+@keyframes spinDisc{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){#vinyl{animation:none}}
+#gTitle h2{font-size:23px;letter-spacing:3px;margin:0}#gTitle button{width:42px}#gLove{font:27px Georgia;color:#ffcfbb}
+#gram #gLine{margin:4px -4px 10px;font-size:13px;min-height:24px;color:#f7dfde}
+.scrub{gap:7px;color:#e5d9cc;font:12px Georgia}.scrub input{flex:1;min-width:0;accent-color:#f5d296;height:25px}.scrub span,.scrub time,.scrub label{width:34px}
+.gControls{justify-content:center;gap:24px;margin:7px auto}.gControls button{font:15px Georgia;width:44px;height:44px;color:#ffdfaa;letter-spacing:-2px}
+#gPlay{background:linear-gradient(120deg,#fff3db,#e2ad65);color:#291827;width:53px;height:53px;border-radius:50%;font:19px Georgia}
+.memo,#gStatus{font-size:12px;display:block;margin-top:9px;color:#e7d0b8}.memo input{accent-color:#ffd499;vertical-align:middle}
+#gTracks button{width:100%;display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #ead0b538;font-size:14px}
+#gTracks small{color:#ffd497}#gTracks{margin:5px auto 13px}#onlyLikes{border-radius:25px;padding:0 14px;background:#ffffff12}
+#radioMini{margin:12px auto 0;display:flex;align-items:center;justify-content:center;gap:16px;background:#100e204d;border:1px solid #f5d9ac42;border-radius:26px;font-size:13px;width:88%;min-height:43px;color:#ffedcb}
+#radioMini:before{content:"♫";font-size:19px;color:#ffdfa8}#radioMini:after{content:"›"}
+@media(max-height:660px){#turntable{width:148px}#gram{padding-block:8px}#foil{font-size:36px}}#ostLinks{font-size:13px;color:var(--gold);margin:15px 0}#ostLinks summary{cursor:pointer;padding:9px}#ostLinks a{display:block;color:#fff1d5;padding:6px}#radioMini{width:97%;gap:9px}</style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="compass" viewBox="-50 -50 100 100"><g stroke="currentColor" fill="none" stroke-width="1"><circle r="31"/><circle r="34" stroke-dasharray="1 3"/><path d="M-35 -35L0 -14L35 -35L14 0L35 35L0 14L-35 35L-14 0Z"/><path d="M0 -48L9 -9L48 0L9 9L0 48L-9 9L-48 0L-9 -9Z"/><path fill="currentColor" d="M0 -48L9 -9L0 0L48 0L9 9L0 0V48L-9 9L0 0H-48L-9 -9L0 0Z"/><circle r="6" fill="currentColor"/></g></symbol>
 <symbol id="love" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.55" d="M12 21C9 18 2 14 2 8A5.3 5.3 0 0 1 12 6A5.3 5.3 0 0 1 22 8Q22 13 12 21Z"/></symbol></defs></svg>
 <main id="wrap">
 <section id="invite">
 <img class="cover" src="folio/p4.webp" fetchpriority="high" alt="蓝色花冠下的暖暖">
-<div class="shade"></div><button id="musicKey" aria-label="播放溪水声" aria-pressed="false">♫</button><div id="stars"></div><div class="rim"></div>
+<div class="shade"></div><button id="musicKey" aria-label="打开奇迹留声机" aria-pressed="false">♫</button><div id="stars"></div><div class="rim"></div>
 <div class="edition">✧　INFINITY NIKKI　✧<br><span>奇迹大陆　／　私人珍藏版</span></div>
 <div class="invitecopy"><div class="rule">A LETTER FOR YOU</div>
 <h1>予你，奇迹大陆</h1><div class="script">Miraland, For You</div>
@@ -66,21 +89,36 @@ nav{padding-inline:3px}nav button{font-size:clamp(12px,3.35vw,14px);white-space:
 </section>
 <section id="vault" hidden><div class="rule">THE KEEPSAKE</div><h2>我的珍藏</h2><p id="progress"></p><button class="gold" id="reward">领取限定纪念卡</button><div><button class="plain" id="nextNote"></button><button id="surprise" class="gold" hidden>✦　信封底下的合照</button></div><div id="treasure"></div><button id="collect" class="plain">去挑选写真　›</button></section>
 <section id="season" hidden>
-<div class="row"><span id="month"></span><button id="tune">♫　听溪水</button></div>
-<h2 id="seasonName"></h2>
+<div class="row"><span id="month"></span><button id="tune">♫　留声机</button></div>
+<h2 id="seasonName"></h2><button id="radioMini" style="margin:-4px auto 13px"></button>
 <button id="festival" hidden></button>
 <div id="oracle"><button id="reveal"><svg><use href="#compass"/></svg><b>抽取今日穿搭</b><small>一日一签　·　轻触翻开</small></button>
 <button hidden id="look"><img id="lookPic" alt="今日搭配"><span><small id="lucky"></small><b id="lookName"></b>去衣橱看这套　›</span></button></div>
 <div id="verse"><small>✦　今 日 来 信　✦</small><p id="messageToday"></p></div>
 <div id="trio"><button id="bottle">♧<span>许愿瓶</span></button><button id="papers">▧<span>壁纸馆</span></button><button id="birthday">✧<span>纪念日</span></button></div>
 <small>愿望和生日仅保存在此浏览器，不会上传</small>
-</section><audio id="sound" loop preload="none" src="letter.mp3?v=stream2"></audio><nav><button data-page="fashion">✦　绮梦衣橱</button><button data-page="season">✧ 四季</button><button data-page="world">⌖　旅行手账</button><button data-page="vault">♡　珍藏</button></nav></section>
+</section><audio id="sound" loop preload="none"></audio><nav><button data-page="fashion">✦　绮梦衣橱</button><button data-page="season">✧ 四季</button><button data-page="world">⌖　旅行手账</button><button data-page="vault">♡　珍藏</button></nav></section>
 <div id="warn" role="status"></div>
 </main>
 <dialog id="jar"><h2>星光许愿瓶</h2><p>给未来的自己留一句话。</p><textarea id="wishText" maxlength="180" placeholder="希望下次打开这封信时……"></textarea><button class="gold" id="cork">封存愿望</button><div id="written"></div><button class="plain" data-dismiss>收起</button></dialog>
 <dialog id="birth"><h2>你的纪念日</h2><p>只填生日的月和日。当天，大喵会送来一封信。</p><select aria-label="月" id="bm"></select> 月　<select aria-label="日" id="bd"></select> 日<br><button class="gold" id="keepDate">记住这一天</button><p id="dateResult"></p><button class="plain" id="forget">移除日期</button>　<button data-dismiss class="plain">返回</button></dialog>
 <dialog id="wall"><div class="row"><b>壁纸馆　/　20</b><button data-dismiss>关闭　×</button></div><p>轻触看大图，长按图片保存或点下载</p><div id="tiles"></div></dialog>
-<dialog id="full"><img id="large" alt="壁纸大图"><div class="row"><a id="download">下载图片 ↓</a><button data-dismiss>返回　×</button></div></dialog><dialog id="modal"><div id="msg"></div><button class="gold" id="close">收好</button></dialog>
+<dialog id="full"><img id="large" alt="壁纸大图"><div class="row"><a id="download">下载图片 ↓</a><button data-dismiss>返回　×</button></div></dialog><dialog id="gram" aria-label="奇迹留声机">
+<div class="gTop"><button id="gList" aria-label="打开音乐图鉴">☷ 图鉴</button><b>奇迹留声机</b><button data-dismiss>收起 ×</button></div>
+<div id="gDeck">
+<div id="gWhen"></div>
+<button id="turntable" aria-label="播放或暂停">
+<span id="vinyl"><span id="foil">✧</span></span><span id="arm"></span></button>
+<div id="gTitle"><button id="gDay">今日</button><h2 id="gName"></h2><button id="gLove" aria-label="收藏此曲">♡</button></div>
+<p id="gLine"></p>
+<div class="scrub"><time id="elapsed">0:00</time><input type="range" id="seekTime" aria-label="播放进度" min="0" max="1000" value="0"><time id="total">0:42</time></div>
+<div class="gControls"><button id="prevTrack" aria-label="上一首">Ⅰ◀</button><button id="gPlay" aria-label="播放">▶</button><button id="nextTrack" aria-label="下一首">▶Ⅰ</button></div>
+<div class="scrub"><label for="gVol">音量</label><input type="range" id="gVol" min="0" max="100"><span id="volNum"></span></div>
+<label class="memo"><input type="checkbox" id="onSeal"> 下次拆信时播放今天的曲子</label>
+<div id="gStatus" role="status"></div>
+</div>
+<div id="gShelf" hidden><div id="gCount"></div><button id="onlyLikes">只看收藏</button><div id="gTracks"></div><details id="ostLinks"><summary>《无限暖暖》游戏原声 · 外部试听</summary><small>前往 Apple Music，试听视所在地区而定</small><a href="https://music.apple.com/us/song/1792175608" target="_blank" rel="noopener noreferrer">Good Night, My Wish　↗</a><a href="https://music.apple.com/us/song/1792175607" target="_blank" rel="noopener noreferrer">Flight of the Paper Crane　↗</a><a href="https://music.apple.com/us/song/1792175604" target="_blank" rel="noopener noreferrer">Heartstring of a Flower　↗</a><a href="https://music.apple.com/us/song/1792176686" target="_blank" rel="noopener noreferrer">Hidden Wishes　↗</a></details><button id="gReturn" class="plain">返回唱片</button></div>
+</dialog><dialog id="modal"><div id="msg"></div><button class="gold" id="close">收好</button></dialog>
 <dialog id="viewer"><div id="zoomed"></div><div class="row"><a id="source" rel="noopener noreferrer" target="_blank">查看官网原作 ↗</a><button id="back">返回　×</button></div></dialog>
 <dialog id="gallery"><div class="row"><b>全部写真　/　20</b><button id="done">关闭　×</button></div><div id="grid"></div></dialog>
 <dialog id="keepsake"><div id="print"><img id="memory" alt="珍藏写真"><div class="grad"></div><div class="rim"></div><div class="label">MIRALAND　·　PRIVATE EDITION</div><div class="words"><svg><use href="#compass"/></svg><h2>予你，奇迹大陆</h2><p>愿你穿过万千风景，<br>依然喜欢镜子里的自己。</p><div id="stamp"></div></div></div><div class="row"><button id="switch">换一张写真</button><button id="exit">收起　×</button></div><p>截屏留存　·　只属于这本画册的纪念编号</p></dialog>
@@ -232,7 +270,7 @@ const opening='花愿镇的钟敲了三下。|大喵把最后一块饼干留给�
 const closing='愿今天也有人记得你的小喜好。|去走一条平时不走的小路吧。|愿你有一段不赶时间的午后。|今天，就从一件喜欢的小事开始。|愿你拍下的风景里，也有自己的笑脸。|把今天最开心的一秒留给自己吧。|愿你想念的远方，离你近一点。|偶尔走慢一点，也会遇到好风景。|愿你穿自己喜欢的颜色，不必等到特别的日子。|给自己留一点发呆的空白吧。|愿今天有一份刚刚好的惊喜。|想做的事，先试一小步就好。|愿你在熟悉的地方也能遇到新鲜事。|累了就歇一歇，冒险可以明天继续。|愿你遇见一个值得反复回想的瞬间。|记得夸夸认真生活的自己。|愿今天的烦恼比一片羽毛还轻。'.split('|');
 function verse(d){return opening[d%23]+'\n'+closing[(d*7)%17]}
 let lucky=0;
-function annual(){
+function annual(){tuneDay();
  const now=new Date(day*86400000),m=now.getUTCMonth()+1,dd=now.getUTCDate(),md=m+'-'+dd;
  const [title,en,ink,scene]=[['冬日星邮','WINTER','#343e71',19],['春风花信','SPRING','#79405e',15],['盛夏浮光','SUMMER','#205365',16],['秋日金笺','AUTUMN','#784433',18]][Math.floor(m%12/3)];
  $('wrap').style.setProperty('--petal',ink);$('oracle').style.setProperty('--view','url('+src(scene)+')');
@@ -256,10 +294,83 @@ $('look').onclick=()=>{page('fashion');change(lucky)};
 document.querySelectorAll('[data-dismiss]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 $('papers').onclick=()=>{$('tiles').innerHTML='<b>游戏实拍 · 05</b>'+repeat(5,i=>thumb(i+15,false))+'<b>官方海报 · 15</b>'+repeat(15,i=>thumb(i,false));$('wall').showModal()};
 $('tiles').onclick=e=>{let b=e.target.closest('[data-id]');if(!b)return;let i=+b.dataset.id;$('large').src=$('download').href=frame(i);$('download').download=styles[i][0]+'.webp';$('full').showModal()};
-const sound=$('sound');sound.volume=.35;
-function audioLabel(){$('tune').textContent=sound.paused?'♫　听溪水':'Ⅱ　暂停';$('musicKey').setAttribute('aria-pressed',!sound.paused);$('musicKey').setAttribute('aria-label',sound.paused?'播放溪水声':'暂停溪水声')}
-sound.onplay=sound.onpause=audioLabel;
-$('musicKey').onclick=$('tune').onclick=()=>{if(sound.paused)sound.play().catch(()=>popup('溪水声暂时没有响起','请检查网络后再试一次。'));else sound.pause()};
+const sound=$('sound'), mk=daysKey+'.gram.', records=[
+['晨光小街','花愿镇的第一扇窗，刚刚推开。','#79464d'],
+['花瓣落水时','湖面收下一朵花，还给天空一圈涟漪。','#663850'],
+['写给风的信','飞过那片屋顶，替我向远方问声好。','#3c4b78'],
+['绿野慢行','把地图收起来，跟着草尖摇摆的方向走。','#255651'],
+['丝绒舞会','裙摆转了一个圈，星光也跟着跳了起来。','#593869'],
+['河灯如星','一盏一盏的灯，漂成了另一条银河。','#81472d'],
+['窗边的蓝调','晚安，搭配师。今天的月亮替你守夜。','#314478'],
+['金色信封','这一枚烫金邮戳，留给特别的今天。','#814926'],
+['林间溪水','在下一段旅途开始以前，听听树叶和水流。','#235464']];
+let songIndex=-1,todaySong=-1,manualDay=false,played=clean(get(mk+'played',[]),9),favs=clean(get(mk+'likes',[]),9),playRequest=0;
+const stampTime=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+function drawProgress(){
+ const t=sound.currentTime||0,len=sound.duration||0;
+ $('elapsed').textContent=stampTime(t);$('total').textContent=stampTime(len||(songIndex===8?30:42));$('seekTime').value=len?t*1000/len:0
+}
+function labelTrack(){
+ const on=!sound.paused;
+ $('gram').classList.toggle('playing',on);
+ $('gPlay').textContent=on?'Ⅱ':'▶';$('gPlay').setAttribute('aria-label',on?'暂停':'播放');
+ $('musicKey').setAttribute('aria-pressed',on);$('musicKey').textContent=on?'Ⅱ':'♫';
+ $('tune').textContent=on?'Ⅱ　暂停':'▶　播放';
+ $('radioMini').textContent='奇迹留声机　·　'+records[songIndex][0];
+ $('gLove').textContent=favs.includes(songIndex)?'♥':'♡';$('gLove').setAttribute('aria-pressed',favs.includes(songIndex));
+}
+let favoritesOnly=false;
+function recordList(){
+ $('gCount').textContent='音乐图鉴　·　'+played.filter(i=>i<8).length+' / 8';
+ $('onlyLikes').textContent=favoritesOnly?'显示全部':'只看收藏　'+favs.length;
+ $('gTracks').innerHTML=records.map(([title],i)=>favoritesOnly&&!favs.includes(i)?'':'<button data-song="'+i+'"><span>'+(played.includes(i)?'✦':'✧')+'　'+title+(favs.includes(i)?'　♥':'')+'</span><small>'+(i===todaySong?'今日 · ':'')+(['周一','周二','周三','周四','周五','周六','周日','节日','环境音'][i])+'</small></button>').join('')||'点亮唱片旁的爱心，就能把它留在这里。'
+}
+function recordPage(list){
+ $('gShelf').hidden=!list;$('gDeck').hidden=list;$('gList').textContent=list?'‹ 唱片':'☷ 图鉴';if(list)recordList();$('gram').scrollTop=0
+}
+function announce(){ $('gStatus').textContent=songIndex===8?'自然环境声　·　单曲循环':'画册原创纯音乐　·　非游戏原声　·　单曲循环' }
+async function listen(){
+ const ticket=++playRequest;
+ announce();
+ try{await sound.play()}catch(e){if(ticket===playRequest&&e.name!=='AbortError')$('gStatus').textContent='播放未开始，请再点一次播放或检查网络。'}
+}
+function changeTrack(i,play){
+ ++playRequest;sound.pause();songIndex=(i+records.length)%records.length;
+ const [title,text,ink]=records[songIndex];
+ sound.src=songIndex===8?'letter.mp3?v=stream2':'records/side'+songIndex+'.mp3';
+ $('gName').textContent=title;$('gLine').textContent=text;$('gram').style.setProperty('--c',ink);
+ $('gWhen').textContent=(songIndex===8?'AMBIENT':songIndex===7?'SPECIAL EDITION':'SIDE 0'+(songIndex+1))+'　·　'+(songIndex===todaySong?'今日旋律':'自选曲目');
+ labelTrack();drawProgress();announce();if(play)listen()
+}
+function tuneDay(){
+ const date=new Date(day*86400000),md=(date.getUTCMonth()+1)+'-'+date.getUTCDate();
+ const n=(['1-1','12-6','12-24','12-25','12-31'].includes(md)||get(daysKey+'.birth','')===md)?7:(date.getUTCDay()+6)%7;
+ if(n!==todaySong||manualDay!==day){manualDay=day;todaySong=n;changeTrack(n,!sound.paused);if(!$('gShelf').hidden)recordList()}
+}
+sound.onplay=sound.onpause=labelTrack;
+sound.onplaying=()=>{announce();labelTrack();markHeard()};
+sound.onloadedmetadata=drawProgress;sound.ontimeupdate=()=>{
+ drawProgress();
+ };
+function markHeard(){if(!sound.paused&&!played.includes(songIndex)){played.push(songIndex);put(mk+'played',played);if(!$('gShelf').hidden)recordList()}
+};
+$('gLove').onclick=()=>{favs=favs.includes(songIndex)?favs.filter(i=>i!==songIndex):favs.concat(songIndex);put(mk+'likes',favs);labelTrack()};
+$('prevTrack').onclick=()=>changeTrack(songIndex-1,true);$('nextTrack').onclick=()=>changeTrack(songIndex+1,true);
+$('gDay').onclick=()=>changeTrack(todaySong,true);
+$('seekTime').oninput=e=>{if(sound.duration)sound.currentTime=sound.duration*e.target.value/1000};
+$('gPlay').onclick=$('turntable').onclick=()=>{if(sound.paused)listen();else{++playRequest;sound.pause();labelTrack()}};
+$('gVol').value=get(mk+'volume',35);
+function volume(){let v=Number($('gVol').value);sound.volume=v/100;sound.muted=v===0;$('volNum').textContent=v+'%'}
+volume();$('gVol').oninput=()=>{volume();put(mk+'volume',Number($('gVol').value))};
+$('onSeal').checked=get(mk+'seal',false)===true;$('onSeal').onchange=()=>put(mk+'seal',$('onSeal').checked);
+$('onlyLikes').onclick=()=>{favoritesOnly=!favoritesOnly;recordList()};
+$('gList').onclick=()=>recordPage($('gShelf').hidden);$('gReturn').onclick=()=>recordPage(false);
+$('gTracks').onclick=e=>{const el=e.target.closest('[data-song]');if(!el)return;recordPage(false);changeTrack(Number(el.dataset.song),true)};
+$('tune').onclick=$('gPlay').onclick;
+$('musicKey').onclick=$('radioMini').onclick=()=>{recordPage(false);$('gram').showModal()};
+let firstSeal=true;
+function openBook(){page('fashion');if(firstSeal&&$('onSeal').checked&&sound.paused)listen();firstSeal=false}
+
 function remember(k,v){put(daysKey+k,v);if(JSON.stringify(get(daysKey+k,null))!==JSON.stringify(v)){alert('浏览器不允许本地保存，内容尚未存入。');return false}return true}
 function jar(){
  let list=get(daysKey+'.wishes',[]);$('written').replaceChildren();
@@ -290,8 +401,8 @@ function page(id){
 }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>page(b.dataset.page));
 $('letter').onclick=()=>{$('book').hidden=true;$('invite').hidden=false;scrollTo(0,0)};
-$('guide').onclick=()=>popup('予你，奇迹大陆','给喜欢换装，也喜欢出发的你。点「四季」抽今日穿搭、听溪水声、保存壁纸或留一个愿望。每年生日和节日记得回来拆信。\n\n衣橱里有 20 张写真。读完「五帧来信」的五封短信，在珍藏里打开隐藏合照。收藏任意 5 张，在「珍藏」打开带编号的纪念卡；旅行手账每天寄来一枚新邮戳，集齐五站还有一封信。\n\n收藏和编号只存在当前浏览器。清除网站数据会重置进度。\n\n非官方同人礼物，非游戏奖励。写真版权归《无限暖暖》原权利方。标题、风格标签和信件为同人创作，旅途配图为主题示意。五帧来信采用游戏内实拍，另外 15 张可查看官网出处。\n\n<a href="?legacy=1#sky">重访旧星图</a>');
-$('seal').onclick=$('unseal').onclick=()=>page('fashion');
+$('guide').onclick=()=>popup('予你，奇迹大陆','给喜欢换装，也喜欢出发的你。点「四季」抽今日穿搭、打开奇迹留声机听每日原创曲目、保存壁纸或留一个愿望。每年生日和节日记得回来拆信。\n\n衣橱里有 20 张写真。读完「五帧来信」的五封短信，在珍藏里打开隐藏合照。收藏任意 5 张，在「珍藏」打开带编号的纪念卡；旅行手账每天寄来一枚新邮戳，集齐五站还有一封信。\n\n收藏和编号只存在当前浏览器。清除网站数据会重置进度。\n\n非官方同人礼物，非游戏奖励。写真版权归《无限暖暖》原权利方。标题、风格标签和信件为同人创作，旅途配图为主题示意。五帧来信采用游戏内实拍，另外 15 张可查看官网出处。\n\n<a href="?legacy=1#sky">重访旧星图</a>');
+$('seal').onclick=$('unseal').onclick=openBook;
 daily();setInterval(daily,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)daily()});
 document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||$('book').hidden||$('fashion').hidden)return;if(e.key==='ArrowRight')change(current+1);if(e.key==='ArrowLeft')change(current-1)});
 
