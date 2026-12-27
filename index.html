@@ -5,7 +5,7 @@ const CARD_TARGET = "";
 if(location.hash==='#sky' && CARD_TARGET){try{let t=new URL(CARD_TARGET);if(t.protocol==='https:'&&!t.username&&!t.password&&t.origin+t.pathname!==location.origin+location.pathname)location.replace(t.href)}catch{}}
 </script>
 
-<link rel="preload" href="folio/p4.webp" as="image">
+<link rel="preload" href="lite/cover.webp" as="image">
 <style>*{box-sizing:border-box}body,h1,h2,p{margin:0}body{background:radial-gradient(ellipse at 50% 25%,#414872,#0b0c1e 74%) fixed;color:#ffefd2;font:15px/1.7 'Songti SC',SimSun,'Noto Serif CJK SC',serif;--gold:#f6d394}button,a{font:inherit;color:inherit;touch-action:manipulation}button{background:none;border:0;padding:0;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid white;outline-offset:2px}img{display:block;width:100%;object-fit:cover}svg{width:1em;height:1em}button svg{vertical-align:middle}button:active{opacity:.8}[hidden]{display:none!important}main{max-width:500px;margin:auto;position:relative;box-shadow:0 0 90px #04051980;min-height:100svh;background:#10162d}#invite{height:100vh;height:100svh;min-height:600px;max-height:1060px;isolation:isolate;position:relative;overflow:hidden;text-align:center;background:#0c1837;--fold:max(15%,112px)}.cover,.shade,.rim,.fold,#stars,.grad{position:absolute;pointer-events:none}.cover{top:0;height:81%;object-position:50% 25%}.shade{inset:0;background:linear-gradient(#060d27aa,transparent 17%,transparent 36%,#13193180 48%,#0c1735ef 66%,#0b1634 81%),radial-gradient(ellipse at 52% 33%,transparent 22%,#10153340 68%)}.rim{inset:13px;border:1px solid #f5d491a8;border-radius:42px 6px;z-index:3;box-shadow:0 0 0 4px #111c3b26,inset 0 0 0 4px #fff2d00a}.rim:before,.rim:after{content:'✧';font-size:22px;color:#ffe5a6;position:absolute;top:2px;right:7px;text-shadow:0 0 8px #ffcc73}.rim:after{left:7px;bottom:2px;top:auto;right:auto}.edition{position:absolute;top:max(30px,env(safe-area-inset-top));width:100%;letter-spacing:3px;font:12px/1.85 Georgia;letter-spacing:3px;text-shadow:0 2px 8px #182245}.edition span{font-size:10px;letter-spacing:2px}.invitecopy{position:absolute;bottom:calc(var(--fold) + 8%);width:100%;text-shadow:0 2px 14px #040a24}.rule{color:var(--gold);display:flex;align-items:center;gap:12px;justify-content:center;font:10px Georgia;letter-spacing:3px}.rule:before,.rule:after{content:'';width:38px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}.rule:after{transform:rotate(180deg)}h1,.words h2{font-size:clamp(31px,8.9vw,45px);font-weight:normal;letter-spacing:3px;color:#ffe6af;line-height:1.52;margin:8px 0 0}.script{font:italic 19px/1.2 'Palatino Linotype',Georgia;letter-spacing:1px;color:#ffeac6}.invitecopy p{margin-top:2.3svh;color:#fdf3ed;font-size:clamp(13px,3.55vw,16px);letter-spacing:.5px;line-height:1.95}.fold{bottom:0;width:100%;height:calc(var(--fold) + 8%);background:linear-gradient(157deg,#334670,transparent 54%),linear-gradient(203deg,#283858,#111932);clip-path:polygon(0 0,50% 35%,100% 0,100% 100%,0 100%)}.fold:after{content:'';position:absolute;inset:0;background:#f7d295;clip-path:polygon(0 0,50% 35%,100% 0,100% 1%,50% 36%,0 1%)}#seal{position:absolute;bottom:var(--fold);left:50%;transform:translate(-50%,50%) rotate(-9deg);width:clamp(66px,10svh,90px);aspect-ratio:1;border-radius:47% 54% 48% 54%/50% 45% 55% 50%;background:linear-gradient(142deg,#b06e28,#ffe2a5 26%,#b87936 50%,#e5bd70 70%,#8f4d21);box-shadow:0 6px 15px #0009,inset 0 2px 2px #fff4c9,inset 0 -3px 2px #723b1b;display:grid;place-items:center}#seal span{width:83%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;box-shadow:inset 1px 2px 4px #682b05,0 2px 1px #fff2bd;background:linear-gradient(150deg,#935129,#f4c880 72%);color:#ffedb9}#seal svg{width:86%;height:86%;filter:drop-shadow(0 2px 1px #6e310b)}#unseal{position:absolute;bottom:3.9%;left:0;width:100%;font-size:13px;letter-spacing:4px;padding:5px}#stars{inset:0}#stars i{position:absolute;color:#fff2c5;animation:spark 3.6s infinite alternate;text-shadow:0 0 9px #fff6cd;font-style:normal}@keyframes spark{from{opacity:.14}to{opacity:.97}}
 #book{--base:#351931;background:linear-gradient(#10142b,var(--base));min-height:100svh;padding-bottom:calc(73px + env(safe-area-inset-bottom))}header,nav,.row{display:flex;align-items:center;justify-content:space-between}header{padding:0 19px;height:57px;background:#10142b;border-bottom:1px solid #fff2c529}header strong{font-weight:400;letter-spacing:3px;font-size:17px}header button,.row button{font-size:13px;min-height:42px;color:var(--gold)}nav{position:fixed;width:min(100%,500px);bottom:0;z-index:5;background:#10142bf7;border-top:1px solid #ffe6b740;padding:7px 12px calc(7px + env(safe-area-inset-bottom))}nav button{height:46px;flex:1;color:#c7c6d7;font-size:14px}nav button[aria-current=true]{color:#ffe4a4;background:linear-gradient(90deg,transparent,#ffdf981a,transparent);border-bottom:1px solid #eed199}.picture{position:relative;isolation:isolate;height:calc(100svh - 262px - env(safe-area-inset-bottom));min-height:375px;max-height:770px;touch-action:pan-y}.picture:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 48%,var(--fog) 75%,var(--base) 100%);pointer-events:none}#zoom,#portrait{width:100%;height:100%;object-position:center 26%}#zoom{cursor:zoom-in}.tag,#all{position:absolute;top:18px;color:#fff5df;background:#14152e7a;border:1px solid #ffefcd70;border-radius:22px;font-size:12px;letter-spacing:1px;padding:6px 14px}.tag{left:16px;font:italic 14px Georgia;padding:9px 14px}#all{right:16px}.story{position:absolute;z-index:2;bottom:9px;left:7%;right:6%;pointer-events:none;text-shadow:0 1px 12px #0c071e}#en,#stamp,.label{font:11px Georgia;color:#ffdfad;letter-spacing:3px}h2{font-size:26px;letter-spacing:4px;font-weight:normal}.story h2{font-size:clamp(27px,8vw,39px);line-height:1.5;color:white}#attr{font-size:13px;letter-spacing:2px}#heart{position:absolute;right:0;bottom:13%;pointer-events:auto;width:46px;height:46px;border-radius:50%;border:1px solid #fff6de99;background:#12062038;fill:transparent}#heart[aria-pressed=true]{fill:#ffacd1}#heart svg{width:23px;height:23px}#strip{display:flex;gap:11px;overflow-x:auto;scrollbar-width:none;padding:11px 23px;background:var(--base)}#strip::-webkit-scrollbar{display:none}#strip button{flex:none;width:clamp(49px,14vw,64px);aspect-ratio:.79;position:relative}#strip img{height:100%;border-radius:26px 26px 3px 3px;object-position:50% 25%;opacity:.7}#strip button[aria-pressed=true] img{outline:1px solid var(--gold);outline-offset:3px;opacity:1}#hey,#hint,#progress,#keepsake p{text-align:center;font-size:12px;letter-spacing:1px;color:#e4d9d9;margin:7px auto}#hey{margin:0;padding:6px 0;background:var(--base)}
 #world,#vault{padding:24px 6%;text-align:center}#world h2,#vault h2{margin:8px auto 20px}article{border-radius:18px 4px;overflow:hidden;background:#fff2dc;padding:7px;color:#382642;margin-bottom:21px}#scene{position:relative}#place{border-radius:13px 2px 0 0;aspect-ratio:1.73}#star{position:absolute;width:44px;height:44px;transform:translate(-50%,-50%);font-size:24px;color:#ffe27a;text-shadow:0 0 7px #ffecbb,0 2px 2px #6c3006;-webkit-text-stroke:1px #fffcde}#star.found{color:white;font-size:16px}.paper{padding:12px 13px}.paper strong{font-weight:400;letter-spacing:2px;font-size:20px}#date{font:italic 14px Georgia}#bless{text-align:left;padding:9px 0 14px;margin-top:6px;border-top:1px dashed #ac87687a}#read{font-size:14px;color:#80542b;border:1px solid #c4a370;border-radius:22px;padding:9px 22px}#routes{display:flex;margin:10px 0 15px;gap:6px}#routes button{flex:1;font-size:12px;min-width:0;color:#b8bfd7}#routes svg{display:block;width:100%;height:auto;max-width:60px;margin:auto}#routes button[aria-pressed=true]{color:#ffe497}#routes .empty{display:block;border:1px dashed #e5d5b58a;border-radius:50%;aspect-ratio:1;line-height:44px;width:45px;margin:6px auto;font-size:20px}.gold{border-radius:34px;background:linear-gradient(110deg,#ebbd84,#fff0ca,#ecc491);color:#412737;font-size:15px;letter-spacing:2px;padding:12px 22px;box-shadow:inset 0 0 0 3px #fffbe757;margin-top:12px}button:disabled{opacity:.65}.plain{margin:20px 0;padding:8px 18px;border-bottom:1px solid var(--gold)}
@@ -209,7 +209,7 @@ nav button[data-page=fashion]{display:none!important}#book nav{display:flex;just
 <div id="giftFoot"><p>从奇迹大陆寄来，等你亲手拆开。</p><button id="bowBtn">✧　解开丝带　✧</button><small id="giftNo"></small></div>
 </section>
 <section id="invite"><button id="repack" aria-label="重看礼盒">‹ 礼盒</button>
-<img class="cover" src="folio/p4.webp" fetchpriority="high" alt="蓝色花冠下的暖暖">
+<img class="cover" src="lite/cover.webp" fetchpriority="high" alt="蓝色花冠下的暖暖">
 <div class="shade"></div><button id="musicKey" aria-label="打开奇迹留声机" aria-pressed="false">♫</button><div id="stars"></div><div class="rim"></div>
 <div class="edition">✧　INFINITY NIKKI　✧<br><span>奇迹大陆　／　私人珍藏版</span></div>
 <div class="invitecopy"><div class="rule">A LETTER FOR YOU</div>
@@ -228,7 +228,7 @@ nav button[data-page=fashion]{display:none!important}#book nav{display:flex;just
 <button id="goMap">✧　展开旅行地图　→</button></section>
 <section id="atlas" hidden>
 <small>MIRALAND　·　THE STORYBOOK</small><h2>奇迹大陆旅行绘本</h2>
-<div id="sea"><img src="folio/map.png" alt="金色小径连接花园城堡、风车、石树田与发光的祈愿树"><div id="dustTrip" hidden></div><div id="ports"></div></div>
+<div id="sea"><img id="mapArt" width="900" height="1125" style="height:auto" alt="金色小径连接花园城堡、风车、石树田与发光的祈愿树"><div id="dustTrip" hidden></div><div id="ports"></div></div>
 <div id="passTrip"></div><button id="secretTrip"></button>
 </section>
 <dialog id="filmTrip"><img id="whole"><div><button id="prevTrip">‹ 上张</button><a id="downloadTrip">保存原图</a><button id="nextTrip">下张 ›</button><button id="closeTrip">关闭</button></div></dialog><section id="fashion">
@@ -333,7 +333,8 @@ styles.push(
 styles.push(['绣球来信','HYDRANGEA','花园 · 薄荷绿',0,'#273d39'],['听风垂钓','LAKESIDE','午后 · 浅蓝',0,'#393839'],['林间茶会','WOODLAND','森间 · 花环',0,'#314144'],['星落眼眸','STARRY IRIS','星光 · 紫罗兰',0,'#2b1843'],['枫下对弈','AUTUMN GAME','枫叶 · 棋局',0,'#502733']);
 styles.push(['糖霜花信','SUGAR BLOOM','念念 · 所有人感受暖能量',0,'#604361'],['夜孔雀','EMERALD VEIL','派大星 · 夜孔雀',0,'#143836'],['胡桃进行曲','NUTCRACKER','念念 · 胡桃进行曲',0,'#522437'],['月下青瓷','PORCELAIN MOON','盐水栗子 · 萌萌中华娘',0,'#303755'],['雪夜芭蕾','SNOW BALLET','念念 · 当芭蕾套碰上圣诞套',0,'#213d72']);
 const pos=k=>[44,49,51,47,39,65,86,67,61,73][k-15]??50;
-const mini=k=>k>=20?frame(k):'folio/t'+k+'.webp'+(k===14?'?v=maple':'');
+const preview=k=>k>=15?'lite/'+k+'.webp':frame(k);
+const mini=k=>k>=20?'lite/t'+k+'.webp':'folio/t'+k+'.webp'+(k===14?'?v=maple':'');
 const frame=k=>k>=20?'folio/new'+k+'.jpg':src(k>=15?k+5:k)+(k===14?'?v=maple':'');
 const letters=[
 '出门前，大喵问我，今晚的舞会有多隆重？我说，不知道呀，只是今天特别想穿这条裙子。\n\n愿你也常有这样不需要理由的好心情。',
@@ -356,7 +357,7 @@ $('stars').innerHTML=repeat(49,k=>'<i style="left:'+(k%2?Math.random()*18:82+Mat
 function change(k){
  current=(k+styles.length)%styles.length;
  const [name,en,attr,page,bg]=styles[current];
- $('portrait').style.objectPosition=pos(current)+'% 26%';$('portrait').src=frame(current);
+ $('portrait').style.objectPosition=pos(current)+'% 26%';if(!$('fashion').hidden)$('portrait').src=preview(current);
  $('note').hidden=current<15||current>=20;$('pictureBox').classList.toggle('special',current>=15);$('portrait').alt='暖暖 · '+name;
  $('name').textContent=name;$('en').textContent=en;$('attr').textContent=attr;
  $('serial').textContent=current>=25?'写真集 · '+num(current-24):current>=20?'旅途新照 · '+num(current-19):current>=15?'五帧来信 · '+num(current-14):'N° '+num(current+1)+'　/　15';
@@ -408,7 +409,7 @@ $('switch').onclick=()=>{card++;drawCard()};$('exit').onclick=()=>$('keepsake').
 const points=[[69,42],[29,57],[44,53],[62,30],[34,34]];
 function town(i){
  where=i;const t=themes[i],n=state.ids.length;
- $('place').src=src(15+i);$('place').alt=t[0]+' · 旅途配图';$('town').textContent=t[0];$('date').textContent=new Date(day*86400000).toISOString().slice(5,10).replace('-',' / ');
+ if(!$('world').hidden)$('place').src=src(15+i);$('place').alt=t[0]+' · 旅途配图';$('town').textContent=t[0];$('date').textContent=new Date(day*86400000).toISOString().slice(5,10).replace('-',' / ');
  $('bless').textContent=i===state.today?verse(day):wishes[i][day%4];$('read').textContent='✉　大喵来信 · '+t[6];
  $('read').onclick=()=>popup(t[6],t[5]+'\n\n—— 大喵',badge(i,'mail'));
  $('star').style.left=points[i][0]+'%';$('star').style.top=points[i][1]+'%';$('star').className=found.includes(i)?'found':'';
@@ -438,7 +439,7 @@ function annual(){tuneDay();
  $('lookPic').style.objectPosition=pos(lucky)+'% 28%';
  $('lucky').textContent='今日幸运色　·　'+shades[lucky];$('lookName').textContent=styles[lucky][0];
  $('look').hidden=get(daysKey+'.draw',0)!==day;$('reveal').hidden=!$('look').hidden;
- if(!$('look').hidden)$('lookPic').src=frame(lucky);
+ if(!$('look').hidden&&!$('season').hidden)$('lookPic').src=preview(lucky);
  const dates={'1-1':['新年的第一束光','今年的第一张照片，给刚刚出发的你。祝你新年快乐！'],'12-6':['暖暖的生日派对','大喵准备了两把小勺子。今天是暖暖的生日，来分一块草莓蛋糕吧！'],'12-24':['平安夜','今晚的窗台留了一盏灯。愿你回家的路上，有星光也有暖意。'],'12-25':['圣诞礼物','大喵把雪花系上蝴蝶结，装进了你的口袋。圣诞快乐！'],'12-31':['跨年倒数','把这一年最喜欢的回忆缝在衣角，带到明年去。三、二、一！']};
  let specials=dates[md]?[dates[md]]:[];
  if(get(daysKey+'.birth','')===md)specials.unshift(['生日快乐','今天的主角是你！大喵偷偷留了蛋糕上最大的一颗草莓。愿新的一岁，有人陪你看风景，也有勇气独自出发。']);
@@ -446,7 +447,7 @@ function annual(){tuneDay();
  $('festival').onclick=()=>popup(specials[0][0],specials.map(x=>x[1]).join('\n\n')+'\n\n—— 暖暖与大喵',badge(5,'fest'));
  document.querySelector('[data-page=season]').textContent=specials.length?'✉ 四季':'四季';
 }
-$('reveal').onclick=()=>{put(daysKey+'.draw',day);$('lookPic').src=frame(lucky);$('look').hidden=false;$('reveal').hidden=true};
+$('reveal').onclick=()=>{put(daysKey+'.draw',day);$('lookPic').src=preview(lucky);$('look').hidden=false;$('reveal').hidden=true};
 $('look').onclick=()=>{page('fashion');change(lucky)};
 document.querySelectorAll('[data-dismiss]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 $('papers').onclick=()=>{$('tiles').innerHTML='<b>游戏实拍 · 05</b>'+repeat(5,i=>thumb(i+15,false))+'<b>官方海报 · 15</b>'+repeat(15,i=>thumb(i,false));$('wall').showModal()};
@@ -614,7 +615,7 @@ let chapterTrip=0,seqTrip=0,rareTrip=false;
 function exhibit(a,b,rare=false){
  chapterTrip=a;seqTrip=b;rareTrip=rare;
  const k=setsTrip[a][b],s=styles[k];change(k);
- $('photoTrip').src=frame(k);$('photoTrip').alt=s[0];$('photoTrip').style.objectPosition=pos(k)+'% 26%';
+ $('photoTrip').fetchPriority='high';$('photoTrip').src=preview(k);$('photoTrip').alt=s[0];$('photoTrip').style.objectPosition=pos(k)+'% 26%';
  $('plate').textContent=rare?'✦   ÉDITION SECRÈTE':'N° '+num(b+1)+'   /   06';
  $('titleTrip').textContent=s[0];$('subtitle').textContent=k>=25?s[1]+'　/　'+s[2].split(' · ')[0]:s[1];$('poem').textContent=rare?'五枚邮戳，换来一封冬夜的信。':linesTrip[a];
  $('loveTrip').textContent=hearts.includes(k)?'♥':'♡';$('loveTrip').setAttribute('aria-pressed',hearts.includes(k));
@@ -622,7 +623,14 @@ function exhibit(a,b,rare=false){
  $('rollTrip').innerHTML=setsTrip[a].map((j,i)=>'<button class="'+(i===b?'lit':'')+'"><img style="object-position:'+pos(j)+'% 25%" src="'+mini(j)+'" alt="'+styles[j][0]+'"></button>').join('');
  [...$('cats').children].forEach((e,i)=>e.onclick=()=>exhibit(i,0));
  [...$('rollTrip').children].forEach((e,i)=>e.onclick=()=>exhibit(a,i));
- $('whole').src=frame(k);$('whole').alt=s[0];$('downloadTrip').href=frame(k);$('downloadTrip').download=s[0]+(k>=20?'.jpg':'.webp');
+ if($('filmTrip').open)loadFull(k);$('whole').alt=s[0];$('downloadTrip').href=frame(k);$('downloadTrip').download=s[0]+(k>=20?'.jpg':'.webp');
+}
+let hdTicket=0;
+function loadFull(k){
+ const ticket=++hdTicket, img=new Image();
+ $('whole').src=preview(k);
+ img.onload=()=>{if(ticket===hdTicket&&$('filmTrip').open)$('whole').src=img.src};
+ img.src=frame(k)
 }
 function slideTrip(d){const n=(chapterTrip*6+seqTrip+d+30)%30;exhibit(Math.floor(n/6),n%6)}
 let blockTrip=0;
@@ -631,7 +639,7 @@ for(const el of [$('largeTrip'),$('whole')]){
  el.addEventListener('touchstart',e=>start=e.touches.length===1?e.touches[0]:null,{passive:true});
  el.addEventListener('touchend',e=>{if(!start)return;let dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;start=null;if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.4){blockTrip=Date.now()+400;slideTrip(dx<0?1:-1)}},{passive:true})
 }
-$('largeTrip').onclick=()=>{if(Date.now()>blockTrip)$('filmTrip').showModal()};
+$('largeTrip').onclick=()=>{if(Date.now()>blockTrip){$('filmTrip').showModal();loadFull(setsTrip[chapterTrip][seqTrip])}};
 $('prevTrip').onclick=()=>slideTrip(-1);$('nextTrip').onclick=()=>slideTrip(1);$('closeTrip').onclick=()=>$('filmTrip').close();
 $('loveTrip').onclick=()=>{$('heart').click();exhibit(chapterTrip,seqTrip,rareTrip)};
 $('oldAlbum').onclick=()=>page('fashion');$('goMap').onclick=()=>page('atlas');
@@ -649,10 +657,10 @@ function mapTrip(){
 $('secretTrip').onclick=()=>{if(visits.length===5){exhibit(4,5,true);page('salon');popup('霜花邮局 · 第六站','寄给走过五站的你：\n\n有一张照片，大喵一直舍不得洗出来。那天你在镜头外笑，暖暖也跟着笑了。于是，这张照片里有两个人的好心情。\n\n愿你每次出发，都能带一点回来。','<img style="border-radius:9px" alt="祈愿树林" src="folio/p19.webp">')}};
 document.addEventListener('keydown',e=>{if($('book').hidden||$('salon').hidden)return;if(e.key==='ArrowRight')slideTrip(1);if(e.key==='ArrowLeft')slideTrip(-1)});
 
-function page(id){if(id==="salon")exhibit(chapterTrip,seqTrip,rareTrip);if(id==="atlas")mapTrip();
+function page(id){if(id==="salon")exhibit(chapterTrip,seqTrip,rareTrip);if(id==="atlas"){if(!$('mapArt').hasAttribute('src'))$('mapArt').src='lite/map.webp';mapTrip()}
  $('invite').hidden=true;$('book').hidden=false;
  for(let el of document.querySelectorAll('nav button')){const k=el.dataset.page;$(k).hidden=id!==k;el.setAttribute('aria-current',id===k)}
- if(id==='fashion')change(current);if(id==='vault')vault();if(id==='world')daily();scrollTo(0,0)
+ if(id==='fashion')change(current);if(id==='vault')vault();if(id==='world'||id==='season')daily();if(id==='world')town(where);scrollTo(0,0)
 }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>page(b.dataset.page));
 $('letter').onclick=()=>{$('book').hidden=true;$('invite').hidden=false;scrollTo(0,0)};
@@ -666,6 +674,9 @@ let untieTimer;
 function showBox(){
  clearTimeout(untieTimer);$('invite').hidden=true;parcel.hidden=false;parcel.classList.remove('opening');scrollTo(0,0)
 }
+function warmFirst(){const wm=new Image();wm.fetchPriority='low';wm.src=preview(25)}
+document.querySelector('img.cover').addEventListener('load',warmFirst,{once:true});
+if(document.querySelector('img.cover').complete)warmFirst();
 function presentLetter(){
  clearTimeout(untieTimer);parcel.hidden=true;parcel.classList.remove('opening');$('invite').hidden=false;put(firstGift,true);scrollTo(0,0)
 }
