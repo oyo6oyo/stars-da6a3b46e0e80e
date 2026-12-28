@@ -1,0 +1,156 @@
+{
+  "map": {
+    "page": "https://myl.nuanpaper.com/tools/map?worldId=1.1&zoom=5",
+    "type": "公开地图页面截屏（选取地图区域）",
+    "file": "wishfield.jpg",
+    "sha256": "eb219d7bf917192b04d7749a055bd9d4e97aec9c95beccf9fd143fecff063208"
+  },
+  "regions": [
+    {
+      "name": "花愿镇",
+      "file": "florawish-lane.webp",
+      "title": "Florawish Lane — Infinity Nikki Location",
+      "page": "https://www.infinity-nikki.com/locations/florawish-lane/",
+      "image": "https://www.infinity-nikki.com/img/c/ce/Florawish_Lane_Overview.png/revision/latest?cb=20251129212433",
+      "width": 2200,
+      "height": 1700,
+      "sha256": "95a0847c6bc701456a24cfd6cfd936815d4b11ef1639f66ab2ec7a1def8e7060"
+    },
+    {
+      "name": "微风绿野",
+      "file": "1.webp",
+      "title": "Breezy Meadow — Infinity Nikki Location",
+      "page": "https://www.infinity-nikki.com/locations/breezy-meadow/",
+      "image": "https://www.infinity-nikki.com/img/6/6e/Breezy_Meadow_Overview.png/revision/latest?cb=20250813154758",
+      "width": 1728,
+      "height": 1080,
+      "sha256": "700799939bed3a7d787217fe4232eac764f7292a896901ecfc9a3f376d52cc5a"
+    },
+    {
+      "name": "小石树田村",
+      "file": "2.webp",
+      "title": "Stoneville — Infinity Nikki Location",
+      "page": "https://www.infinity-nikki.com/locations/stoneville/",
+      "image": "https://www.infinity-nikki.com/img/4/45/Stoneville_Overview.png/revision/latest?cb=20250403193114",
+      "width": 2234,
+      "height": 1700,
+      "sha256": "7d52b44befb6d7ca3feeda8e4d1d87c16424e69b928a593f8c49665c090fee72"
+    },
+    {
+      "name": "石树田无人区",
+      "file": "3.webp",
+      "title": "Abandoned District — Infinity Nikki Location",
+      "page": "https://www.infinity-nikki.com/locations/abandoned-district/",
+      "image": "https://www.infinity-nikki.com/img/b/bb/Abandoned_District_Overview.png/revision/latest?cb=20250725232514",
+      "width": 2200,
+      "height": 1700,
+      "sha256": "4ba71129a9ca0ccd41b7a0985afbaa601b4a6249ae330770e3411107ef74387b"
+    },
+    {
+      "name": "祈愿树林",
+      "file": "4.webp",
+      "title": "Wishing Woods — Infinity Nikki Location",
+      "page": "https://www.infinity-nikki.com/locations/wishing-woods/",
+      "image": "https://www.infinity-nikki.com/img/a/ab/Wishing_Woods_Overview.png/revision/latest?cb=20251228014100",
+      "width": 2200,
+      "height": 1700,
+      "sha256": "5c21ae68f5c46df5ff46aebaadda109037bf5287b7e72125e527d1b9aa3075f0"
+    }
+  ],
+  "seasons": [
+    {
+      "file": "spring.jpg",
+      "source": "https://store.steampowered.com/app/3164330/Infinity_Nikki/",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3164330/64ebc3b0284b36b3f3f4e80ccc21f3d5d544000d/ss_64ebc3b0284b36b3f3f4e80ccc21f3d5d544000d.1920x1080.jpg?t=1795748716",
+      "sha256": "2fff29f1b90409eeffd07eda562a1b9fb55642bc2bf83b041918a9dcf15aae24",
+      "size": [
+        1920,
+        1080
+      ],
+      "subject": "玻璃穹顶与绿植",
+      "assignment": "按画面氛围选景，不代表游戏内相应季节"
+    },
+    {
+      "file": "summer.jpg",
+      "source": "https://store.steampowered.com/app/3164330/Infinity_Nikki/",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3164330/daf98a7449dac4fe17e93974fa09b912b52c12bc/ss_daf98a7449dac4fe17e93974fa09b912b52c12bc.1920x1080.jpg?t=1795748716",
+      "sha256": "0ca69b0174a1125fdfb5b31cbf4e76acc94b2ddfe1267d0e0dfecd40e9a23f02",
+      "size": [
+        1920,
+        1080
+      ],
+      "subject": "蓝天电车站",
+      "assignment": "按画面氛围选景，不代表游戏内相应季节"
+    },
+    {
+      "file": "autumn.jpg",
+      "source": "https://store.steampowered.com/app/3164330/Infinity_Nikki/",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3164330/8a5d914a4bfa3631f39a887f4a112b498727df13/ss_8a5d914a4bfa3631f39a887f4a112b498727df13.1920x1080.jpg?t=1795748716",
+      "sha256": "881009eccd066c80279d82e7fe4d4078b95e0186c681eaedd73cb5dbf3dee2b7",
+      "size": [
+        1920,
+        1080
+      ],
+      "subject": "暖灯书房",
+      "assignment": "按画面氛围选景，不代表游戏内相应季节"
+    },
+    {
+      "file": "winter.jpg",
+      "source": "https://store.steampowered.com/app/3164330/Infinity_Nikki/",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3164330/65a0cb4024e096a1c80a7e6cf5f1afd53755c059/ss_65a0cb4024e096a1c80a7e6cf5f1afd53755c059.1920x1080.jpg?t=1795748716",
+      "sha256": "df712a87ddab91e102537f5d81ca5430bbc01bab1a20acb89c8941fc44fbcffe",
+      "size": [
+        1920,
+        1080
+      ],
+      "subject": "紫光魔法庭院",
+      "assignment": "按画面氛围选景，不代表游戏内相应季节"
+    }
+  ],
+  "photos": [
+    {
+      "source": "https://myl.nuanpaper.com/home?tabindex=2",
+      "url": "https://material.papegames.com/5af052bffce5c899/tywzCtk3/images/2026111616/oBAelZFynAnyXqyQs9MJYn2pS1ePhB.jpg?x-oss-process=image/format,webp/quality,q_80",
+      "file": "player-spring.webp",
+      "dimensions": [
+        1314,
+        1752
+      ],
+      "credit": "4\n铃之春||抽齐就能染\n橘味小糕\n · 11-16\n553",
+      "sha256": "e18ed80475977ee24e51e6a83170a3be630056812795afce0e995d5e510a311b"
+    },
+    {
+      "source": "https://myl.nuanpaper.com/home?tabindex=2",
+      "url": "https://material.papegames.com/5af052bffce5c899/tywzCtk3/images/2026110918/CR24ENC7G0pBv4Z1zC4PQvHskySE5p.jpg?x-oss-process=image/format,webp/quality,q_80",
+      "file": "player-summer.webp",
+      "dimensions": [
+        2496,
+        3328
+      ],
+      "credit": "合集，署名未单独确认",
+      "sha256": "9ba638cb850f4e553394dfaa2c16303069ad31862c094bd04c9d30be6f670ec2"
+    },
+    {
+      "source": "https://myl.nuanpaper.com/home?tabindex=2",
+      "url": "https://material.papegames.com/5af052bffce5c899/tywzCtk3/images/2026072201/Z7AiHvU9atI9epNT1QXAN9bs2N4nTS.jpeg?x-oss-process=image/format,webp/quality,q_80",
+      "file": "player-autumn.webp",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "credit": "一滴泪！在半路回头！\n芋圆\n · 07-22\n118",
+      "sha256": "7b6de2f1f1b24dbb6540580b315af0f1f48d78fc5cb1bd3a9ce515af9a857806"
+    },
+    {
+      "source": "https://myl.nuanpaper.com/home?tabindex=2",
+      "url": "https://material.papegames.com/5af052bffce5c899/tywzCtk3/images/2026112904/AaDdNL4Q8qv9Ev6LvBBGUqBuNakbgt.png?x-oss-process=image/format,webp/quality,q_80",
+      "file": "player-winter.webp",
+      "dimensions": [
+        1079,
+        1440
+      ],
+      "credit": "合集，署名未单独确认",
+      "sha256": "d07d504b0eadda567be3214daf5916c72da6388df2399e3527b1f93e6fa8d401"
+    }
+  ]
+}

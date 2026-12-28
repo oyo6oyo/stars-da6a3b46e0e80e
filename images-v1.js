@@ -5,7 +5,7 @@ self.addEventListener('fetch',e=>{
  const r=e.request,u=new URL(r.url);
  if(r.method!=='GET'||u.origin!==base.origin||!u.pathname.startsWith(base.pathname)||r.headers.has('range'))return;
  const file=u.pathname.slice(base.pathname.length);
- if(!/^(folio|hd|lite)\/[\w.-]+\.(webp|jpg|png)$/.test(file)||r.destination!=='image')return;
+ if(!/^(folio|hd|lite|trip)\/[\w.-]+\.(webp|jpg|png)$/.test(file)||r.destination!=='image')return;
  e.respondWith((async()=>{
   let cache;try{cache=await caches.open(pool);if(!['reload','no-cache'].includes(r.cache)){const hit=await cache.match(r);if(hit)return hit}}catch{}
   const res=await fetch(r);
