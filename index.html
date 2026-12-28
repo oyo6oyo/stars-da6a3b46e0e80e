@@ -196,7 +196,14 @@ nav button[data-page=fashion]{display:none!important}#book nav{display:flex;just
 #snRoom .snOpts button[aria-pressed=true]{border-color:#f9cf97;background:#ecbb8026;color:#ffe6bd}
 #snResult{max-height:72svh;object-fit:contain;user-select:auto;-webkit-touch-callout:default}
 #snAgain{margin:15px}
-#snRoom [hidden]{display:none!important}</style><style>#snImport{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 auto 7px}#snPick{font-size:14px;border:1px solid #e8bd88;color:#ffe3b8;border-radius:22px;padding:5px 14px;background:#553e56}#snTip,#snRemove{font-size:12px;color:#eed7b9}#snRemove{text-decoration:underline;padding:7px}#snRoom #snLocal{display:none}#snInfo{min-height:30px}#snPic{width:min(88%,max(209px,calc(75svh - 282px)))}</style></head><body>
+#snRoom [hidden]{display:none!important}</style><style>#snImport{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 auto 7px}#snPick{font-size:14px;border:1px solid #e8bd88;color:#ffe3b8;border-radius:22px;padding:5px 14px;background:#553e56}#snTip,#snRemove{font-size:12px;color:#eed7b9}#snRemove{text-decoration:underline;padding:7px}#snRoom #snLocal{display:none}#snInfo{min-height:30px}#snPic{width:min(88%,max(209px,calc(75svh - 282px)))}</style><style>#docOpen,#docExport,#docSave{border-radius:24px;padding:8px 17px;font:14px/1.4 serif;color:#422b39;background:linear-gradient(115deg,#edbb7c,#fff0c8,#f2be85);letter-spacing:1px}
+#docOpen{display:block;margin:0 auto 8px}#docOpen[hidden],#journeyDoc [hidden]{display:none!important}
+#journeyDoc{background:linear-gradient(#302d51,#10152e);padding:14px 16px 28px;text-align:center;color:#fff0cf;border:1px solid #b58d66;width:min(96vw,470px);max-width:96vw;max-height:94dvh;overflow:auto;border-radius:18px;margin:auto}
+#journeyDoc::backdrop{background:#0e0c20c9}
+#journeyDoc>div{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+#docCard,#docPhoto{display:block;width:min(100%,53svh);height:auto;margin:auto;box-shadow:0 6px 20px #0004;-webkit-touch-callout:default;user-select:auto}
+#docName{margin:14px auto 2px;background:#fff1;border:1px solid #ffe3b975;padding:10px;border-radius:9px;width:96%;text-align:center;color:#fff4db;font-size:16px}
+#docName::placeholder{color:#e0cdb9}#journeyDoc p{font-size:12px;line-height:2.4}#docEdit{margin-left:14px}</style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="compass" viewBox="-50 -50 100 100"><g stroke="currentColor" fill="none" stroke-width="1"><circle r="31"/><circle r="34" stroke-dasharray="1 3"/><path d="M-35 -35L0 -14L35 -35L14 0L35 35L0 14L-35 35L-14 0Z"/><path d="M0 -48L9 -9L48 0L9 9L0 48L-9 9L-48 0L-9 -9Z"/><path fill="currentColor" d="M0 -48L9 -9L0 0L48 0L9 9L0 0V48L-9 9L0 0H-48L-9 -9L0 0Z"/><circle r="6" fill="currentColor"/></g></symbol>
 <symbol id="love" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.55" d="M12 21C9 18 2 14 2 8A5.3 5.3 0 0 1 12 6A5.3 5.3 0 0 1 22 8Q22 13 12 21Z"/></symbol></defs></svg>
@@ -270,9 +277,14 @@ nav button[data-page=fashion]{display:none!important}#book nav{display:flex;just
 <section id="atlas" hidden>
 <h2>奇迹大陆旅行绘本</h2><div id="timeTrip" aria-label="地图光线"></div>
 <div id="sea"><img id="mapArt" width="900" height="1125" style="height:auto" alt="金色小径连接花园城堡、风车、石树田与发光的祈愿树"><div id="skyFx" aria-hidden="true"><span class="moonlet nightOnly"></span></div><div id="ports"></div></div>
-<div id="passTrip"></div><button id="secretTrip"></button>
+<div id="passTrip"></div><button id="docOpen" hidden>✦　领取旅行证书</button><button id="secretTrip"></button>
 </section>
-<dialog id="snRoom" aria-label="奇迹拍立得">
+<dialog id="journeyDoc" aria-label="旅行纪念证书">
+<div><button id="docExit">‹ 地图</button><b>限定旅行证书</b><button id="docExport">保存</button></div>
+<canvas id="docCard" width="900" height="1200" aria-label="旅行证书预览"></canvas><img id="docPhoto" hidden alt="旅行证书高清原图">
+<input id="docName" maxlength="14" autocomplete="off" placeholder="旅行者昵称（选填）" aria-label="旅行者昵称">
+<p id="docMsg" role="status">昵称仅用于本次制证，不上传。</p>
+<a id="docSave" hidden>下载高清 PNG</a> <button id="docEdit" hidden>重新编辑</button></dialog><dialog id="snRoom" aria-label="奇迹拍立得">
 <div class="snBar"><button id="snExit">‹ 返回</button><strong>奇迹拍立得</strong><button id="snMake">出片</button></div>
 <div id="snEditor">
 <canvas id="snPic" width="720" height="960" aria-label="纪念照片预览"></canvas>
@@ -855,14 +867,75 @@ function nextTripWarm(k){
  const row=setsTrip[chapterTrip];queueTrip(row[(seqTrip+1)%row.length])
  }},850)
 }
-function mapTrip(){setLight();
+(()=>{
+ const dl=$('journeyDoc'),title=$('docName'),card=$('docCard'),art=$('mapArt'),msg=$('docMsg'),out=$('docPhoto');
+ let stamp='',url='',rev=0;
+ function draw(canvas){
+ const c=canvas.getContext('2d'),scale=canvas.width/450;
+ c.setTransform(scale,0,0,scale,0,0);
+ const ink='#2d3554',gold='#a47a3c',cream='#fff5dd';
+ const text=(s,x,y,size,max,color=ink,font='Georgia,"Songti SC",serif')=>{c.fillStyle=color;c.font=size+'px '+font;c.textAlign='center';c.textBaseline='middle';c.fillText(s,x,y,max)};
+ const line=(x,y,x2,y2)=>{c.beginPath();c.moveTo(x,y);c.lineTo(x2,y2);c.stroke()};
+ const star=(x,y,r,col)=>{c.fillStyle=col;c.beginPath();for(let n=0;n<8;n++){let a=n*Math.PI/4,d=n%2?r*.25:r;c.lineTo(x+Math.cos(a)*d,y+Math.sin(a)*d)}c.fill()};
+ c.fillStyle=ink;c.fillRect(0,0,450,600);
+ let bg=c.createLinearGradient(0,0,410,570);bg.addColorStop(0,'#fae2b6');bg.addColorStop(.6,'#fffbeb');bg.addColorStop(1,'#f2d8aa');c.fillStyle=bg;c.fillRect(13,13,424,574);
+ c.strokeStyle='#ebcc82';c.lineWidth=1;c.strokeRect(6,6,438,588);
+ if(art.complete&&art.naturalWidth){
+ c.drawImage(art,0,0,art.naturalWidth,art.naturalWidth*.52,13,13,424,220);
+ const fade=c.createLinearGradient(0,118,0,233);fade.addColorStop(0,'#fff6df00');fade.addColorStop(1,'#fff6df');c.fillStyle=fade;c.fillRect(13,118,424,115)
+ }
+ c.fillStyle=ink;c.fillRect(107,27,236,26);text('M I R A L A N D    ✦    0 5  /  0 5',225,40,11,218,cream);
+ c.strokeStyle=gold;c.strokeRect(20,20,410,560);
+ for(const x of [20,430])for(const y of [20,580])star(x,y,8,'#dfac55');
+ c.beginPath();c.arc(225,210,26,0,7);c.fillStyle=ink;c.fill();c.strokeStyle='#e7bb6c';c.lineWidth=2;c.stroke();star(225,210,21,'#ffdf9c');
+ c.lineWidth=.75;c.strokeStyle=gold;line(50,219,189,219);line(261,219,400,219);
+ text('奇 迹 大 陆 旅 行 证 书',225,266,25,372);
+ text('T R A V E L L E R    •    S P E C I A L   E D I T I O N',225,294,10,348,gold);
+ text(title.value.trim()||'奇迹旅行家',225,337,27,334,ink);
+ line(102,359,348,359);
+ text('五站风景，五枚邮戳。愿下一程也有好天气。',225,385,14,366);
+ const labels=['花愿镇','微风绿野','小石树田村','石树田无人区','祈愿树林'];
+ const hues=['#aa475a','#357974','#745596','#ae6535','#38699d'];
+ labels.forEach((l,i)=>{
+ const x=77+i*74,y=445;
+ c.save();c.translate(x,y);c.rotate((i%2?.1:-.13));c.strokeStyle=hues[i];c.lineWidth=1.4;
+ for(let r of [26,22]){c.beginPath();c.arc(0,0,r,0,7);c.stroke()}
+ star(0,-12,5,hues[i]);text('0'+(i+1),0,3,18,32,hues[i]);line(-8,15,8,15);c.restore();text(l,x,491,11,70,hues[i])
+ });
+ c.strokeStyle=gold;line(48,513,402,513);text('收藏编号   '+code,121,537,13,165);text('签发日期   '+stamp,318,537,13,184);
+ text('予你，奇迹大陆',225,564,12,210,gold)
+ }
+ function edit(){rev++;if(url)URL.revokeObjectURL(url);url='';out.removeAttribute('src');$('docSave').removeAttribute('href');out.hidden=$('docSave').hidden=$('docEdit').hidden=true;card.hidden=title.hidden=$('docExport').hidden=false;$('docExport').disabled=false;msg.textContent='昵称仅用于本次制证，不上传。';draw(card)}
+ $('docOpen').onclick=()=>{
+ if(visits.length!==5)return;
+ const d=new Date(),keyDate=passport+'.issued';stamp=get(keyDate,'');
+ if(!/^\d{4}-\d\d-\d\d$/.test(stamp)){stamp=[d.getFullYear(),num(d.getMonth()+1),num(d.getDate())].join('-');put(keyDate,stamp)}
+ dl.showModal();edit();art.decode().then(()=>{if(dl.open)draw(card)}).catch(()=>{msg.textContent='地图尚未载入，可返回后重试。'})
+ };
+ title.oninput=()=>draw(card);$('docExit').onclick=()=>dl.close();
+ dl.onclose=()=>{rev++;title.value='';if(url)URL.revokeObjectURL(url);url='';out.removeAttribute('src');card.width=900};
+ $('docEdit').onclick=edit;
+ $('docExport').onclick=async()=>{
+ const ticket=++rev;$('docExport').disabled=true;
+ try{
+ await art.decode();if(ticket!==rev)return;
+ const temp=document.createElement('canvas');temp.width=1800;temp.height=2400;draw(temp);
+ const blob=await new Promise(done=>temp.toBlob(done,'image/png'));if(ticket!==rev)return;
+ url=URL.createObjectURL(blob);out.src=url;await out.decode();if(ticket!==rev)return;
+ $('docSave').href=url;$('docSave').download='Miraland-'+code+'.png';card.hidden=title.hidden=$('docExport').hidden=true;
+ out.hidden=$('docSave').hidden=$('docEdit').hidden=false;msg.textContent='长按图片保存，或下载高清原图';dl.scrollTop=0
+ }catch{msg.textContent='证书未能生成，请检查地图是否加载后重试。'}finally{$('docExport').disabled=false}
+ }
+})();
+
+function mapTrip(){setLight();$("docOpen").hidden=visits.length!==5;
  $('ports').innerHTML=[[101,84],[275,135],[86,197],[265,239],[115,342]].map(([x,y],i)=>'<button style="left:'+x/3.6+'%;top:'+y/4.05+'%" class="'+(visits.includes(i)?'been':'')+'">'+(visits.includes(i)?'✓ ':'✦ ')+themes[i][0]+'</button>').join('');
  $('passTrip').innerHTML=themes.slice(0,5).map((t,i)=>'<span class="'+(visits.includes(i)?'been':'')+'">'+(visits.includes(i)?t[1].slice(0,2):num(i+1))+'</span>').join('');
  $('secretTrip').disabled=visits.length<5;
  $('secretTrip').textContent=visits.length===5?'✦　隐秘第六站 · 霜花邮局　→':visits.length+' / 5　·　轻触地名，收集邮戳';
  [...$('ports').children].forEach((e,i)=>e.onclick=()=>{
  if(!visits.includes(i)){visits.push(i);put(passport,visits)}
- mapTrip();exhibit(i,0);page('salon');$('poem').textContent=themes[i][0]+'　·　邮戳已收录 '+visits.length+'/5'
+ mapTrip();exhibit(i,0);page('salon');$('poem').textContent=themes[i][0]+(visits.length===5?' · 证书已解锁，回地图领取':'　·　邮戳已收录 '+visits.length+'/5')
  })
 }
 $('secretTrip').onclick=()=>{if(visits.length===5){exhibit(4,3,true);page('salon');popup('霜花邮局 · 第六站','寄给走过五站的你：\n\n有一张照片，大喵一直舍不得洗出来。那天你在镜头外笑，暖暖也跟着笑了。于是，这张照片里有两个人的好心情。\n\n愿你每次出发，都能带一点回来。','<img style="border-radius:9px" alt="祈愿树林" src="folio/p19.webp">')}};
