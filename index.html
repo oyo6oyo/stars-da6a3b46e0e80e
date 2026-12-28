@@ -196,7 +196,7 @@ nav button[data-page=fashion]{display:none!important}#book nav{display:flex;just
 #snRoom .snOpts button[aria-pressed=true]{border-color:#f9cf97;background:#ecbb8026;color:#ffe6bd}
 #snResult{max-height:72svh;object-fit:contain;user-select:auto;-webkit-touch-callout:default}
 #snAgain{margin:15px}
-#snRoom [hidden]{display:none!important}</style></head><body>
+#snRoom [hidden]{display:none!important}</style><style>#snImport{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 auto 7px}#snPick{font-size:14px;border:1px solid #e8bd88;color:#ffe3b8;border-radius:22px;padding:5px 14px;background:#553e56}#snTip,#snRemove{font-size:12px;color:#eed7b9}#snRemove{text-decoration:underline;padding:7px}#snRoom #snLocal{display:none}#snInfo{min-height:30px}#snPic{width:min(88%,max(209px,calc(75svh - 282px)))}</style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="compass" viewBox="-50 -50 100 100"><g stroke="currentColor" fill="none" stroke-width="1"><circle r="31"/><circle r="34" stroke-dasharray="1 3"/><path d="M-35 -35L0 -14L35 -35L14 0L35 35L0 14L-35 35L-14 0Z"/><path d="M0 -48L9 -9L48 0L9 9L0 48L-9 9L-48 0L-9 -9Z"/><path fill="currentColor" d="M0 -48L9 -9L0 0L48 0L9 9L0 0V48L-9 9L0 0H-48L-9 -9L0 0Z"/><circle r="6" fill="currentColor"/></g></symbol>
 <symbol id="love" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.55" d="M12 21C9 18 2 14 2 8A5.3 5.3 0 0 1 12 6A5.3 5.3 0 0 1 22 8Q22 13 12 21Z"/></symbol></defs></svg>
@@ -277,7 +277,7 @@ nav button[data-page=fashion]{display:none!important}#book nav{display:flex;just
 <div id="snEditor">
 <canvas id="snPic" width="720" height="960" aria-label="纪念照片预览"></canvas>
 <p id="snInfo" role="status"></p>
-<div id="snTools"><button id="snPrev" aria-label="上一张">‹</button><select id="snPhotos" aria-label="写真"></select><button id="snNext" aria-label="下一张">›</button><button id="snFit">看全图</button><input id="snZoom" type="range" aria-label="照片大小" min="100" max="210" value="100"></div>
+<div id="snImport"><button id="snPick">＋ 从相册选图</button><input type="file" accept="image/*" hidden id="snLocal"><small id="snTip">只在本机处理，不上传</small><button hidden id="snRemove">移除照片</button></div><div id="snTools"><button id="snPrev" aria-label="上一张">‹</button><select id="snPhotos" aria-label="写真"></select><button id="snNext" aria-label="下一张">›</button><button id="snFit">看全图</button><input id="snZoom" type="range" aria-label="照片大小" min="100" max="210" value="100"></div>
 <div class="snOpts" id="snFrame"></div>
 <div class="snOpts" id="snSticker"></div>
 <div id="snText"><input id="snWho" maxlength="14" placeholder="你的昵称（选填）" aria-label="昵称"><input type="date" id="snDate" aria-label="纪念日期"></div>
@@ -747,14 +747,45 @@ function paint(out=can){
   if(t===4){c.fillStyle=g;for(let i=0;i<6;i++){c.rotate(Math.PI/3);c.beginPath();c.ellipse(0,8,4,7,0,0,7);c.fill()}star(0,0,5,ink)}
   c.restore()
  }
- text(who.value.trim()||styles[k][0],180,389,21,285);
+ text(who.value.trim()||(k<0?'我的奇迹瞬间':styles[k][0]),180,389,21,285);
  text(line.value,180,420,14,298);
  c.fillStyle=g;c.fillRect(30,442,121,.5);c.fillRect(209,442,121,.5);star(180,442,6,g);star(166,442,2,g);star(194,442,2,g);
- text('Nº '+num(k+1)+'   /   '+styles[k][0],26,458,10,168,g,'left');
+ text(k<0?'MY   /   MIRALAND':'Nº '+num(k+1)+'   /   '+styles[k][0],26,458,10,168,g,'left');
  text(date.value.replaceAll('-','  .  '),333,458,11,125,g,'right')
 }
 function reset(){x=y=0;zoom.value=100;z=1;paint()}
+let localImg=null,chooseId=0;
+const file=$('snLocal'),picker=$('snPick');
+function forget(){
+ chooseId++;localImg=null;file.value='';
+ const o=pics.querySelector('option[value="-1"]');if(o)o.remove();
+ $('snRemove').hidden=true;$('snTip').hidden=false;picker.textContent='＋ 从相册选图'
+}
+picker.onclick=()=>file.click();
+file.onchange=async()=>{
+ const f=file.files[0];file.value='';if(!f)return;
+ const id=++chooseId;
+ if(f.size>32*1024*1024){info.textContent='请选一张不超过 32 MB 的照片';return}
+ if(f.type==='image/svg+xml'||/\.svgz?$/i.test(f.name)){info.textContent='请选择 JPG、PNG 或 WebP 照片';return}
+ const tmp=URL.createObjectURL(f);info.textContent='正在读取本机照片…';
+ try{
+  const p=new Image();p.src=tmp;await p.decode();
+  if(id!==chooseId||!room.open)return;
+  if(!p.naturalWidth||!p.naturalHeight)throw Error();
+  if(!localImg)pics.add(new Option('我的照片','-1'));
+  localImg=p;pics.value='-1';$('snRemove').hidden=false;$('snTip').hidden=true;picker.textContent='换一张照片';
+  fit=true;$('snFit').textContent='铺满';select()
+ }catch{if(id===chooseId)info.textContent='未能读取，请换一张 JPG、PNG 或 WebP 照片'}
+ finally{URL.revokeObjectURL(tmp)}
+};
+$('snRemove').onclick=()=>{const n=k;forget();if(n<0){pics.value=setsTrip[chapterTrip][seqTrip];fit=false;$('snFit').textContent='看全图';select()}};
 async function select(){
+ chooseId++;
+ if(pics.value==='-1'&&localImg){
+  seq++;k=-1;img=localImg;drag=null;reset();
+  $('snMake').disabled=false;info.textContent='照片仅本次使用，退出编辑器即清除';return
+ }
+
  const token=++seq;k=Number(pics.value);img=null;drag=null;reset();$('snMake').disabled=true;info.textContent='正在载入高清写真…';
  const pic=new Image();pic.src=frame(k);
  try{await pic.decode();if(token!==seq)return;img=pic;reset();x=(322-rw)*(pos(k)/100-.5);y=Math.max(0,(rh-324)*.24);paint();info.textContent='拖动照片调整位置，贴纸也能移动';$('snMake').disabled=false}
@@ -775,12 +806,12 @@ can.onlostpointercapture=()=>drag=null;
 function back(){ $('snEditor').hidden=false;$('snOutput').hidden=true;$('snMake').hidden=false;room.scrollTop=0 }
 $('snOpen').onclick=()=>{pics.value=setsTrip[chapterTrip][seqTrip];room.showModal();back();select()};
 $('snExit').onclick=()=>room.close();$('snAgain').onclick=back;
-room.onclose=()=>{$('snMake').textContent='出片';seq++;drag=img=null;if(url)URL.revokeObjectURL(url);url=''};
+room.onclose=()=>{forget();can.width=can.width;$('snResult').removeAttribute('src');$('snFile').removeAttribute('href');fit=false;$('snFit').textContent='看全图';$('snMake').textContent='出片';seq++;drag=img=null;if(url)URL.revokeObjectURL(url);url=''};
 $('snMake').onclick=()=>{
- if(!img)return;$('snMake').disabled=true;$('snMake').textContent='生成中';const token=seq;const out=document.createElement('canvas');out.width=1800;out.height=2400;paint(out);
+ if(!img)return;chooseId++;$('snMake').disabled=true;$('snMake').textContent='生成中';const token=seq;const out=document.createElement('canvas');out.width=1800;out.height=2400;paint(out);
  out.toBlob(async blob=>{if(!room.open)return;$('snMake').textContent='出片';if(token!==seq)return;$('snMake').disabled=false;if(!blob){info.textContent='生成失败，请重试';return}
  const old=url;url=URL.createObjectURL(blob);$('snResult').src=$('snFile').href=url;try{await $('snResult').decode()}catch{info.textContent='请重新出片';return}finally{if(old)URL.revokeObjectURL(old)}if(token!==seq||!room.open)return;
- $('snFile').download='Miraland-'+num(k+1)+'.png';$('snEditor').hidden=true;$('snMake').hidden=true;$('snOutput').hidden=false;room.scrollTop=0},'image/png')
+ $('snFile').download='Miraland-'+(k<0?'MyPhoto':num(k+1))+'.png';$('snEditor').hidden=true;$('snMake').hidden=true;$('snOutput').hidden=false;room.scrollTop=0},'image/png')
 };
 room.addEventListener('keydown',e=>e.stopPropagation())
 })();
