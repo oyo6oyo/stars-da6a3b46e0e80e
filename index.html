@@ -203,7 +203,27 @@ nav button[data-page=fashion]{display:none!important}#book nav{display:flex;just
 #journeyDoc>div{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 #docCard,#docPhoto{display:block;width:min(100%,53svh);height:auto;margin:auto;box-shadow:0 6px 20px #0004;-webkit-touch-callout:default;user-select:auto}
 #docName{margin:14px auto 2px;background:#fff1;border:1px solid #ffe3b975;padding:10px;border-radius:9px;width:96%;text-align:center;color:#fff4db;font-size:16px}
-#docName::placeholder{color:#e0cdb9}#journeyDoc p{font-size:12px;line-height:2.4}#docEdit{margin-left:14px}</style></head><body>
+#docName::placeholder{color:#e0cdb9}#journeyDoc p{font-size:12px;line-height:2.4}#docEdit{margin-left:14px}</style><style>
+#book header{gap:5px;padding-inline:12px}
+#palTalk{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;height:52px;flex:1}
+#palTalk strong{font-size:clamp(13px,4vw,16px);letter-spacing:1px;white-space:nowrap}
+#palTalk small{font-size:13px;line-height:1.35;color:#ffe5bd;max-width:150px}
+.palFace{display:inline-block;position:relative;width:36px;aspect-ratio:1;overflow:hidden;border-radius:50%;box-shadow:0 0 0 1.5px #edc784,0 1px 8px #2e0d32;background:#f8d590;flex-shrink:0}
+.palFace img{position:absolute;max-width:none;width:199%;height:auto;top:-51%;left:-49%}
+#palBox{padding:26px 20px 19px;text-align:center;background:radial-gradient(ellipse at 50% -12%,#70556b,#262948 58%,#14162f)}
+#palBox::backdrop{background:#090d22b5}
+#palBox .palFace{width:85px;box-shadow:0 0 0 3px #292546,0 0 0 4px #ecc386,0 5px 32px #ffc37e44}
+#palBox h2{font-size:20px;font-weight:400;letter-spacing:4px;color:#ffdfa4;margin:9px 0 0}
+#palBox small{font:10px Georgia;letter-spacing:2px;color:#e5bb87}
+#palLine{display:grid;place-items:center;min-height:90px;font-size:16px;line-height:1.8;margin:12px 0;padding:13px 16px;background:#fff4cf0c;border:1px solid #efd6a33d;border-radius:15px}
+#palMore,#palHint{border-radius:24px;padding:8px 15px;font-size:14px;border:1px solid #e7bd84;margin:3px}
+#palMore{color:#372437;background:#f9dba6}
+#palClose{position:absolute;top:10px;right:10px;font-size:22px;width:42px;height:42px}
+#palMute,#palSwitch{padding:10px 12px;font-size:13px;color:#edd9b7}
+#palMute{display:block;margin:6px auto 0}
+#palSwitch{border:1px solid #efd6a358;border-radius:30px;margin:12px auto}
+#palTalk [hidden],#palTalk[hidden],#palTitle[hidden]{display:none!important}
+</style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="compass" viewBox="-50 -50 100 100"><g stroke="currentColor" fill="none" stroke-width="1"><circle r="31"/><circle r="34" stroke-dasharray="1 3"/><path d="M-35 -35L0 -14L35 -35L14 0L35 35L0 14L-35 35L-14 0Z"/><path d="M0 -48L9 -9L48 0L9 9L0 48L-9 9L-48 0L-9 -9Z"/><path fill="currentColor" d="M0 -48L9 -9L0 0L48 0L9 9L0 0V48L-9 9L0 0H-48L-9 -9L0 0Z"/><circle r="6" fill="currentColor"/></g></symbol>
 <symbol id="love" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.55" d="M12 21C9 18 2 14 2 8A5.3 5.3 0 0 1 12 6A5.3 5.3 0 0 1 22 8Q22 13 12 21Z"/></symbol></defs></svg>
@@ -267,7 +287,7 @@ nav button[data-page=fashion]{display:none!important}#book nav{display:flex;just
 <button id="unseal">轻触火漆，开启旅程</button>
 </section>
 <section hidden id="book">
-<header><button id="letter" aria-label="重看邀请函">‹　邀函</button><strong>予你，奇迹大陆</strong><button id="guide" aria-label="收藏与来源说明">说明</button></header>
+<header><button id="letter" aria-label="重看邀请函">‹　邀函</button><strong id="palTitle" hidden>予你，奇迹大陆</strong><button id="palTalk" aria-label="和大喵说话"><span class="palFace"><img alt="" loading="lazy" src="folio/momo25.webp"></span><strong id="palBrand">予你，奇迹大陆</strong><small hidden id="palBrief" aria-live="polite"></small></button><button id="guide" aria-label="收藏与来源说明">说明</button></header>
 <section id="salon" hidden>
 <div id="heroTrip"><button id="largeTrip" aria-label="看完整写真"><img id="photoTrip"></button><small id="plate"></small><button id="oldAlbum">原图集 ↗</button>
 <div id="legend"><small id="subtitle"></small><h2 id="titleTrip"></h2><div id="poem"></div></div>
@@ -279,6 +299,12 @@ nav button[data-page=fashion]{display:none!important}#book nav{display:flex;just
 <div id="sea"><img id="mapArt" width="900" height="1125" style="height:auto" alt="金色小径连接花园城堡、风车、石树田与发光的祈愿树"><div id="skyFx" aria-hidden="true"><span class="moonlet nightOnly"></span></div><div id="ports"></div></div>
 <div id="passTrip"></div><button id="docOpen" hidden>✦　领取旅行证书</button><button id="secretTrip"></button>
 </section>
+<dialog id="palBox" aria-labelledby="palName">
+<button id="palClose" aria-label="关闭">×</button><span class="palFace"><img alt="大喵" loading="lazy" src="folio/momo25.webp"></span>
+<h2 id="palName">大喵的旅行小报</h2><small>MOMO　·　TRAVEL NOTES</small>
+<p id="palLine" aria-live="polite"></p>
+<button id="palMore">再聊一句</button><button id="palHint">旅行线索</button>
+<button id="palMute">休息一下 · 可在珍藏中开启</button></dialog>
 <dialog id="journeyDoc" aria-label="旅行纪念证书">
 <div><button id="docExit">‹ 地图</button><b>限定旅行证书</b><button id="docExport">保存</button></div>
 <canvas id="docCard" width="900" height="1200" aria-label="旅行证书预览"></canvas><img id="docPhoto" hidden alt="旅行证书高清原图">
@@ -305,7 +331,7 @@ nav button[data-page=fashion]{display:none!important}#book nav{display:flex;just
 <article><div id="scene"><img id="place" alt=""><button id="star" aria-label="收集奇想星">★</button></div><div class="paper"><div class="row"><strong id="town"></strong><span id="date"></span></div><p id="bless"></p><button id="read"></button></div></article>
 <div class="row"><span id="miles"></span><span id="found"></span></div><div id="routes"></div><p id="hint"></p><button class="gold" id="six" hidden>拆开第六封信</button>
 </section>
-<section id="vault" hidden><div class="rule">THE KEEPSAKE</div><h2>我的珍藏</h2><p id="progress"></p><button class="gold" id="reward">领取限定纪念卡</button><div><button class="plain" id="nextNote"></button><button id="surprise" class="gold" hidden>✦　信封底下的合照</button></div><div id="treasure"></div><button id="collect" class="plain">去挑选写真　›</button></section>
+<section id="vault" hidden><div class="rule">THE KEEPSAKE</div><h2>我的珍藏</h2><p id="progress"></p><button class="gold" id="reward">领取限定纪念卡</button><div><button class="plain" id="nextNote"></button><button id="surprise" class="gold" hidden>✦　信封底下的合照</button></div><div><button id="palSwitch">大喵陪伴</button></div><div id="treasure"></div><button id="collect" class="plain">去挑选写真　›</button></section>
 <section id="season" hidden>
 <div class="row"><span id="month"></span><button id="tune">♫　留声机</button></div>
 <h2 id="seasonName"></h2><button id="radioMini" style="margin:-4px auto 13px"></button>
@@ -458,7 +484,7 @@ $('heart').onclick=()=>{
  hearts=hearts.includes(current)?hearts.filter(k=>k!==current):[...hearts,current];put(likes,hearts);
  $('heart').setAttribute('aria-pressed',hearts.includes(current));
  $('hey').textContent=(hearts.length>n?'已珍藏':'已移出')+'　·　'+hearts.length+' / 35　·　'+(hearts.length<5?'再选 '+(5-hearts.length)+' 张解锁纪念卡':'在「珍藏」查看纪念卡');
- if(n===4&&hearts.length===5&&!get(key+'.gift',false)){
+ if(hearts.length>n)pal.like(current);if(n===4&&hearts.length===5&&!get(key+'.gift',false)){
  put(key+'.gift',true);popup('你的纪念卡到了','大喵从相册里挑了又挑，最后还是把决定权交给了你。\\n\\n去「珍藏」选一张最喜欢的暖暖写真，做成只属于你的纪念卡吧。'.replaceAll('\\n','\n'),badge(5,'gift'))}
 };
 function vault(){
@@ -593,7 +619,31 @@ $('gTracks').onclick=e=>{const el=e.target.closest('[data-song]');if(!el)return;
 $('tune').onclick=$('gPlay').onclick;
 $('musicKey').onclick=$('radioMini').onclick=()=>{recordPage(false);$('gram').showModal()};
 let firstSeal=true;
-function openBook(){page('salon');if(firstSeal&&$('onSeal').checked&&sound.paused)listen();firstSeal=false}
+const pal=(()=>{
+ const pref=key+'.momo.v1',box=$('palBox'),line=$('palLine');
+ let on=get(pref,true)!==false,timer,prior='',greeted=false,count=0;
+ const stories=['我把今天的路线画好了！第一站是面包店，第二站嘛……还是面包店。','拍照的时候别急着看镜头，先看看风把裙摆吹向哪边。','刚才有只蝴蝶落在我的斗篷上。我忍着没动，直到它也拍完了照。','今天的搭配我打满分。要是口袋里还能装下烤肉，那就再加一分！','下次去花愿镇，记得拍一张水里的倒影。倒过来看，又是一座小镇。','我把路边的一朵花夹进了手账。翻到那一页，就能想起那天的风。','在写真馆打开奇迹拍立得，试试用你自己拍的风景做张明信片吧！','要不要拍张合照？我负责看镜头，你负责提醒我别闭眼。'];
+ function hello(){const h=new Date().getHours();return h<6?'夜深啦，明天再去探险吧。':h<12?'早呀！今天想穿哪一套？':h<18?'下午好，去花海拍张照吧！':'晚上好，一起去看萤火虫？'}
+ function pick(a){const pool=a.filter(v=>v!==prior);return prior=pool[Math.floor(Math.random()*pool.length)]||a[0]}
+ function clear(){clearTimeout(timer);$('palBrief').hidden=true;$('palBrand').hidden=false}
+ function brief(v){if(!on)return;clear();$('palBrief').textContent=v;$('palBrand').hidden=true;$('palBrief').hidden=false;timer=setTimeout(clear,4200)}
+ function sync(){clear();$('palTalk').hidden=!on;$('palTitle').hidden=on;$('palSwitch').textContent=on?'大喵陪伴 · 已开启，点此关闭':'大喵陪伴 · 已关闭，点此开启';$('palSwitch').setAttribute('aria-pressed',on)}
+ function toggle(){on=!on;put(pref,on);sync();if(on)brief('我回来啦，下一站去哪儿？')}
+ function hint(){
+ const missing=[0,1,2,3,4].filter(i=>!visits.includes(i));
+ if(!missing.length)return '五枚邮戳都在啦！回地图领取旅行证书，再往下找找「霜花邮局」，有封信等着你。';
+ const tips=['往左上角找，粉色城堡前就是花愿镇。','顺着金色小路往右，风车下就是微风绿野。','左边紫色花田里的小房子，藏着小石树田村的邮戳。','看见右边的悬索桥了吗？桥下是石树田无人区。','往左下角找那棵会发光的大树，祈愿树林就在那儿。'];
+ return '还差 '+missing.length+' 枚邮戳。'+pick(missing.map(i=>tips[i]))
+ }
+ $('palTalk').onclick=()=>{if(!on)return;line.textContent=!$('atlas').hidden?hint():!$('palBrief').hidden?$('palBrief').textContent:pick(stories);clear();box.showModal()};
+ $('palMore').onclick=()=>line.textContent=pick(stories);
+ $('palHint').onclick=()=>line.textContent=hint();
+ $('palMute').onclick=()=>{box.close();toggle()};
+ $('palSwitch').onclick=toggle;$('palClose').onclick=()=>box.close();
+ sync();
+ return {greet(){if(!greeted){greeted=true;brief(hello())}},like(i){if(!on)return;count++;if(count===1||count%3===0)brief(pick(['这张我也喜欢！','好眼光，收进珍藏啦！','《'+styles[i][0]+'》值得留一张！','这张做拍立得一定很漂亮！']))}}
+})();
+function openBook(){page('salon');pal.greet();if(firstSeal&&$('onSeal').checked&&sound.paused)listen();firstSeal=false}
 
 const builtIn=records, baseKey=mk;let localTracks=[],useLocal=false,activeURL='',db=null;
 const localMeta=[["今日的心愿", "愿你的今天，从一个小小的愿望开始。", "#79464d", 118], ["花的心弦", "花瓣落在琴弦上，风替它奏了第一声。", "#663850", 146], ["飞吧，纸鹤", "这封信不用邮票，折成纸鹤就好。", "#3c4b78", 182], ["郊野的行歌", "沿着草尖的方向，走到风停下的地方。", "#255651", 249], ["愿望摇曳的街角", "转过街角，看看是谁在等你。", "#593869", 125], ["心愿的摇篮", "给还没实现的愿望，盖一条云朵被子。", "#81472d", 144], ["晚安，心愿", "晚安。今天走过的路，明天会开花。", "#314478", 188], ["愿望安睡于屋檐", "屋檐下藏着一颗睡着的星星。", "#814926", 143], ["许愿树下", "有一句悄悄话，只有树叶听到了。", "#79464d", 69], ["通向愿望深处", "跟着微光，再往前走一步。", "#663850", 128], ["隐秘的愿望", "有些心愿，只说给自己听就好。", "#3c4b78", 60], ["愿望沉眠之地", "在梦里休息一下，明天再出发。", "#255651", 70], ["乘一只纸鹤", "把今天的好心情，借给纸鹤做翅膀。", "#593869", 52], ["金色愿望，银色迷梦", "愿醒来时，指尖还留着一小片星光。", "#81472d", 169]];
@@ -939,7 +989,7 @@ function mapTrip(){setLight();$("docOpen").hidden=visits.length!==5;
  })
 }
 $('secretTrip').onclick=()=>{if(visits.length===5){exhibit(4,3,true);page('salon');popup('霜花邮局 · 第六站','寄给走过五站的你：\n\n有一张照片，大喵一直舍不得洗出来。那天你在镜头外笑，暖暖也跟着笑了。于是，这张照片里有两个人的好心情。\n\n愿你每次出发，都能带一点回来。','<img style="border-radius:9px" alt="祈愿树林" src="folio/p19.webp">')}};
-document.addEventListener('keydown',e=>{if($('book').hidden||$('salon').hidden)return;if(e.key==='ArrowRight')slideTrip(1);if(e.key==='ArrowLeft')slideTrip(-1)});
+document.addEventListener('keydown',e=>{if($('palBox').open||$('book').hidden||$('salon').hidden)return;if(e.key==='ArrowRight')slideTrip(1);if(e.key==='ArrowLeft')slideTrip(-1)});
 
 function page(id){if(id==="salon")exhibit(chapterTrip,seqTrip,rareTrip);if(id==="atlas"){if(!$('mapArt').hasAttribute('src'))$('mapArt').src='lite/map.webp';mapTrip()}
  $('invite').hidden=true;$('book').hidden=false;
