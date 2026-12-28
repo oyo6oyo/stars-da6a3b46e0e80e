@@ -252,7 +252,37 @@ nav button[data-page=fashion]{display:none!important}#book nav{display:flex;just
 #leafContent{white-space:pre-wrap;overflow-wrap:anywhere;max-height:45svh;overflow:auto;text-align:left;padding:18px;background:#fff1;border-radius:10px}
 #leafTips{min-height:18px}
 #prune,.treeBack{font-size:14px;padding:12px;color:#e3c9df}
-#awardPhoto{max-height:65svh;object-fit:contain}</style></head><body>
+#awardPhoto{max-height:65svh;object-fit:contain}</style><style>#yrScene{position:relative;isolation:isolate;border-radius:20px 5px;overflow:hidden;aspect-ratio:1.42;background:#1d2443;box-shadow:0 0 0 1px #e9cd97,0 6px 18px #12102e66}
+#yrPic{position:absolute;width:201%;height:auto;max-width:none;top:-12%;left:0}
+#yrCopy{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:end;align-items:start;background:linear-gradient(transparent 40%,#0e1230e8);padding:0 16px 13px;text-align:left;color:#ffefd4;text-shadow:0 1px 6px #0b102e}
+#yrCopy strong{letter-spacing:3px;font:23px/1.6 serif}
+#yrCopy span,#yrKicker{font-size:12px;letter-spacing:1px}
+#yrWeather{position:absolute;inset:0;overflow:hidden}
+#yrWeather i{position:absolute;left:var(--left);top:var(--top);font:14px serif;color:var(--tone);text-shadow:0 0 6px var(--tone);animation:yrDrift var(--speed) linear var(--offset) infinite}
+@keyframes yrDrift{from{opacity:0;transform:translate(-16px,-65px) rotate(-40deg)}24%,70%{opacity:.95}to{opacity:0;transform:translate(23px,96px) rotate(164deg)}}
+#yrWeather.glow i{animation-name:yrGlow}
+@keyframes yrGlow{from{opacity:.2}50%{opacity:1;transform:translate(-10px,-14px) scale(1.3)}to{opacity:.2}}
+#yrWeather .burst{background:repeating-conic-gradient(#ffed9b 0 2deg, transparent 3deg 18deg);mask-image:radial-gradient(circle,transparent 28%,#000 45%,transparent 68%);width:110px;height:110px;animation:yrPop 3s ease-out infinite;position:absolute;top:4%;left:5%}
+#yrWeather .burst+em{left:60%;top:21%;animation-delay:-1.45s}
+@keyframes yrPop{0%{transform:scale(0);opacity:0}20%{opacity:1}100%{transform:scale(1.35);opacity:0}}
+#yrWeather .lantern{position:absolute;top:0;left:9%;height:37px;width:2px;background:#ffd692;box-shadow:0 0 4px #ffb738}
+#yrWeather .lantern:after{content:'福';position:absolute;top:30px;left:-15px;background:#bd302f;color:#ffe599;font:18px/40px serif;width:32px;border-radius:45%;border-block:3px solid #ffcf61;box-shadow:0 0 13px #ffb149}
+#yrWeather .lantern+em{left:88%;top:-13px}
+#yrWeather .pine{position:absolute;left:8%;top:12%;font:44px serif}
+#yrTabs,.yrTop,#yrLinks{display:flex;align-items:center;justify-content:space-between;gap:4px;margin:10px 0}
+#yrTabs button{flex:1;border-radius:24px;padding:6px 0;color:#ffe7bf;font-size:14px}
+#yrTabs [aria-pressed=true],#yrOpen,#yrDownload,#yrSave{background:linear-gradient(115deg,#efbe83,#fff0d0,#f5cf99);color:#392540}
+#yrLinks button,#yrSave,#yrDownload,#yrEdit{padding:9px 12px;border-radius:24px;font-size:13px}
+#yrLinks{margin-bottom:17px;justify-content:space-around}
+#yrSnap{border:1px solid #e3c89c9c}
+#yrBook{width:min(95vw,460px);max-width:95vw;max-height:94dvh;overflow:auto;background:linear-gradient(#312e50,#161931);color:#fff0d5;padding:6px 14px 16px;border:1px solid #ffd591;text-align:center;border-radius:16px;margin:auto}
+#yrBook [hidden]{display:none!important}
+#yrBook::backdrop{background:#0b1126c9}
+#yrSelect{border:0;background:#302e4e;color:#ffdfae;font:16px serif}
+#yrCanvas,#yrResult{display:block;width:min(100%,51svh);height:auto;margin:auto;-webkit-touch-callout:default;user-select:auto}
+#yrTip,#yrHistory{font-size:12px;line-height:1.8;margin:10px 0;color:#eddab9}
+#snFrame{display:grid;grid-template-columns:repeat(4,1fr)}#snFrame button{width:auto;font-size:13px;padding:3px}
+@media(prefers-reduced-motion:reduce){#yrWeather i,#yrWeather em{animation:none!important}}</style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="compass" viewBox="-50 -50 100 100"><g stroke="currentColor" fill="none" stroke-width="1"><circle r="31"/><circle r="34" stroke-dasharray="1 3"/><path d="M-35 -35L0 -14L35 -35L14 0L35 35L0 14L-35 35L-14 0Z"/><path d="M0 -48L9 -9L48 0L9 9L0 48L-9 9L-48 0L-9 -9Z"/><path fill="currentColor" d="M0 -48L9 -9L0 0L48 0L9 9L0 0V48L-9 9L0 0H-48L-9 -9L0 0Z"/><circle r="6" fill="currentColor"/></g></symbol>
 <symbol id="love" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.55" d="M12 21C9 18 2 14 2 8A5.3 5.3 0 0 1 12 6A5.3 5.3 0 0 1 22 8Q22 13 12 21Z"/></symbol></defs></svg>
@@ -364,16 +394,22 @@ nav button[data-page=fashion]{display:none!important}#book nav{display:flex;just
 <section id="season" hidden>
 <div class="row"><span id="month"></span><button id="tune">♫　留声机</button></div>
 <h2 id="seasonName"></h2><button id="radioMini" style="margin:-4px auto 13px"></button>
-<button id="festival" hidden></button>
-<div id="oracle"><button id="reveal"><svg><use href="#compass"/></svg><b>抽取今日穿搭</b><small>一日一签　·　轻触翻开</small></button>
+<div id="yrScene"><img id="yrPic" alt="四季湖畔城堡"><div id="yrWeather" aria-hidden="true"></div><div id="yrCopy"><small id="yrKicker"></small><strong id="yrTitle"></strong><span id="yrDesc"></span></div></div>
+<div id="yrTabs"><button>当季</button><button>春</button><button>夏</button><button>秋</button><button>冬</button></div>
+<div id="yrLinks"><button id="yrOpen">✦ 年度旅行回忆册</button><button id="yrSnap">限定相框 ›</button></div><button id="festival" hidden></button>
+<div id="trio"><button id="bottle">✦<span>许愿树</span></button><button id="papers">▧<span>壁纸馆</span></button><button id="birthday">✧<span>纪念日</span></button></div>
+<small>愿望、信件和生日仅保存在此浏览器，不会上传</small><div id="oracle"><button id="reveal"><svg><use href="#compass"/></svg><b>抽取今日穿搭</b><small>一日一签　·　轻触翻开</small></button>
 <button hidden id="look"><img id="lookPic" alt="今日搭配"><span><small id="lucky"></small><b id="lookName"></b>去衣橱看这套　›</span></button></div>
 <div id="verse"><small>✦　今 日 来 信　✦</small><p id="messageToday"></p></div>
-<div id="trio"><button id="bottle">✦<span>许愿树</span></button><button id="papers">▧<span>壁纸馆</span></button><button id="birthday">✧<span>纪念日</span></button></div>
-<small>愿望、信件和生日仅保存在此浏览器，不会上传</small>
+
 </section><audio id="sound" loop preload="none"></audio><nav><button data-page="salon">写真馆</button><button data-page="atlas">地图</button><button data-page="fashion">✦　绮梦衣橱</button><button data-page="season">四季</button><button data-page="world">手账</button><button data-page="vault">珍藏</button></nav></section>
 <div id="warn" role="status"></div>
 </main>
-<dialog id="jar" aria-label="奇迹许愿树">
+<dialog id="yrBook" aria-label="年度旅行回忆册">
+<div class="yrTop"><button data-dismiss>‹ 返回</button><select id="yrSelect" aria-label="查看年份"></select><button id="yrSave">出片</button></div>
+<canvas width="900" height="1200" id="yrCanvas" aria-label="旅行年卡"></canvas><img id="yrResult" hidden alt="年度旅行纪念卡">
+<p id="yrTip"></p><div id="yrActions" hidden><a id="yrDownload">下载高清 PNG</a><button id="yrEdit">返回回忆册</button></div>
+<p id="yrHistory"></p></dialog><dialog id="jar" aria-label="奇迹许愿树">
 <div id="branchTop"><button data-dismiss>‹ 返回</button><b>奇迹许愿树</b><button id="treeList">回看</button></div>
 <div id="treeScene"><img id="treeArt" alt="星夜湖畔的紫藤许愿树"><div id="lights"></div><p id="treeStats"></p></div>
 <div id="treePages" hidden><button id="treePrev">‹ 上一页</button><span id="treeNumber"></span><button id="treeNext">下一页 ›</button></div>
@@ -528,7 +564,7 @@ $('heart').onclick=()=>{
  hearts=hearts.includes(current)?hearts.filter(k=>k!==current):[...hearts,current];put(likes,hearts);
  $('heart').setAttribute('aria-pressed',hearts.includes(current));
  $('hey').textContent=(hearts.length>n?'已珍藏':'已移出')+'　·　'+hearts.length+' / 35　·　'+(hearts.length<5?'再选 '+(5-hearts.length)+' 张解锁纪念卡':'在「珍藏」查看纪念卡');
- if(hearts.length>n)pal.like(current);if(n===4&&hearts.length===5&&!get(key+'.gift',false)){
+ if(hearts.length>n){journeyYear.log("photos",current);pal.like(current)}if(n===4&&hearts.length===5&&!get(key+'.gift',false)){
  put(key+'.gift',true);popup('你的纪念卡到了','大喵从相册里挑了又挑，最后还是把决定权交给了你。\\n\\n去「珍藏」选一张最喜欢的暖暖写真，做成只属于你的纪念卡吧。'.replaceAll('\\n','\n'),badge(5,'gift'))}
 };
 function vault(){
@@ -564,7 +600,89 @@ const opening='花愿镇的钟敲了三下。|大喵把最后一块饼干留给�
 const closing='愿今天也有人记得你的小喜好。|去走一条平时不走的小路吧。|愿你有一段不赶时间的午后。|今天，就从一件喜欢的小事开始。|愿你拍下的风景里，也有自己的笑脸。|把今天最开心的一秒留给自己吧。|愿你想念的远方，离你近一点。|偶尔走慢一点，也会遇到好风景。|愿你穿自己喜欢的颜色，不必等到特别的日子。|给自己留一点发呆的空白吧。|愿今天有一份刚刚好的惊喜。|想做的事，先试一小步就好。|愿你在熟悉的地方也能遇到新鲜事。|累了就歇一歇，冒险可以明天继续。|愿你遇见一个值得反复回想的瞬间。|记得夸夸认真生活的自己。|愿今天的烦恼比一片羽毛还轻。'.split('|');
 function verse(d){return opening[d%23]+'\n'+closing[(d*7)%17]}
 let lucky=0;
-function annual(){tuneDay();
+const journeyYear=(()=>{
+ const names=['樱花初信','夏夜流萤','银杏金笺','极光雪境'],desc=['桥头的樱花，落在今天的第一封信上。','沿着萤火虫的小路，去湖畔乘凉吧。','把一片金黄的叶子，夹进旅行手账。','第一片雪落下时，城堡亮起了灯。'];
+ const memory=key+'.journeyLog.1',art=$('yrPic'),box=$('yrBook'),sel=$('yrSelect'),cv=$('yrCanvas'),fx=$('yrWeather');
+ let scene=0,mode=0,blob='',turn=0;
+ function log(type,i){
+  const now=new Date(),year=now.getFullYear(),data=get(memory,{}),row=data[year]||{};
+  const arr=clean(row[type],type==='photos'?35:5);
+  if(!arr.includes(i)){row[type]=[...arr,i];data[year]=row;put(memory,data)}
+ }
+ function spring(d){
+  if(![0,1].includes(d.getMonth()))return false;
+  if(d.getFullYear()===2027)return d.getMonth()===1&&d.getDate()>=6&&d.getDate()<=12;
+  try{const v=new Intl.DateTimeFormat('en-u-ca-chinese',{month:'numeric',day:'numeric'});if(v.resolvedOptions().calendar!=='chinese')return false;
+  const a=v.formatToParts(d),at=n=>Number(a.find(x=>x.type===n)?.value);return at('month')===1&&at('day')>=1&&at('day')<=7}catch{return false}
+ }
+ function show(index=0){
+  const date=new Date(),m=date.getMonth()+1,md=m+'-'+date.getDate(),cny=spring(date);
+  mode=index;scene=index?index-1:Math.floor((m+9)%12/3);
+  if(!art.hasAttribute('src'))art.src='folio/lake-seasons.webp';
+  art.style.left=scene%2?'-101%':'0';art.style.top=scene>1?'-155%':'-12%';
+  const event=!mode&&(cny?'灯火迎春':({'12-6':'暖暖的生日舞会','12-24':'平安夜的礼物','12-25':'圣诞树下的礼物','12-31':'跨年星火','1-1':'新年的第一束光'})[md]);
+  $('seasonName').textContent=mode?'四季风景预览':['春风花信','盛夏浮光','秋日金笺','冬日星邮'][scene];
+  $('yrKicker').textContent=event?'FESTIVAL  /  特别庆典':(mode?'风景预览':'今日风景')+'  ·  '+['SPRING','SUMMER','AUTUMN','WINTER'][scene];
+  $('yrTitle').textContent=event||names[scene];$('yrDesc').textContent=event?'轻触下方节日信笺，拆开今天的祝福。':desc[scene];
+  [...$('yrTabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));
+  fx.className=scene===1?'glow':'';fx.replaceChildren();
+  for(let i=0;i<22;i++){
+   let e=document.createElement('i');e.style.cssText='--left:'+(i*37%99)+'%;--top:'+(i*29%90)+'%;--speed:'+(5+i%6)+'s;--offset:-'+i*1.723+'s;--tone:'+['#ffb6cf','#fff7a3','#ffcb54','#fff'][scene];
+   e.textContent=['❀','✦','❧','❄'][scene];fx.append(e)
+  }
+  if(event)fx.insertAdjacentHTML('beforeend',cny?'<em class="lantern"></em><em class="lantern"></em>':md==='12-6'?'<em class="pine">🎂</em>':['12-24','12-25'].includes(md)?'<em class="pine">🎄</em>':'<em class="burst"></em><em class="burst"></em>');
+ }
+ [...$('yrTabs').children].forEach((b,i)=>b.onclick=()=>show(i));
+ $('yrSnap').onclick=()=>{$('snOpen').click();$('snFrame').children[4+scene].click()};
+ function blooms(){return (get(daysKey+'.wishes',[])||[]).filter(w=>w.done&&/^\d{4}-/.test(w.fulfilled||''))}
+ function yearOpen(){
+  const years=new Set([String(new Date().getFullYear()),...Object.keys(get(memory,{})),...blooms().map(w=>w.fulfilled.slice(0,4))]);
+  sel.replaceChildren();[...years].filter(y=>/^\d{4}$/.test(y)).sort().reverse().forEach(y=>sel.add(new Option(y+' · 旅行回忆',y)));
+  box.showModal();draw()
+ }
+ async function draw(){
+  const id=++turn,year=sel.value,stats=get(memory,{})[year]||{},photos=clean(stats.photos,35),places=clean(stats.places,5),flowers=blooms().filter(w=>w.fulfilled.startsWith(year+'-')).length;
+  if(blob)URL.revokeObjectURL(blob);blob='';$('yrResult').removeAttribute('src');
+  $('yrSave').disabled=true;$('yrSave').hidden=cv.hidden=false;$('yrResult').hidden=$('yrActions').hidden=true;
+  $('yrTip').textContent='本年统计：点过收藏的不同写真、在地图到访的地点、已实现且保留的愿望。前两项从本版开始记录。';
+  $('yrHistory').textContent='当前累计 · 珍藏 '+hearts.length+' 张　邮戳 '+visits.length+' 枚。旧记录没有日期，不补算为本年新增。';
+  const ctx=cv.getContext('2d');ctx.fillStyle='#141a36';ctx.fillRect(0,0,900,1200);
+  try{await art.decode()}catch{$('yrTip').textContent='四季插画尚未载入，请稍后重试。';return}
+  if(id!==turn)return;
+  function render(card){
+   const c=card.getContext('2d'),scale=card.width/450;c.setTransform(scale,0,0,scale,0,0);
+   const grad=c.createLinearGradient(0,0,450,600);grad.addColorStop(0,'#111831');grad.addColorStop(.6,'#363454');grad.addColorStop(1,'#15182b');c.fillStyle=grad;c.fillRect(0,0,450,600);
+   c.strokeStyle='#d2a866';c.strokeRect(9,9,432,582);c.strokeRect(13,13,424,574);
+   function txt(str,x,y,size,max=395,col='#ffe3ad'){c.font=size+'px Georgia,"Songti SC",serif';c.fillStyle=col;c.textAlign='center';c.fillText(str,x,y,max)}
+   txt('M I R A L A N D   /   '+year,225,41,12);txt('四 季 旅 行 回 忆 册',225,74,24);
+   const w=art.naturalWidth/2,h=art.naturalHeight/2;
+   for(let j=0;j<4;j++){
+    const u=j%2,v=j>>1,x=27+u*201,y=92+v*155;
+    c.drawImage(art,u*w+2,v*h+h*.07,w-4,h*.76,x,y,195,149);
+    c.fillStyle='#18182cc9';c.fillRect(x+6,y+120,75,22);txt(names[j],x+43,y+135,12,70)
+   }
+   for(const [i,v] of [photos.length,places.length,flowers].entries()){
+    const x=92+133*i;txt(String(v).padStart(2,'0'),x,439,32);txt(['本年收藏过','本年到访','心愿开花'][i],x,463,14)
+   }
+   txt(places.length?places.map(i=>themes[i][0]).join('  ·  '):'翻开地图，去盖一枚今年的邮戳吧。',225,494,13,383,'#fcf1dd');
+   txt(photos.length?'旅途留影   /   '+photos.slice(-3).map(n=>styles[n][0]).join(' · '):'四季轮转，沿途风景值得慢慢收藏。',225,521,14,380,'#fcf1dd');
+   txt('✦   予你，奇迹大陆   ·   Nº '+code+'   ✦',225,565,13)
+  }
+  render(cv);$('yrSave').disabled=false;
+  $('yrSave').onclick=async()=>{
+   $('yrSave').disabled=true;const out=document.createElement('canvas');out.width=1800;out.height=2400;render(out);
+   try{const b=await new Promise(done=>out.toBlob(done));if(id!==turn)return;
+    blob=URL.createObjectURL(b);$('yrResult').src=$('yrDownload').href=blob;$('yrDownload').download='Miraland-'+year+'.png';
+    await $('yrResult').decode();if(id!==turn)return;
+    $('yrSave').hidden=cv.hidden=true;$('yrResult').hidden=$('yrActions').hidden=false;$('yrTip').textContent='长按保存或下载原图 · 不含愿望和信件正文。'
+   }catch{$('yrTip').textContent='未能导出，请重试。'}finally{$('yrSave').disabled=false}
+  }
+ }
+ box.onclose=()=>{turn++;if(blob)URL.revokeObjectURL(blob);blob='';$('yrResult').removeAttribute('src')};
+ $('yrOpen').onclick=yearOpen;sel.onchange=draw;$('yrEdit').onclick=draw;
+ return {show,log,spring}
+})();
+function annual(){tuneDay();if(!$("season").hidden)journeyYear.show();
  const now=new Date(day*86400000),m=now.getUTCMonth()+1,dd=now.getUTCDate(),md=m+'-'+dd;
  const [title,en,ink,scene]=[['冬日星邮','WINTER','#343e71',19],['春风花信','SPRING','#79405e',15],['盛夏浮光','SUMMER','#205365',16],['秋日金笺','AUTUMN','#784433',18]][Math.floor(m%12/3)];
  $('wrap').style.setProperty('--petal',ink);$('oracle').style.setProperty('--view','url('+src(scene)+')');
@@ -578,9 +696,10 @@ function annual(){tuneDay();
  if(!$('look').hidden&&!$('season').hidden)$('lookPic').src=preview(lucky);
  const dates={'1-1':['新年的第一束光','今年的第一张照片，给刚刚出发的你。祝你新年快乐！'],'12-6':['暖暖的生日派对','大喵准备了两把小勺子。今天是暖暖的生日，来分一块草莓蛋糕吧！'],'12-24':['平安夜','今晚的窗台留了一盏灯。愿你回家的路上，有星光也有暖意。'],'12-25':['圣诞礼物','大喵把雪花系上蝴蝶结，装进了你的口袋。圣诞快乐！'],'12-31':['跨年倒数','把这一年最喜欢的回忆缝在衣角，带到明年去。三、二、一！']};
  let specials=dates[md]?[dates[md]]:[];
+ if(journeyYear.spring(new Date()))specials.push(['灯火迎春','大喵在灯笼下面藏了张小纸条：新年多拍合照，多吃热饭，记得把自己也拍进去。']);
  if(get(daysKey+'.birth','')===md)specials.unshift(['生日快乐','今天的主角是你！大喵偷偷留了蛋糕上最大的一颗草莓。愿新的一岁，有人陪你看风景，也有勇气独自出发。']);
- $('festival').hidden=!specials.length;$('festival').textContent='✧　'+specials.map(x=>x[0]).join(' · ')+'　›';
- $('festival').onclick=()=>popup(specials[0][0],specials.map(x=>x[1]).join('\n\n')+'\n\n—— 暖暖与大喵',badge(5,'fest'));
+ $('festival').hidden=!specials.length;$('festival').textContent='✧　'+(['12-24','12-25'].includes(md)?'拆开礼物 · ':'')+specials.map(x=>x[0]).join(' · ')+'　›';
+ $('festival').onclick=()=>popup(specials[0][0],specials.map(x=>x[1]).join('\n\n')+'\n\n—— 暖暖与大喵',(['12-24','12-25'].includes(md)?'<div style="font-size:36px">🎄 ✧ 🎁</div>':'')+badge(5,'fest'));
  document.querySelector('[data-page=season]').textContent=specials.length?'✉ 四季':'四季';
 }
 $('reveal').onclick=()=>{put(daysKey+'.draw',day);$('lookPic').src=preview(lucky);$('look').hidden=false;$('reveal').hidden=true};
@@ -888,6 +1007,7 @@ function loadFull(k){
 (()=>{
 const room=$('snRoom'),can=$('snPic'),pics=$('snPhotos'),line=$('snLine'),who=$('snWho'),date=$('snDate'),info=$('snInfo'),zoom=$('snZoom');
 const colors=[['玫瑰金','#fff4eb','#f4c9c4','#af6654','#65323b'],['星空银','#101836','#344477','#bbdafa','#f1f7ff'],['紫藤花','#fff6ff','#d2c3ea','#846095','#473158'],['珍珠白','#fffef9','#ede8d9','#b29056','#503f36']];
+colors.push(['樱花','#fff2ee','#f5c4d6','#bb557e','#712747'],['流萤','#10264a','#10596c','#bcefa7','#faffda'],['银杏','#fff4cf','#f0bf78','#ae5621','#723e29'],['初雪','#e0f4ff','#aebbea','#516baf','#273460']);
 const stickers=['无贴纸','星芒','爱心','蝴蝶结','花朵'],sayings=[line.value,'下一站，去看风吹过花海。','大喵说，今天也适合拍照！','愿你的衣橱里，永远有明天的惊喜。','一路走，一路捡起闪闪发光的小事。','今天这身，值得一张纪念照。'];
 let img=null,f=0,t=1,x=0,y=0,sx=301,sy=349,z=1,fit=false,k=0,seq=0,drag=null,ix=0,url='',rw=0,rh=0;
 const now=new Date();date.value=[now.getFullYear(),num(now.getMonth()+1),num(now.getDate())].join('-');
@@ -909,7 +1029,7 @@ function paint(out=can){
  }
  c.strokeStyle=g;c.lineWidth=.65;c.strokeRect(6,6,348,468);c.strokeRect(9,9,342,462);
  for(let i of [10,350])for(let j of [10,470])star(i,j,5,g);
- text('M I R A L A N D    /    S N A P S H O T',180,23,9,250,g);
+ text(f<4?'M I R A L A N D    /    S N A P S H O T':'MIRALAND     /     '+['SAKURA','FIREFLY','GINKGO','SNOWFALL'][f-4],180,23,9,250,g);
  for(let i of [37,323])star(i,23,5,g);
  c.fillStyle=a;c.fillRect(19,36,322,324);
  if(img){
@@ -919,7 +1039,12 @@ function paint(out=can){
   c.save();c.beginPath();c.rect(19,36,322,324);c.clip();c.imageSmoothingQuality='high';c.drawImage(img,180-rw/2+x,198-rh/2+y,rw,rh);c.restore()
  }else text('✦',180,198,22,40,g);
  c.strokeStyle=g;c.strokeRect(17,34,326,328);
- if(t){
+ if(f>=4){
+   const sign=['❀','✦','❧','❄'][f-4];for(const [u,v] of [[26,42],[334,42],[28,354],[332,354]]){
+    c.save();c.shadowColor=g;c.shadowBlur=5;text(sign,u,v,23,30,f===6?'#ffdc65':'#fff9ed');star(u<100?u+12:u-12,v+8,4,g);c.restore()
+   }
+  }
+  if(t){
   c.save();c.translate(sx,sy);c.rotate(-.19);c.shadowColor='#35204244';c.shadowBlur=5;
   c.fillStyle=a;c.strokeStyle=g;c.lineWidth=1.1;c.beginPath();
   for(let i=0;i<100;i++){let w=i*Math.PI/50,R=23.5+1.5*Math.cos(20*w);c.lineTo(R*Math.cos(w),R*Math.sin(w))}c.closePath();c.fill();c.stroke();c.shadowBlur=0;
@@ -1105,14 +1230,14 @@ function mapTrip(){setLight();$("docOpen").hidden=visits.length!==5;
  $('secretTrip').disabled=visits.length<5;
  $('secretTrip').textContent=visits.length===5?'✦　隐秘第六站 · 霜花邮局　→':visits.length+' / 5　·　轻触地名，收集邮戳';
  [...$('ports').children].forEach((e,i)=>e.onclick=()=>{
- if(!visits.includes(i)){visits.push(i);put(passport,visits)}
+ journeyYear.log("places",i);if(!visits.includes(i)){visits.push(i);put(passport,visits)}
  mapTrip();exhibit(i,0);page('salon');$('poem').textContent=themes[i][0]+(visits.length===5?' · 证书已解锁，回地图领取':'　·　邮戳已收录 '+visits.length+'/5')
  })
 }
 $('secretTrip').onclick=()=>{if(visits.length===5){exhibit(4,3,true);page('salon');popup('霜花邮局 · 第六站','寄给走过五站的你：\n\n有一张照片，大喵一直舍不得洗出来。那天你在镜头外笑，暖暖也跟着笑了。于是，这张照片里有两个人的好心情。\n\n愿你每次出发，都能带一点回来。','<img style="border-radius:9px" alt="祈愿树林" src="folio/p19.webp">')}};
 document.addEventListener('keydown',e=>{if($('palBox').open||$('book').hidden||$('salon').hidden)return;if(e.key==='ArrowRight')slideTrip(1);if(e.key==='ArrowLeft')slideTrip(-1)});
 
-function page(id){if(id==="salon")exhibit(chapterTrip,seqTrip,rareTrip);if(id==="atlas"){if(!$('mapArt').hasAttribute('src'))$('mapArt').src='lite/map.webp';mapTrip()}
+function page(id){if(id==="season")journeyYear.show();if(id==="salon")exhibit(chapterTrip,seqTrip,rareTrip);if(id==="atlas"){if(!$('mapArt').hasAttribute('src'))$('mapArt').src='lite/map.webp';mapTrip()}
  $('invite').hidden=true;$('book').hidden=false;
  for(let el of document.querySelectorAll('nav button')){const k=el.dataset.page;$(k).hidden=id!==k;el.setAttribute('aria-current',id===k)}
  if(id==='fashion')change(current);if(id==='vault')vault();if(id==='world'||id==='season')daily();if(id==='world')town(where);scrollTo(0,0)
