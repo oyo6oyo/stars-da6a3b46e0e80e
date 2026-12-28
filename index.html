@@ -223,7 +223,36 @@ nav button[data-page=fashion]{display:none!important}#book nav{display:flex;just
 #palMute{display:block;margin:6px auto 0}
 #palSwitch{border:1px solid #efd6a358;border-radius:30px;margin:12px auto}
 #palTalk [hidden],#palTalk[hidden],#palTitle[hidden]{display:none!important}
-</style></head><body>
+</style><style>#jar,#leaf,#treeAward{margin:auto;background:linear-gradient(#171936,#282548 60%,#171833);border:1px solid #dcb881;color:#fff0d4;text-align:center;width:min(96vw,455px);border-radius:22px;max-height:95dvh;overflow:auto;overscroll-behavior:contain;padding:0 0 18px}
+#leaf,#treeAward{padding:18px;width:min(91vw,400px)}
+#jar::backdrop,#leaf::backdrop,#treeAward::backdrop{background:#090d21cc}
+#jar [hidden],#leaf [hidden]{display:none!important}
+#branchTop,#treePages,#treeMenu{display:flex;align-items:center;justify-content:space-between;padding:0 16px;color:#ffe1b0}
+#branchTop{height:53px;font-size:14px}#branchTop b{letter-spacing:4px;font-weight:400;font-size:18px}
+#treeScene{position:relative;margin:0 auto;width:min(100%,53svh);min-width:min(100%,268px);aspect-ratio:1}
+#treeArt{width:100%;height:100%;border-radius:10px}
+#treeStats{position:absolute;bottom:0;width:100%;padding:36px 0 10px;font-size:14px;letter-spacing:2px;background:linear-gradient(transparent,#171433e8);color:#fff6cd;pointer-events:none}
+#lights button{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:40px;height:40px;background:radial-gradient(#513548bb,transparent 72%);font:28px Georgia;color:#fff9c7;text-shadow:0 0 4px #f69220,0 0 10px #ffb441,0 0 15px #ffe3a1}
+#lights button:before{content:"";position:absolute;width:1px;background:linear-gradient(transparent,#ffe192);height:22px;bottom:84%}
+#lights .bloom{color:#ffe3ed;text-shadow:0 0 4px #e83f84,0 0 12px #ff84de}
+#lights .sealed{font-size:22px;color:#effbff;text-shadow:0 0 5px #6380ed}
+@media(prefers-reduced-motion:no-preference){#lights button span{animation:twinkleLeaf 2.3s infinite alternate ease-in-out}}
+@keyframes twinkleLeaf{to{transform:translateY(-3px) scale(1.1);filter:brightness(1.35)}}
+#treePages{height:38px;font-size:13px}
+#treeMenu{justify-content:center;gap:10px;margin:14px auto 6px}
+#treeMenu button,#cork,#awardLink{border-radius:30px;border:1px solid #dfbc90;padding:9px 16px;font-size:14px}
+#wishAdd,#cork,#awardLink{color:#45263a;background:linear-gradient(120deg,#efba78,#ffedc8,#edbe8c)}
+#treeGift,#treeNote,#leafDate,#leafTips,#treeAward p{font-size:13px;line-height:1.65;color:#ffdaa4;padding:6px 9px}
+#treeGift:disabled{color:#d5c8e6}
+#jar small{display:block;font-size:11px;color:#bbb6cd;line-height:1.65;margin:8px}
+#treeShelf button{display:block;width:90%;padding:12px;margin:auto;text-align:left;border-top:1px solid #fff2;color:#f3e2fb;overflow-wrap:anywhere}
+#leaf h2{font-size:20px;letter-spacing:2px}
+#leaf textarea,#leaf input{font:16px/1.6 serif;background:#fff4de;color:#34213c;border:0;border-radius:10px;padding:10px}
+#leaf textarea{display:block;width:100%;height:150px;margin:10px 0}
+#leafContent{white-space:pre-wrap;overflow-wrap:anywhere;max-height:45svh;overflow:auto;text-align:left;padding:18px;background:#fff1;border-radius:10px}
+#leafTips{min-height:18px}
+#prune,.treeBack{font-size:14px;padding:12px;color:#e3c9df}
+#awardPhoto{max-height:65svh;object-fit:contain}</style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="compass" viewBox="-50 -50 100 100"><g stroke="currentColor" fill="none" stroke-width="1"><circle r="31"/><circle r="34" stroke-dasharray="1 3"/><path d="M-35 -35L0 -14L35 -35L14 0L35 35L0 14L-35 35L-14 0Z"/><path d="M0 -48L9 -9L48 0L9 9L0 48L-9 9L-48 0L-9 -9Z"/><path fill="currentColor" d="M0 -48L9 -9L0 0L48 0L9 9L0 0V48L-9 9L0 0H-48L-9 -9L0 0Z"/><circle r="6" fill="currentColor"/></g></symbol>
 <symbol id="love" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.55" d="M12 21C9 18 2 14 2 8A5.3 5.3 0 0 1 12 6A5.3 5.3 0 0 1 22 8Q22 13 12 21Z"/></symbol></defs></svg>
@@ -339,12 +368,27 @@ nav button[data-page=fashion]{display:none!important}#book nav{display:flex;just
 <div id="oracle"><button id="reveal"><svg><use href="#compass"/></svg><b>抽取今日穿搭</b><small>一日一签　·　轻触翻开</small></button>
 <button hidden id="look"><img id="lookPic" alt="今日搭配"><span><small id="lucky"></small><b id="lookName"></b>去衣橱看这套　›</span></button></div>
 <div id="verse"><small>✦　今 日 来 信　✦</small><p id="messageToday"></p></div>
-<div id="trio"><button id="bottle">♧<span>许愿瓶</span></button><button id="papers">▧<span>壁纸馆</span></button><button id="birthday">✧<span>纪念日</span></button></div>
-<small>愿望和生日仅保存在此浏览器，不会上传</small>
+<div id="trio"><button id="bottle">✦<span>许愿树</span></button><button id="papers">▧<span>壁纸馆</span></button><button id="birthday">✧<span>纪念日</span></button></div>
+<small>愿望、信件和生日仅保存在此浏览器，不会上传</small>
 </section><audio id="sound" loop preload="none"></audio><nav><button data-page="salon">写真馆</button><button data-page="atlas">地图</button><button data-page="fashion">✦　绮梦衣橱</button><button data-page="season">四季</button><button data-page="world">手账</button><button data-page="vault">珍藏</button></nav></section>
 <div id="warn" role="status"></div>
 </main>
-<dialog id="jar"><h2>星光许愿瓶</h2><p>给未来的自己留一句话。</p><textarea id="wishText" maxlength="180" placeholder="希望下次打开这封信时……"></textarea><button class="gold" id="cork">封存愿望</button><div id="written"></div><button class="plain" data-dismiss>收起</button></dialog>
+<dialog id="jar" aria-label="奇迹许愿树">
+<div id="branchTop"><button data-dismiss>‹ 返回</button><b>奇迹许愿树</b><button id="treeList">回看</button></div>
+<div id="treeScene"><img id="treeArt" alt="星夜湖畔的紫藤许愿树"><div id="lights"></div><p id="treeStats"></p></div>
+<div id="treePages" hidden><button id="treePrev">‹ 上一页</button><span id="treeNumber"></span><button id="treeNext">下一页 ›</button></div>
+<div id="treeMenu"><button id="wishAdd">✦　许个愿</button><button id="mailAdd">✉　写给未来</button></div>
+<button id="treeGift"></button><p id="treeNote" role="status"></p>
+<small>仅存于当前浏览器，清除网站数据会丢失。<br>信件按设备日期开放，未加密。</small>
+<div id="treeShelf" hidden></div></dialog>
+<dialog id="leaf" aria-labelledby="leafTitle">
+<h2 id="leafTitle"></h2><p id="leafDate"></p>
+<textarea id="wishText" maxlength="500" aria-label="正文" autocomplete="off"></textarea>
+<label id="openWhen">开启日期 <input type="date" id="leafDay"></label>
+<p id="leafContent"></p><p id="leafTips" role="status"></p>
+<button id="cork"></button><button id="prune">移除</button>
+<button class="treeBack" data-dismiss>返回树下</button></dialog>
+<dialog id="treeAward"><img id="awardPhoto" alt="三花纪念卡"><p>长按保存，或下载高清纪念卡</p><a id="awardLink">下载 PNG</a><button data-dismiss class="treeBack">返回树下</button></dialog>
 <dialog id="birth"><h2>你的纪念日</h2><p>只填生日的月和日。当天，大喵会送来一封信。</p><select aria-label="月" id="bm"></select> 月　<select aria-label="日" id="bd"></select> 日<br><button class="gold" id="keepDate">记住这一天</button><p id="dateResult"></p><button class="plain" id="forget">移除日期</button>　<button data-dismiss class="plain">返回</button></dialog>
 <dialog id="wall"><div class="row"><b>壁纸馆　/　20</b><button data-dismiss>关闭　×</button></div><p>轻触看大图，长按图片保存或点下载</p><div id="tiles"></div></dialog>
 <dialog id="full"><img id="large" alt="壁纸大图"><div class="row"><a id="download">下载图片 ↓</a><button data-dismiss>返回　×</button></div></dialog><dialog id="localPanel"><small>LOCAL COLLECTION　/　14</small><h2>花与愿之歌</h2><p>一次选中 14 首 MP3，按歌名自动排序，每天一首。音频只存在当前浏览器，不上传，也不会同步到别人的手机。</p><input id="file14" type="file" accept="audio/mpeg,.mp3" multiple hidden><button id="pick14" class="gold" disabled>导入 14 首</button><p id="localInfo" role="status"></p><button id="albumSwap" hidden></button><button id="forget14" hidden>移除本机副本</button><button class="plain" data-dismiss>返回</button></dialog><dialog id="gram"  aria-label="奇迹留声机">
@@ -703,12 +747,89 @@ $('file14').onchange=async e=>{
 })();
 
 function remember(k,v){put(daysKey+k,v);if(JSON.stringify(get(daysKey+k,null))!==JSON.stringify(v)){alert('浏览器不允许本地保存，内容尚未存入。');return false}return true}
-function jar(){
- let list=get(daysKey+'.wishes',[]);$('written').replaceChildren();
- list.forEach((item,i)=>{let a=document.createElement('article'),p=document.createElement('p'),b=document.createElement('button');p.textContent=item.text;b.textContent='取出';b.onclick=()=>{if(confirm('从这台设备移除这条愿望？')&&remember('.wishes',list.filter((_,j)=>j!==i)))jar()};a.append(b,document.createTextNode(item.date),p);$('written').append(a)})
-}
-$('bottle').onclick=()=>{jar();$('jar').showModal()};
-$('cork').onclick=()=>{let t=$('wishText').value.trim();if(t&&remember('.wishes',[{text:t,date:new Date().toLocaleDateString()},...get(daysKey+'.wishes',[])])){$('wishText').value='';jar()}};
+(()=>{
+ const tree=$('jar'),leaf=$('leaf'),stage=$('treeArt'),award=$('treeAward'),note=$('treeNote'),input=$('wishText'),dayInput=$('leafDay'),shelf=$('treeShelf');
+ const today=(ahead=0)=>{const d=new Date();d.setDate(d.getDate()+ahead);return [d.getFullYear(),num(d.getMonth()+1),num(d.getDate())].join('-')};
+ const storage=daysKey+'.wishes',gift=daysKey+'.treeReward';
+ let list=[],pageNo=0,selected=-1,letter=false,mark='',blobURL='',snapshot='',epoch=0;
+ const points=[[50,32],[25,45],[75,43],[36,23],[64,18],[11,53],[89,55],[40,53],[60,58],[49,13]];
+ const locked=v=>v.until&&v.until>today(),label=v=>v.until?(locked(v)?'✉ 待开启':'✉ 来信'):v.done?'✿ 已实现':'✦ 心愿';
+ const reload=()=>{const data=get(storage,[]);list=Array.isArray(data)?data:[];snapshot=JSON.stringify(data);mark=get(gift,'')};
+ function save(next){
+  if(!Array.isArray(get(storage,[]))||snapshot!==JSON.stringify(get(storage,[]))){$('leafTips').textContent='记录有变动，请返回再打开。';return false}
+  if(!remember('.wishes',next))return false;
+  reload();return true
+ }
+ function show(){
+  const done=list.filter(v=>v.done&&!v.until).length,mail=list.filter(v=>v.until).length;
+  if(done>=3&&!mark){mark=today();put(gift,mark)}
+  const max=Math.max(1,Math.ceil(list.length/10));pageNo=Math.min(pageNo,max-1);
+  $('treePages').hidden=max===1;$('treeNumber').textContent=(pageNo+1)+' / '+max;$('treePrev').disabled=!pageNo;$('treeNext').disabled=pageNo===max-1;
+  $('treeStats').textContent=list.length?'✦ '+(list.length-mail-done)+' 心愿　✿ '+done+' 开花　✉ '+mail+' 封信':'写下第一颗星，挂在紫藤树上';
+  $('treeGift').disabled=!mark;$('treeGift').textContent=mark?'✿　领取「花开有时」纪念卡　›':'再实现 '+(3-done)+' 个愿望，解锁「花开有时」';
+  $('lights').replaceChildren();shelf.replaceChildren();
+  list.forEach((v,i)=>{
+   const title=label(v)+' · '+(v.until||v.date||'');
+   const btn=document.createElement('button');btn.textContent=title+(locked(v)?'':'　'+Array.from(v.text||'').slice(0,15).join(''));btn.onclick=()=>view(i);shelf.append(btn);
+   if(Math.floor(i/10)!==pageNo)return;
+   const [x,y]=points[i%10],b=document.createElement('button'),icon=document.createElement('span');
+   b.className=v.until?'sealed':v.done?'bloom':'';icon.textContent=v.until?'✉':v.done?'✿':'✦';icon.style.animationDelay=(-i*.41)+'s';b.append(icon);b.style.left=x+'%';b.style.top=y+'%';b.setAttribute('aria-label',title+' 第'+(i+1)+'条');b.onclick=()=>view(i);$('lights').append(b)
+  });
+  $('treeList').textContent=shelf.hidden?'回看':'收起';
+  note.textContent=list.some(v=>v.until&&!locked(v))?'有到期的信，轻触信封就能读。':list.length?'轻触星星、花朵或信封，回看你的记录。':'愿望实现后，点星星让它开花。'
+ }
+ function view(i=-1,isLetter=false){
+  selected=i;letter=isLetter;const v=list[i];input.value='';$('leafContent').textContent='';$('leafTips').textContent='';
+  input.hidden=!!v;$('leafContent').hidden=!v;$('openWhen').hidden=!!v||!letter;$('prune').hidden=!v;$('cork').hidden=Boolean(v?.until);
+  if(v){
+   $('leafTitle').textContent=label(v);$('leafDate').textContent='写于 '+v.date+(v.fulfilled?'　实现于 '+v.fulfilled:'');
+   $('leafContent').textContent=locked(v)?'这封信将在 '+v.until+' 开启。到那天，再来树下看看吧。':v.text;
+   $('cork').textContent=v.done?'重新许愿':'✿ 愿望实现了'
+  }else{
+   $('leafTitle').textContent=letter?'给未来的自己':'许下一颗星';$('leafDate').textContent=today();input.placeholder=letter?'打开这封信的时候，你正在做什么呢？':'希望有一天……';
+   dayInput.min=dayInput.value=today(1);$('cork').textContent=letter?'封好这封信':'挂上许愿树'
+  }
+  leaf.showModal()
+ }
+ $('bottle').onclick=()=>{reload();pageNo=0;shelf.hidden=true;stage.src='folio/wisteria.webp';show();tree.showModal();tree.scrollTop=0};
+ $('treeList').onclick=()=>{if(!list.length){note.textContent='树下还没有记录，先许个愿吧。';return}shelf.hidden=!shelf.hidden;show();if(!shelf.hidden)shelf.scrollIntoView({block:'nearest'});else tree.scrollTop=0};
+ $('treePrev').onclick=()=>{pageNo--;show()};$('treeNext').onclick=()=>{pageNo++;show()};
+ $('wishAdd').onclick=()=>view();$('mailAdd').onclick=()=>view(-1,true);
+ $('cork').onclick=()=>{
+  let next=list.slice();
+  if(selected<0){
+   const text=input.value.trim();if(!text){$('leafTips').textContent='先写几句话吧。';return}
+   if(letter&&(!dayInput.value||dayInput.value<=today()||!dayInput.validity.valid)){$('leafTips').textContent='请选择明天或之后的日期。';return}
+   next.unshift({text,date:today(),...(letter?{until:dayInput.value}:{})});pageNo=0
+  }else{
+   const v=next[selected];if(v.until)return;
+   next[selected]={...v,done:!v.done,fulfilled:v.done?'':today()}
+  }
+  if(save(next))leaf.close()
+ };
+ $('prune').onclick=()=>{if(selected>=0&&confirm('从这个浏览器永久移除这条记录？')&&save(list.filter((v,i)=>i!==selected)))leaf.close()};
+ leaf.onclose=()=>{input.value='';$('leafContent').textContent='';reload();show()};
+ tree.onclose=()=>{shelf.replaceChildren();list=[];epoch++};
+ const refresh=()=>{if(tree.open&&!leaf.open){reload();show()}};
+ window.addEventListener('storage',e=>{if(e.key===storage)refresh()});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+ $('treeGift').onclick=async()=>{
+  if(!mark)return;
+  const n=++epoch;
+  try{
+   await stage.decode();if(n!==epoch)return;
+   const a=document.createElement('canvas');a.width=1800;a.height=2400;
+   const c=a.getContext('2d');c.scale(4,4);c.fillStyle='#141935';c.fillRect(0,0,450,600);c.drawImage(stage,0,0,450,450);
+   const fade=c.createLinearGradient(0,335,0,450);fade.addColorStop(0,'#14193500');fade.addColorStop(1,'#141935');c.fillStyle=fade;c.fillRect(0,335,450,115);
+   c.strokeStyle='#f5da9b';c.strokeRect(12,12,426,576);c.strokeRect(16,16,418,568);
+   const write=(v,y,size)=>{c.fillStyle='#ffe5b6';c.font=size+'px Georgia,"Songti SC",serif';c.textAlign='center';c.fillText(v,225,y,388)};
+   write('M I R A L A N D    /    W I S H E S',47,11);write('✿　 ✿　 ✿',424,21);write('花 开 有 时',466,30);write('三颗星星，开成了三朵花。',505,16);write('愿每一次小小的坚持，都有回响。',531,13);write('Nº '+code+'     ·     '+mark,564,12);
+   const blob=await new Promise(r=>a.toBlob(r));if(!blob||n!==epoch)return;
+   blobURL=URL.createObjectURL(blob);$('awardPhoto').src=$('awardLink').href=blobURL;$('awardLink').download='Miraland-Bloom-'+code+'.png';award.showModal()
+  }catch{note.textContent='请等树影加载后再试。'}
+ };
+ award.onclose=()=>{URL.revokeObjectURL(blobURL);$('awardPhoto').removeAttribute('src');$('awardLink').removeAttribute('href')};
+})();
 $('bm').innerHTML=repeat(12,i=>'<option>'+(i+1)+'</option>');
 function dateList(d){$('bd').innerHTML=repeat(new Date(2024,+$('bm').value,0).getDate(),i=>'<option>'+(i+1)+'</option>');$('bd').value=Math.min(d,$('bd').length)}
 $('bm').onchange=()=>dateList(+$('bd').value);
@@ -998,7 +1119,7 @@ function page(id){if(id==="salon")exhibit(chapterTrip,seqTrip,rareTrip);if(id===
 }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>page(b.dataset.page));
 $('letter').onclick=()=>{$('book').hidden=true;$('invite').hidden=false;scrollTo(0,0)};
-$('guide').onclick=()=>popup('予你，奇迹大陆','给喜欢换装，也喜欢出发的你。点「四季」抽今日穿搭、打开奇迹留声机听每日原创曲目、保存壁纸或留一个愿望。每年生日和节日记得回来拆信。\n\n衣橱里有 20 张写真。读完「五帧来信」的五封短信，在珍藏里打开隐藏合照。收藏任意 5 张，在「珍藏」打开带编号的纪念卡；旅行手账每天寄来一枚新邮戳，集齐五站还有一封信。\n\n收藏和编号只存在当前浏览器。清除网站数据会重置进度。\n\n非官方同人礼物，非游戏奖励。写真版权归《无限暖暖》原权利方。标题、风格标签和信件为同人创作，旅途配图为主题示意。五帧来信采用游戏内实拍，另外 15 张可查看官网出处。\n\n<a href="?legacy=1#sky">重访旧星图</a>');
+$('guide').onclick=()=>popup('予你，奇迹大陆','给喜欢换装，也喜欢出发的你。点「四季」抽今日穿搭、打开奇迹留声机听每日原创曲目、保存壁纸或去许愿树写一封未来信。每年生日和节日记得回来拆信。\n\n写真馆里有 35 张写真。读完「五帧来信」的五封短信，在珍藏里打开隐藏合照。收藏任意 5 张，在「珍藏」打开带编号的纪念卡；旅行手账每天寄来一枚新邮戳，集齐五站还有一封信。\n\n收藏和编号只存在当前浏览器。清除网站数据会重置进度。\n\n非官方同人礼物，非游戏奖励。写真版权归《无限暖暖》原权利方。标题、风格标签和信件为同人创作，旅途配图为主题示意。五帧来信采用游戏内实拍，另外 15 张可查看官网出处。\n\n<a href="?legacy=1#sky">重访旧星图</a>');
 $('seal').onclick=$('unseal').onclick=openBook;
 const parcel=$('parcel'),firstGift=key+'.unwrapped.v1';
 $('giftNo').textContent='PRIVATE EDITION　·　N° '+code;
