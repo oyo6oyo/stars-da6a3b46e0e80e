@@ -7008,17 +7008,17 @@ function transStep(dt){
    return
   }
   m.first=true;
-  root.dataset.crossing='blend';
+  root.dataset.crossing=m.kind==='roll'?'cut':'blend';
   clearTimeout(notice);show('waiting',false)
  }
  // No CSS timers: hidden-tab pause, manual pause and slow frames share the movie clock.
  if(v.seeking||v.readyState<2)return;
  m.t+=Math.min(.075,dt);
- const q=calm?1:ease(m.t/m.duration);
+ const q=(calm||m.kind==='roll')?1:ease(m.t/m.duration);
  m.q=q;
  if(m.kind==='roll'){
-  // Incoming video is above an opaque held frame. No dip through black at 50%.
-  opacity(v,q);
+  // Matching consecutive frames must never be blended together.
+  opacity(v,1);
  }else{
   opacity(film,q);
   if(m.kind==='card'){opacity(stage,1-q);opacity(dust,1-q)}
@@ -7034,9 +7034,9 @@ function switchVideo(name,reset=true){
  const next=vid[name],out=active&&active!==next?active:null;
  const kind=name==='intro'?'card':out?'roll':'letter';
  transCancel();prepareClip(name);
- if(out)out.pause();active=next;
+ if(out)out.pause();active=next;framing.bind(next);
  if(reset&&next.readyState&&next.currentTime>.01)next.currentTime=0;
- const m=transMix={kind,name,to:next,t:0,q:0,ok:0,wait:0,first:false,frame:false,duration:kind==='card' ? .70 : kind==='letter' ? .68 : .56};
+ const m=transMix={kind,name,to:next,t:0,q:0,ok:0,wait:0,first:false,frame:false,duration:kind==='card' ? .32 : .36};
  root.dataset.crossing='hold';
  if(kind==='letter')transEnd(true);
  stage.hidden=kind!=='card';
@@ -7349,7 +7349,7 @@ function passAfter(delay=3450){
  leaveAt=0;leaveJob=null;
 }
 async function leave(why){
- silk.reset();
+ framing.detach();
  if(['leaving','archive'].includes(state.phase))return;
  const fromCover=state.phase==='ready';const k=state.route||state.chosen;
  clearTimeout(leaveJob);leaveJob=null;clearTimeout(notice);clearTimeout(noticeID);
@@ -7414,12 +7414,12 @@ function toggle(){state.paused?resume():pause(false)}
 by('pauseBtn').onclick=toggle;by('resumeBtn').onclick=resume;
 
 by('aspect').onclick=()=>{
- state.full=!state.full;film.classList.toggle('full',state.full);
+ state.full=!state.full;film.classList.toggle('full',state.full);framing.restore();
  $('#aspect use').setAttribute('href',state.full?'#fillI':'#fitI');
  const s=state.full?'铺满屏幕':'完整画幅';by('aspect').title=s;by('aspect').setAttribute('aria-label',s);
 };
 function clearRoute(){
- silk.reset();
+ framing.detach();
  resetPassage();
  root.classList.remove('picking');state.route=state.chosen=null;kept=false;memory=null;blink=-10;
  for(const key of ['sun','moon']){const bt=by(key+'Btn');bt.classList.remove('picked');bt.setAttribute('aria-pressed','false')}
@@ -7491,7 +7491,7 @@ function postcard(){
 }
 function finish(){
  if(state.phase!=='route')return;
- if(transMix)transCommit(transMix);if(!memory)snap(false);active.pause();active=null;
+ if(transMix)transCommit(transMix);if(!memory)snap(false);active.pause();framing.detach();active=null;
  state.phase='end';state.elapsed=28;sec=0;
  ['nav','shutter','snapTip','progress','routeTag'].forEach(id=>show(id,false));
  postcard();stampCard();root.classList.add('credits');end.hidden=false;opacity(end,0);opacity(veil,0);transPreprint();mark=now();
@@ -7503,118 +7503,98 @@ addEventListener('keydown',e=>{
  if(e.code==='ArrowLeft')pick('sun');if(e.code==='ArrowRight')pick('moon');
  if(e.key.toLowerCase()==='s'&&state.phase==='route')snap(true);
 });
-const follow=[[0,.316],[.115,.379],[.27,.421],[.435,.474],[.612,.51],[.827,.553],[1.08,.6],[1.25,.643],[1.44,.696],[1.7,.754],[1.97,.758],[2.23,.715],[2.47,.688],[2.75,.62],[3.1,.55],[3.4,.51],[3.59,.49],[3.6,.759],[3.8,.734],[4,.655],[4.25,.602],[4.48,.476],[4.64,.384],[4.79,.326],[4.80,.5],[6.54,.5],[6.57,.578],[8.29,.534],[8.30,.515],[9.76,.495],[9.77,.615],[10.22,.581],[10.7,.543],[11.14,.568],[11.59,.57],[11.6,.645],[11.88,.618],[12.34,.596],[12.76,.56],[13.04,.536],[13.49,.497]];
-// Hold just the last outgoing frame across five changes of light.
-// The native video, audio clock, camera roll and poster remain unmodified.
-const silk=(()=>{
- const map=new Map([
-   [vid.sun, [[150/30,.205,'day'],[315/30,.164,'halo']]],
-   [vid.moon,[[144/30,.228,'violet'],[197/30,.125,'street'],[293/30,.195,'honey']]]
- ]);
- const glass=document.createElement('canvas'),wash=document.createElement('div');
- glass.id='silkBridge';wash.id='silkGlow';
- for(const item of [glass,wash]){
-   item.setAttribute('aria-hidden','true');
-   item.style.cssText='display:none;pointer-events:none;position:absolute;inset:0;width:100%;height:100%;opacity:0';
-   by('shade').before(item)
- }
- const colors={
-  day:'linear-gradient(141deg,#ffecd091,rgba(160,206,244,.18) 68%,transparent)',
-  halo:'radial-gradient(ellipse at 63% 40%,#fff5dc88,rgba(243,204,217,.16) 58%,transparent)',
-  violet:'linear-gradient(155deg,rgba(163,202,250,.17),#946bdc5a 84%,transparent)',
-  honey:'radial-gradient(circle at 54% 37%,#fff0bf8c,rgba(242,190,154,.13) 50%,transparent)',
-  street:'linear-gradient(112deg,transparent,#f3bd861c,transparent)'
- };
- let ctx=null,last=null,armed=false,seeded=false,clips=0,ix=-1,aspect=0;
- function clear(){
-   if(seeded||armed){glass.style.display=wash.style.display='none';armed=seeded=false}
-   ix=-1
- }
- function reset(){
-   clear();last=null;
-   if(ctx){glass.width=glass.height=1;ctx=null}
- }
- function shot(v){
-   if(v.readyState<2||v.seeking||v.videoWidth===0)return false;
-   try{
-    if(!ctx){
-      const large=innerWidth>700;
-      glass.width=large?1440:1152;glass.height=large?810:648;
-      ctx=glass.getContext('2d',{alpha:false})
-    }
-    ctx.drawImage(v,0,0,glass.width,glass.height);
-    glass.style.objectFit=state.full?'contain':'cover';
-    glass.style.objectPosition=v.style.objectPosition;
-    glass.style.backgroundColor=state.full?'#090e21':'transparent';
-    aspect=innerWidth+'/'+innerHeight+'/'+state.full;
-    return true
-   }catch{return false}
- }
- function step(v,time){
-   if(calm||!map.has(v)||typeof transMix!=='undefined'&&transMix||matchMedia('(prefers-reduced-motion: reduce)').matches){if(armed||seeded)clear();return}
-   if(last!==v){clear();last=v}
-   const group=map.get(v),i=group.findIndex(([cut,span])=>time>=cut-.123&&time<=cut+span);
-   if(i<0){if(ix!==-1)clear();return}
-   if(i!==ix){clear();ix=i}
-   const [cut,dur,kind]=group[i],dt=time-cut;
-   if(dt<0){
-     if(dt<-.016&&(!seeded||dt>-.047&&!armed)){
-       const ok=shot(v);
-       if(ok){seeded=true;if(dt>-.047)armed=true}
-     }
-     if(seeded){
-       wash.style.background=colors[kind];wash.style.display='block';
-       wash.style.opacity=String(.17*ease((dt+.108)/.108))
-     }
-     return
-   }
-   if(!seeded||aspect!==innerWidth+'/'+innerHeight+'/'+state.full||v.seeking){clear();return}
-   const f=clamp(dt/dur);
-   if(glass.style.display==='none'){clips++;glass.dataset.bridge=kind;glass.dataset.pass=String(clips)}
-   glass.style.display='block';
-   glass.style.opacity=String(.9*(1-ease(.06+.94*f)));
-   glass.style.transform='scale('+(1+.016*f)+')';
-   wash.style.opacity=String(.17*(1-ease(f)))
- }
- return {step,reset}
-})();
-function track(t){
- let i=1;while(i<follow.length-1&&t>follow[i][0])i++;
- const [a,x]=follow[i-1],[b,y]=follow[i];return x+(y-x)*clamp((t-a)/(b-a));
+// Camera keys refer to the displayed frame (30 fps). Each shot owns its own crop.
+// Never interpolate between independent shots or overlay a frozen frame.
+const shotGuide={
+ sunTower:[[71,.539],[80,.511],[90,.478],[100,.449],[110,.431],[119,.427],[130,.444]],
+ chase:[[0,.372],[1,.377],[5,.429],[10,.481],[16,.536],[23,.59],[30,.627],[37,.674],[42,.683],[48,.71],[54,.756],[59,.763],[66,.73],[74,.687],[82,.626],[92,.552],[101,.513],[107,.491]],
+ window:[[108,.766],[114,.716],[120,.634],[126,.571],[130,.503],[135,.446],[139,.383],[143,.351]],
+ prayer:[[293,.63],[306,.599],[321,.554],[334,.57],[347,.574]],
+ eyes:[[348,.648],[356,.618],[370,.598],[382,.560],[391,.533],[404,.496]]
+};
+function point(keys,n){
+ let i=1;while(i<keys.length-1&&n>keys[i][0])i++;
+ const [a,x]=keys[i-1],[b,y]=keys[i];return x+(y-x)*clamp((n-a)/(b-a))
 }
 function frame(v,t){
+ const n=Math.max(0,Math.round(t*30));
+ const ratio=innerWidth/innerHeight;
+ let view=ratio*9/16;
+ if(v===vid.moon){
+  // Let the framing open gradually with the plaza dolly. Hold the same gate
+  // through both close-ups; no zoom, edge reveal or letterbox jump at frame 348.
+  const gate=state.full?0:ramp(n,248,292);
+  const height=1-gate*Math.max(0,1-1.60*ratio);
+  const extra=Math.max(0,1-height);
+  if(gate>0){
+   const bottom=100-13.2*gate;
+   const top=extra>.0001?Math.min(11,extra*55):0;
+   const edge='linear-gradient(transparent 0%,black '+top.toFixed(2)+'%,black '+(bottom-11*gate).toFixed(2)+'%,transparent '+bottom.toFixed(2)+'%)';
+   v.style.height=(100*height).toFixed(3)+'%';v.style.top=(extra*69).toFixed(3)+'%';
+   v.style.maskImage=v.style.webkitMaskImage=edge;
+   view/=height
+  }else if(v.style.height){
+   v.style.height=v.style.top=v.style.maskImage=v.style.webkitMaskImage=''
+  }
+ }
  let x=.5;
  if(v===vid.intro){
-  if(t<5.33)x=.431+.028*ramp(t,0,1.44)-.075*ramp(t,3.22,4.62)-.17*ramp(t,4.62,5.22);
-  else if(t<7.17)x=.406;
-  else if(t<9.07)x=.53-.045*ramp(t,7.4,8.92);
-  else x=.456;
+  if(n<160)x=.431+.028*ramp(n,0,43)-.075*ramp(n,96,138)-.17*ramp(n,138,157);
+  else if(n<215)x=.406;
+  else if(n<272)x=.53-.045*ramp(n,222,268);
+  else x=.456-.134*ramp(n,280,293)+.05*ramp(n,293,299);
  }else if(v===vid.sun){
-  if(t<2.37)x=.512;
-  else if(t<131/30)x=.56;
-  else if(t<5)x=.534;
-  else if(t<6.84)x=.59;
-  else if(t<10.50)x=.48;
-  else if(t<379/30)x=.67-.08*ramp(t,11.6,12.6);
-  else x=.50;
- }else{
-  x=track(t);
+  if(n<71)x=.512;
+  else if(n<131)x=point(shotGuide.sunTower,n);
+  else if(n<150)x=.5;
+  else if(n<205)x=.59;
+  else if(n<315)x=.48;
+  else if(n<333)x=.474;
+  else if(n<379)x=.67-.08*ramp(n,348,378);
+ }else if(v===vid.moon){
+  if(n<108)x=point(shotGuide.chase,n);
+  else if(n<144)x=point(shotGuide.window,n);
+  else if(n<197)x=.5;
+  else if(n<249)x=.578-.044*ramp(n,197,248);
+  else if(n<293)x=.515-.02*ramp(n,249,292);
+  else if(n<348)x=point(shotGuide.prayer,n);
+  else x=point(shotGuide.eyes,n);
  }
- let view=(innerWidth/innerHeight)/(16/9);
- if(v===vid.moon){
-  const focusCrop=!state.full&&t>=293/30&&t<348/30;
-  const portraitEnd=t>=348/30&&!state.full&&innerWidth/innerHeight<.695;
-  const fade='linear-gradient(transparent,black 11%,black 89%,transparent)';
-  v.style.height=portraitEnd?'144vw':'100%';
-  v.style.top=portraitEnd?'calc(50% - 72vw)':'0';
-  v.style.maskImage=portraitEnd?fade:'';
-  v.style.webkitMaskImage=portraitEnd?fade:'';
-  if(portraitEnd)view=1/1.44/(16/9);
-  v.style.transformOrigin='50% 0%';v.style.transform=focusCrop?'scale(1.145)':'';
- }
- let align=(view>=.97||state.full) ? .5 : clamp((x-view/2)/(1-view));
- v.style.objectPosition=(100*align).toFixed(2)+'% 50%';
+ const align=(view>=.97||state.full) ? .5 : clamp((x-view/2)/(1-view));
+ v.style.objectPosition=(100*align).toFixed(3)+'% 50%';
 }
+const framing=(()=>{
+ let current=null,cb=null,lastMedia=-1;
+ function detach(){
+  if(current&&cb!=null)current.cancelVideoFrameCallback?.(cb);
+  current=null;cb=null;lastMedia=-1
+ }
+ function bind(v){
+  detach();current=v;
+  // Solid backing for the two final portraits and the full-frame toggle.
+  // Never reveal the time-of-day scenery through the cinema aperture.
+  film.style.background='linear-gradient(180deg,#121323 0%,#302331 52%,#100f1b 100%)';
+  frame(v,0);
+  if(!v.requestVideoFrameCallback)return;
+  const sync=(stamp,info)=>{
+   if(v!==current||v!==active)return;
+   if(!v.seeking&&Number.isFinite(info.mediaTime)){
+    lastMedia=info.mediaTime;
+    frame(v,lastMedia)
+   }
+   cb=v.requestVideoFrameCallback(sync)
+  };
+  cb=v.requestVideoFrameCallback(sync)
+ }
+ function update(v,t){
+  if(v!==current||lastMedia<0||Math.abs(lastMedia-t)>.12)
+   frame(v,Math.floor(t*30+.00001)/30)
+ }
+ function restore(){if(current&&current===active)frame(current,lastMedia>=0?lastMedia:current.currentTime)}
+ addEventListener('resize',restore);
+ return {bind,detach,update,restore}
+})();
+
 function tick(ms){
  if(['archive','leaving'].includes(state.phase))return;
  requestAnimationFrame(tick);
@@ -7626,7 +7606,7 @@ function tick(ms){
  if(state.phase==='ready'){if(calm)return;stars(ms/1000);card(.87);hold.style.setProperty('--shine',(94-90*((ms%8500)/8500))+'%');return}
  if(state.phase==='done'&&leaveAt){$('#passage i').style.transform='scaleX('+clamp((leaveAt-ms)/3450)+')'}
  if(state.phase==='card'){
-  sec=Math.min(4.5,sec+dt);state.elapsed=sec;stars(sec);card(Math.min(sec,4.025));
+  sec=Math.min(4.5,sec+dt);state.elapsed=sec;stars(sec);card(sec);
   if(transReturn){
     transReturn.t+=Math.min(.075,dt);
     const q=ramp(transReturn.t,0,.60);opacity(end,1-q);opacity(stage,q);
@@ -7634,31 +7614,31 @@ function tick(ms){
   }
   if(sec>=4.5)openFilm();
  }else if(state.phase==='intro'){
-  const t=sec=active.currentTime;state.elapsed=t+4.5;frame(active,t);
+  const t=sec=active.currentTime;state.elapsed=t+4.5;framing.update(active,t);
   opacity(veil,0);
-  if(!state.chosen&&(t>=9.17||active.ended)){
+  if(!state.chosen&&(t>=8.88||active.ended)){
    if(!active.paused)active.pause();
    if(!root.classList.contains('picking')){
     root.classList.add('picking');
-    if(t>9.55)try{active.currentTime=9.17}catch{}
+    if(t>=272/30)try{active.currentTime=8.88}catch{}
    }
    fork.hidden=false;opacity(fork,1);opacity(veil,0);
    return;
   }
-  const ask=t>=4.65&&t<9.96;
+  const ask=t>=4.65&&t<9.01;
   fork.hidden=!ask;
-  if(ask){opacity(fork,ramp(t,4.65,5.01)*(1-ramp(t,9.8,10)));$('#count div').style.transform='scaleX('+clamp((10-t)/5.35)+')'}
+  if(ask){opacity(fork,ramp(t,4.65,5.01)*(1-ramp(t,8.88,9.01)));$('#count div').style.transform='scaleX('+clamp((8.88-t)/4.23)+')'}
   if(active.ended||t>=9.998)branch(state.chosen);
  }else if(state.phase==='route'){
-  const t=sec=active.currentTime;state.elapsed=t+14.5;frame(active,t);silk.step(active,t);
+  const t=sec=active.currentTime;state.elapsed=t+14.5;framing.update(active,t);
   if(t>8&&active.dataset.stills!=='yes'&&!lightConnection()){
    active.dataset.stills='yes';
    if(state.route==='moon')warmMoon();else queueTrip(26)
   }
   if(!memory&&!streetReady&&t>=defaultShot[state.route])snap(false);
   opacity(veil,(calm ? .06 : .23)*(1-ramp(t-blink,0,.23)));
-  const transLabel=transMix?ramp(transMix.q,.14,.95):1;opacity(tip,transLabel*(kept?1-ramp(t-blink,.8,1.45):1-ramp(t,2.5,3.1)));
-  opacity(by('routeTag'),transLabel*(1-ramp(t,2.05,2.75)));
+  const transLabel=transMix?ramp(transMix.q,.14,.95):1;opacity(tip,transLabel*(kept?1:ramp(t,0,.30))*(kept?1-ramp(t-blink,.8,1.45):1-ramp(t,2.5,3.1)));
+  opacity(by('routeTag'),transLabel*ramp(t,0,.24)*(1-ramp(t,2.05,2.75)));
   if(active.ended||t>=13.499)finish();
  }else if(state.phase==='end'){
   if(!transPrintReady(dt))return;
